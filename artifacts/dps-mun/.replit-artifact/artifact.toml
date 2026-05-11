@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DPS MUN Society"
+version = "1.0.0"
+id = "artifacts/dps-mun"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25265
+
+[services.development]
+run = "pnpm --filter @workspace/dps-mun run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dps-mun", "run", "build" ]
+publicDir = "artifacts/dps-mun/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25265"
+BASE_PATH = "/"

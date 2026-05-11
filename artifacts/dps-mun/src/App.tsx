@@ -1,0 +1,66 @@
+import React, { useEffect } from "react";
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Events from "@/pages/Events";
+import Achievements from "@/pages/Achievements";
+import Resources from "@/pages/Resources";
+import Register from "@/pages/Register";
+import Team from "@/pages/Team";
+import Contact from "@/pages/Contact";
+import Admin from "@/pages/Admin";
+import AdminLogin from "@/pages/AdminLogin";
+
+const queryClient = new QueryClient();
+
+function Router() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <main className="flex-1 relative">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/about" component={About} />
+          <Route path="/events" component={Events} />
+          <Route path="/achievements" component={Achievements} />
+          <Route path="/resources" component={Resources} />
+          <Route path="/register" component={Register} />
+          <Route path="/team" component={Team} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/admin/login" component={AdminLogin} />
+          <Route path="/admin" component={Admin} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  // Force dark mode
+  useEffect(() => {
+    document.documentElement.classList.add("dark");
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
