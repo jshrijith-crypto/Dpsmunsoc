@@ -1,0 +1,171 @@
+Restructure and refine the Events section of the website to create a cleaner, more premium, and more realistic conference ecosystem.
+
+OVERALL GOAL:
+The Events page should now display only 2 primary event cards:
+
+1. The Forum
+2. Future MUN
+
+The existing events:
+
+* IntraMUN 2026
+* Synthesis 2026
+* Policy X
+
+should become sub-events under “The Forum”.
+
+IMPORTANT:
+Do NOT use modal popups for “The Forum” or “Future MUN”.
+Clicking either card should navigate to a dedicated full-page experience.
+
+---
+
+## EVENTS PAGE CHANGES
+
+Replace the current 3-event layout with only these 2 primary event cards:
+
+* The Forum
+* Future MUN
+
+Maintain:
+
+* existing cinematic aesthetic
+* existing backdrop/theme
+* premium animations
+* hover effects
+* transitions
+* responsiveness
+* elegant dark-gold visual identity
+
+The page should feel more polished, intentional, and professionally structured.
+
+---
+
+## THE FORUM PAGE
+
+When users click “The Forum”:
+
+* Navigate to a dedicated page/route instead of opening a popup.
+
+This page should:
+
+* Preserve the current interaction style and animation quality from the existing Events system.
+* Continue using the existing event-card and “Learn More” interaction structure.
+
+Inside “The Forum” page:
+Display these 3 sub-events:
+
+1. IntraMUN 2026
+2. Synthesis 2026
+3. Policy X
+
+Requirements:
+
+* Preserve the existing animations and interactions for these events.
+* Preserve existing “Learn More” popup/detail behavior for the sub-events.
+* Preserve committee displays, tags, key issues, event styling, and cinematic feel.
+* Reorganize them elegantly under the identity of “The Forum”.
+
+The page should feel like:
+“The Forum” is the umbrella flagship platform under which these conferences exist.
+
+---
+
+## FUTURE MUN PAGE
+
+When users click “Future MUN”:
+
+* Navigate to a dedicated full-page experience.
+* Do NOT use a popup/modal.
+
+The page should maintain the same premium cinematic aesthetic used throughout the website.
+
+Use the following refined content for the Future MUN page:
+
+HERO TITLE:
+Future MUN
+
+HERO SUBTEXT:
+A conference experience shaped by diplomacy, debate, leadership, and intellectual exchange at CHRIST University.
+
+SECTION 1 TITLE:
+The Experience
+
+SECTION 1 CONTENT:
+Future MUN takes place at the Central Campus of CHRIST (Deemed to be University), Bangalore, bringing together delegates passionate about discussion, negotiation, and global affairs. Over the course of the conference, participants engage in immersive committee simulations, collaborative problem solving, and high-level debate designed to reflect real-world diplomacy.
+
+SECTION 2 TITLE:
+A Decade of Dialogue
+
+SECTION 2 CONTENT:
+FMUN 2026 marked the 10th edition of the conference, representing years of planning, growth, and community building. What delegates experience during the conference is the result of months of preparation, collaboration, and commitment from the organising team. The conference has evolved into a platform that encourages critical thinking, leadership, and meaningful conversation among students from diverse backgrounds.
+
+SECTION 3 TITLE:
+Beyond Committee Sessions
+
+SECTION 3 CONTENT:
+Future MUN extends beyond formal debate. The conference atmosphere is built around interaction, teamwork, networking, and shared learning. From committee discussions to informal conversations across campus, the experience is designed to leave delegates with stronger perspectives, greater confidence, and lasting connections.
+
+SECTION 4 TITLE:
+The Culture
+
+SECTION 4 CONTENT:
+The DPS Debate and MUN Society has consistently cultivated a culture of diplomacy, research, and public speaking through conferences, workshops, and intercollegiate participation. Future MUN reflects that culture through its emphasis on professionalism, inclusivity, intellectual engagement, and delegate growth.
+
+OPTIONAL CTA SECTION:
+Join a conference environment where ideas are challenged, perspectives evolve, and diplomacy comes alive.
+
+DESIGN REQUIREMENTS:
+
+* Use elegant section transitions
+* Maintain readability and spacing
+* Avoid large text walls
+* Preserve premium animations
+* Keep typography refined and cinematic
+* Ensure strong responsiveness across desktop and mobile
+
+---
+
+## IMPORTANT TEXT REFINEMENT
+
+Remove all em dashes (—) across the Events-related pages.
+
+Replace them with:
+
+* commas
+* periods
+* natural sentence flow
+
+The writing should feel:
+
+* human
+* sophisticated
+* elegant
+* realistic
+* non-AI generated
+
+---
+
+## IMPORTANT PRESERVATION RULES
+
+Do NOT:
+
+* break existing routing
+* affect backend/database logic
+* alter admin functionality
+* redesign unrelated pages
+* remove existing premium animations unless necessary
+
+Do:
+
+* preserve responsiveness
+* maintain cinematic transitions
+* keep all interactions smooth and premium
+* ensure all event-related pages feel cohesive
+
+FINAL GOAL:
+The Events system should feel like a professionally structured conference ecosystem where:
+
+* “The Forum” acts as the umbrella platform,
+* its sub-events remain immersive and interactive,
+* and “Future MUN” exists as its own prestigious conference experience.

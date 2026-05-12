@@ -11,6 +11,8 @@ import Footer from "@/components/layout/Footer";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Events from "@/pages/Events";
+import TheForum from "@/pages/TheForum";
+import FutureMUN from "@/pages/FutureMUN";
 import Achievements from "@/pages/Achievements";
 import Resources from "@/pages/Resources";
 import Register from "@/pages/Register";
@@ -30,6 +32,8 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
           <Route path="/events" component={Events} />
+          <Route path="/events/the-forum" component={TheForum} />
+          <Route path="/events/future-mun" component={FutureMUN} />
           <Route path="/achievements" component={Achievements} />
           <Route path="/resources" component={Resources} />
           <Route path="/register" component={Register} />
