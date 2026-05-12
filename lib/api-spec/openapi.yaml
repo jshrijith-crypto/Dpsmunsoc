@@ -128,6 +128,7 @@ components:
             - intramun-2026
             - synthesis-2026
             - policy-x
+            - future-mun
         experienceLevel:
           type: string
           enum:

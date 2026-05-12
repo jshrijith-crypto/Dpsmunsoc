@@ -16,6 +16,7 @@ export const RegistrationInputEvent = {
   "intramun-2026": "intramun-2026",
   "synthesis-2026": "synthesis-2026",
   "policy-x": "policy-x",
+  "future-mun": "future-mun",
 } as const;
 
 export type RegistrationInputExperienceLevel =

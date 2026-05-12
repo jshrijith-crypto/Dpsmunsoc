@@ -38,7 +38,12 @@ export const SubmitRegistrationBody = zod.object({
     .min(submitRegistrationBodyPhoneMin)
     .max(submitRegistrationBodyPhoneMax),
   college: zod.string().max(submitRegistrationBodyCollegeMax),
-  event: zod.enum(["intramun-2026", "synthesis-2026", "policy-x"]),
+  event: zod.enum([
+    "intramun-2026",
+    "synthesis-2026",
+    "policy-x",
+    "future-mun",
+  ]),
   experienceLevel: zod.enum(["beginner", "intermediate", "advanced"]),
 });
 

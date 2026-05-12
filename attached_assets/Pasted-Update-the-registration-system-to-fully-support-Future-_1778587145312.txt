@@ -1,0 +1,114 @@
+Update the registration system to fully support “Future MUN” registrations while preserving the current architecture, database flow, admin authentication system, and premium UI experience.
+
+---
+
+## REGISTRATION FORM UPDATE
+
+In the registration form “Select Event” dropdown:
+
+* Add:
+  “Future MUN”
+
+Keep all existing event options intact.
+
+Requirements:
+
+* Preserve the current dropdown styling
+* Preserve animations, transitions, spacing, and responsiveness
+* Ensure “Future MUN” behaves exactly like the existing event options
+
+---
+
+## FORM FUNCTIONALITY
+
+When a user selects “Future MUN” and submits the form:
+
+* The submission should behave exactly like existing event registrations.
+* Use the same form fields and validation logic currently used for other events.
+
+This includes:
+
+* Full Name
+* Email Address
+* Phone Number
+* Institution / College
+* Event Selection
+* MUN Experience
+* Any additional existing registration fields
+
+Do NOT create a separate registration system for FMUN.
+
+---
+
+## DATABASE INTEGRATION
+
+Ensure “Future MUN” registrations:
+
+* are stored in the same database collection/table/schema currently used for registrations
+* follow the exact same backend submission flow
+* preserve existing validation and sanitization
+* do not break existing data structure
+
+The only required change should be:
+
+* allowing “Future MUN” as a valid event value
+
+Preserve:
+
+* existing API routes
+* backend architecture
+* authentication flow
+* database connectivity
+* MongoDB logic (if currently used)
+
+---
+
+## ADMIN PANEL UPDATE
+
+Ensure all “Future MUN” registrations:
+
+* automatically appear in the authenticated admin dashboard
+* display exactly like existing registrations
+* remain searchable/filterable if those features already exist
+
+The admin panel should:
+
+* recognize “Future MUN” as a valid event category
+* display it consistently alongside the existing events
+
+Do NOT:
+
+* redesign the admin panel
+* change authentication logic
+* alter existing admin permissions
+* break current registration viewing/export functionality
+
+---
+
+## UI / UX REQUIREMENTS
+
+Maintain:
+
+* current premium cinematic aesthetic
+* existing gold-black visual identity
+* smooth interactions
+* responsive layout
+* elegant spacing and typography
+
+Do NOT:
+
+* modify unrelated pages
+* restructure backend unnecessarily
+* duplicate registration logic
+* introduce breaking schema changes
+
+---
+
+## FINAL GOAL
+
+“Future MUN” should function as a fully integrated event within the existing registration ecosystem:
+
+* selectable from the frontend form,
+* stored correctly in the database,
+* and visible inside the authenticated admin dashboard,
+  while preserving the current architecture and premium user experience.

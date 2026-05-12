@@ -31,7 +31,7 @@ const formSchema = z.object({
   email: z.string().email("Invalid email address"),
   phone: z.string().min(7, "Phone must be at least 7 characters").max(20),
   college: z.string().min(1, "College is required").max(200),
-  event: z.enum(["intramun-2026", "synthesis-2026", "policy-x"]),
+  event: z.enum(["intramun-2026", "synthesis-2026", "policy-x", "future-mun"]),
   experienceLevel: z.enum(["beginner", "intermediate", "advanced"]),
 });
 
@@ -54,7 +54,7 @@ export default function Register() {
       email: "",
       phone: "",
       college: "",
-      event: (["intramun-2026", "synthesis-2026", "policy-x"] as const).includes(
+      event: (["intramun-2026", "synthesis-2026", "policy-x", "future-mun"] as const).includes(
         defaultEvent as any
       )
         ? (defaultEvent as FormValues["event"])
@@ -249,6 +249,7 @@ export default function Register() {
                                   <SelectItem value="intramun-2026">IntraMUN 2026</SelectItem>
                                   <SelectItem value="synthesis-2026">Synthesis 2026</SelectItem>
                                   <SelectItem value="policy-x">Policy X</SelectItem>
+                                  <SelectItem value="future-mun">Future MUN</SelectItem>
                                 </SelectContent>
                               </Select>
                               <FormMessage />
