@@ -6,10 +6,14 @@ export default function PageBackdrop() {
       <img
         src={backdropImg}
         alt=""
-        className="w-full h-full object-cover object-center"
+        className="w-full h-full object-cover object-center brightness-[0.55] saturate-[1.15]"
       />
-      <div className="absolute inset-0 bg-black/78" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50" />
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-black/55" />
+      <div
+        className="absolute inset-0 opacity-20 mix-blend-soft-light"
+        style={{ background: "radial-gradient(ellipse at 60% 30%, hsl(var(--primary)) 0%, transparent 65%)" }}
+      />
     </div>
   );
 }
