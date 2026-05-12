@@ -1,14 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { 
-  Globe, Award, Users, Star, BookOpen, Target, 
-  ExternalLink, ArrowRight, ChevronRight, CheckCircle2, 
-  MapPin, Clock, Calendar, Shield, Sparkles, Building2, Lightbulb
+  Globe, Star, BookOpen, Target,
+  ExternalLink, ArrowRight, CheckCircle2, Sparkles
 } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
-// Reusable animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
@@ -24,11 +22,6 @@ const staggerContainer = {
   }
 };
 
-const lineReveal = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } }
-};
-
 export default function About() {
   return (
     <div className="min-h-screen text-foreground overflow-hidden selection:bg-primary/30 selection:text-primary-foreground relative">
@@ -42,7 +35,6 @@ export default function About() {
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[120px] opacity-40 mix-blend-screen pointer-events-none"
             style={{ background: 'radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)' }}
           />
-          {/* Animated floating ambient dots */}
           <motion.div 
             animate={{ 
               y: [0, -30, 0],
@@ -71,28 +63,28 @@ export default function About() {
           >
             <motion.div variants={fadeInUp} className="mb-8 flex items-center justify-center gap-4 flex-wrap">
               <div className="h-[1px] w-12 bg-primary/40 hidden md:block" />
-              <span className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium tracking-widest uppercase backdrop-blur-sm">10th Edition</span>
               <span className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium tracking-widest uppercase backdrop-blur-sm">Est. 2013</span>
-              <span className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium tracking-widest uppercase backdrop-blur-sm">National-Level Conference</span>
+              <span className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium tracking-widest uppercase backdrop-blur-sm">CHRIST University</span>
+              <span className="px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium tracking-widest uppercase backdrop-blur-sm">Dept. of Professional Studies</span>
               <div className="h-[1px] w-12 bg-primary/40 hidden md:block" />
             </motion.div>
             
             <motion.h1 variants={fadeInUp} className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold mb-6 leading-none tracking-tight">
-              Future MUN
+              The Diplomatic<br/>Society
             </motion.h1>
             
             <motion.p variants={fadeInUp} className="text-2xl md:text-4xl font-serif italic text-primary/90 mb-8 max-w-3xl mx-auto leading-tight">
-              A decade of diplomacy, debate, and discovery.
+              Where students become diplomats, debaters, and leaders.
             </motion.p>
 
             <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground font-light max-w-2xl mx-auto leading-relaxed">
-              Hosted by the Department of Professional Studies, CHRIST (Deemed to be University), Bangalore.
+              A student-led society dedicated to diplomacy, critical discourse, and leadership — rooted in CHRIST (Deemed to be University), Bangalore.
             </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* SECTION 4 — DPS DEBATING & MUN SOCIETY */}
+      {/* SECTION — DPS MUNSOC */}
       <section className="py-24 md:py-40 relative">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid lg:grid-cols-12 gap-16 items-center mb-24">
@@ -118,7 +110,7 @@ export default function About() {
                 The Department of Professional Studies (DPS) Debate and MUN Society at CHRIST (Deemed to be University) is a student-led organization dedicated to fostering diplomacy, leadership, and public speaking through debate, policy simulation, and critical discourse. Through flagship initiatives such as IntraMUN, Synthesis, PolicyX, and the training series "MUN Ki Baat," the society promotes analytical thinking, negotiation, and practical policymaking.
               </p>
               <p>
-                Its flagship conference, Future MUN (FMUN), has grown into one of the largest MUN conferences in South India, hosting over 500 delegates across multiple committees. With consistent achievements at prestigious intercollegiate platforms, the society continues to cultivate globally aware leaders equipped for meaningful dialogue and change.
+                With consistent achievements at prestigious intercollegiate platforms, the society continues to cultivate globally aware leaders equipped for meaningful dialogue and change — one resolution, one speech, and one debate at a time.
               </p>
             </motion.div>
           </div>
@@ -130,7 +122,7 @@ export default function About() {
             viewport={{ once: true }}
             className="flex flex-wrap gap-3 mb-24"
           >
-            {['Public Speaking', 'Diplomacy', 'Negotiation', 'Critical Thinking', 'Leadership', 'Research'].map((skill, i) => (
+            {['Public Speaking', 'Diplomacy', 'Negotiation', 'Critical Thinking', 'Leadership', 'Research'].map((skill) => (
               <motion.div 
                 key={skill}
                 variants={fadeInUp}
@@ -215,181 +207,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* SECTION 6 — ABOUT FUTURE MUN (centerpiece) */}
-      <section className="py-24 md:py-40 relative">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-24"
-          >
-            <span className="text-primary text-xs font-medium tracking-widest uppercase mb-6 block">The Conference</span>
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] tracking-tight">
-              Some Events Are Just Events.<br/>
-              <span className="text-primary">Future MUN Is<br/>Something More.</span>
-            </h2>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-24 text-center max-w-3xl mx-auto"
-          >
-            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
-              Founded in 2013 with a simple yet powerful belief: students deserve spaces where global conversations become personal experiences.
-            </p>
-          </motion.div>
-
-          {/* Timeline */}
-          <div className="mb-32 relative py-12">
-            <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-white/10 hidden md:block -translate-y-1/2"></div>
-            <motion.div 
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="grid md:grid-cols-4 gap-8 relative z-10"
-            >
-              {[
-                { year: "2013", event: "FMUN Founded" },
-                { year: "2018", event: "Expanded National Participation" },
-                { year: "2023", event: "Growing Delegate Network" },
-                { year: "2026", event: "10th Edition", active: true }
-              ].map((item, i) => (
-                <motion.div key={i} variants={fadeInUp} className="text-center md:text-left relative">
-                  <div className={`w-4 h-4 rounded-full mx-auto md:mx-0 mb-6 ${item.active ? 'bg-primary shadow-[0_0_20px_rgba(var(--primary),0.6)] scale-125' : 'bg-white/20'}`}></div>
-                  <div className={`text-3xl font-serif mb-2 ${item.active ? 'text-primary' : 'text-foreground'}`}>{item.year}</div>
-                  <div className={`text-sm tracking-wide ${item.active ? 'text-primary/80 font-medium' : 'text-muted-foreground font-light'}`}>{item.event}</div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-16 items-center mb-32">
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <p className="text-2xl font-serif italic text-primary/90 mb-8">FMUN is more than resolutions and gavels. It's about:</p>
-              <div className="space-y-6">
-                {[
-                  "entering rooms filled with strangers",
-                  "discovering perspectives you never considered",
-                  "defending ideas with confidence",
-                  "collaborating across differences",
-                  "leaving changed"
-                ].map((text, i) => (
-                  <motion.div 
-                    key={i}
-                    variants={lineReveal}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    className="flex items-center gap-4 border-b border-white/5 pb-6 text-lg md:text-xl font-light text-muted-foreground"
-                  >
-                    <div className="w-8 h-[1px] bg-primary/50"></div>
-                    {text}
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-            
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="relative p-12 rounded-3xl bg-white/[0.02] border border-primary/20 backdrop-blur-sm text-center"
-            >
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-[6rem] text-primary/20 font-serif leading-none">"</div>
-              <p className="text-3xl md:text-4xl font-serif text-foreground leading-tight relative z-10">
-                Walk into a committee as delegates. Leave with perspectives that stay for life.
-              </p>
-            </motion.div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Users className="w-8 h-8 text-primary" />,
-                title: "Beginner Friendly",
-                desc: "Accessible for first-time delegates."
-              },
-              {
-                icon: <BookOpen className="w-8 h-8 text-primary" />,
-                title: "Intellectually Rich",
-                desc: "Meaningful agendas and engaging debate."
-              },
-              {
-                icon: <Globe className="w-8 h-8 text-primary" />,
-                title: "Human-Centered",
-                desc: "Built around collaboration, growth, and connection."
-              }
-            ].map((feature, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="p-8 rounded-2xl bg-black border border-white/[0.05] backdrop-blur-sm text-center"
-              >
-                <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-                  {feature.icon}
-                </div>
-                <h3 className="text-xl font-serif mb-4">{feature.title}</h3>
-                <p className="text-muted-foreground font-light">{feature.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7 — FMUN X HIGHLIGHT */}
-      <section className="relative py-40 md:py-60 flex items-center justify-center overflow-hidden bg-black">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-primary/20 via-background to-background opacity-80"></div>
-          <motion.div 
-            animate={{ 
-              scale: [1, 1.1, 1],
-              opacity: [0.3, 0.5, 0.3] 
-            }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/30 blur-[100px]"
-          />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-          >
-            <h2 className="text-7xl md:text-9xl lg:text-[12rem] font-serif font-bold text-white leading-none tracking-tighter mb-4 drop-shadow-[0_0_30px_rgba(var(--primary),0.3)]">
-              FMUN
-            </h2>
-            <div className="text-3xl md:text-5xl font-serif text-primary mb-8">2026</div>
-            <p className="text-xl md:text-3xl text-white/80 font-light mb-16 tracking-wide">
-              The most ambitious edition yet.
-            </p>
-            
-            <a 
-              href="https://www.instagram.com/future_mun"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white/[0.03] border border-primary/30 text-primary font-medium hover:bg-white/[0.08] hover:border-primary/60 transition-all backdrop-blur-md"
-            >
-              <SiInstagram className="w-5 h-5" />
-              <span>@future_mun</span>
-            </a>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* SECTION 8 — WHY MUN MATTERS */}
+      {/* SECTION — WHY IT MATTERS */}
       <section className="py-24 md:py-40 relative">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div 
@@ -401,7 +219,7 @@ export default function About() {
             <span className="text-primary text-xs font-medium tracking-widest uppercase mb-4 block">Impact</span>
             <h2 className="text-4xl md:text-6xl font-serif mb-6">Beyond Debate.<br/>Beyond Conferences.</h2>
             <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
-              Model United Nations develops more than speakers.
+              The society develops more than speakers.
             </p>
           </motion.div>
 
@@ -455,13 +273,13 @@ export default function About() {
             className="text-center max-w-4xl mx-auto"
           >
             <p className="text-2xl md:text-4xl font-serif italic text-primary/90 leading-relaxed">
-              "FMUN exists to shape thoughtful individuals capable of creating meaningful change — locally and globally."
+              "The society exists to shape thoughtful individuals capable of creating meaningful change — locally and globally."
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* SECTION 9 — FINAL CTA */}
+      {/* SECTION — FINAL CTA */}
       <section className="py-32 md:py-48 relative bg-black overflow-hidden border-t border-white/5">
         <div className="absolute inset-0 z-0">
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/20 rounded-full blur-[120px] mix-blend-screen opacity-60 pointer-events-none"></div>
@@ -475,9 +293,9 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl mx-auto"
           >
-            <h2 className="text-5xl md:text-7xl font-serif mb-8 text-white">Join The Legacy</h2>
+            <h2 className="text-5xl md:text-7xl font-serif mb-8 text-white">Join The Society</h2>
             <p className="text-xl md:text-2xl text-primary/80 font-light mb-16">
-              Step into ten years of diplomacy, leadership, and unforgettable conversations.
+              Step into a community built on diplomacy, leadership, and ideas that matter.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
