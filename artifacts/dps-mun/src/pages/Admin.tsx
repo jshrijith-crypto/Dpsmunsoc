@@ -28,6 +28,7 @@ const EVENT_LABELS: Record<string, string> = {
   "intramun-2026": "IntraMUN 2026",
   "synthesis-2026": "Synthesis 2026",
   "policy-x": "Policy X",
+  "future-mun": "Future MUN",
 };
 
 const LEVEL_LABELS: Record<string, string> = {
@@ -231,7 +232,7 @@ export default function Admin() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10"
         >
           <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
             <div className="text-3xl font-serif text-primary mb-1">{registrations.length}</div>

@@ -1,0 +1,112 @@
+Implement the following refinements to the registration/admin system and Team page while preserving the existing premium cinematic aesthetic and functionality.
+
+---
+
+1. FIX EVENT NAME CAPITALIZATION
+
+---
+
+Current issue:
+“future mun” is being displayed in lowercase within:
+
+* the database records
+* authenticated admin dashboard
+* registration/admin views
+
+Required fix:
+Ensure the event name is consistently displayed as:
+“Future MUN”
+
+Requirements:
+
+* Update formatting/display logic wherever the event name appears.
+* Preserve existing database structure and API behavior.
+* Ensure all future registrations store/display the properly formatted event name.
+* If existing lowercase records exist, normalize them to:
+  “Future MUN”
+
+Check:
+
+* frontend display
+* admin dashboard tables/cards
+* database insertion logic
+* API response formatting
+* filtering/search logic if applicable
+
+Do NOT:
+
+* break existing registrations
+* modify unrelated event names
+* alter backend architecture unnecessarily
+
+---
+
+2. ADD FACULTY COORDINATOR PROFILE
+
+---
+
+Add a new team member profile to the Team page.
+
+Profile details:
+Name:
+Dr. Vaishali Singh
+
+Role:
+Faculty Coordinator
+
+Placement requirements:
+
+* This profile must appear FIRST / at the very top of the Team page.
+* Position it before all student members and executive board profiles.
+
+DESIGN REQUIREMENTS:
+This card/profile should feel visually distinct from the student team members while still matching the website’s premium cinematic design language.
+
+The Faculty Coordinator profile should:
+
+* feel more elegant and authoritative
+* stand out subtly without looking disconnected
+* maintain visual harmony with the rest of the page
+
+Suggested styling differences:
+
+* slightly larger or more refined card
+* premium accent treatment
+* elegant border/glow treatment
+* elevated spacing/layout
+* subtle visual emphasis
+* distinguished typography hierarchy
+
+IMPORTANT:
+
+* Keep the design tasteful and professional.
+* Do NOT make it flashy or overly different.
+* Maintain responsiveness across desktop and mobile.
+* Preserve existing animations and transitions.
+
+The result should clearly communicate:
+“This is the Faculty Coordinator profile, separate from the student leadership team.”
+
+---
+
+## PRESERVE
+
+Do NOT:
+
+* redesign the entire Team page
+* alter unrelated member cards
+* break responsiveness
+* affect backend/database functionality
+* remove existing animations
+
+Maintain:
+
+* cinematic aesthetic
+* smooth transitions
+* premium UI consistency
+* elegant spacing and typography
+
+FINAL GOAL:
+
+* “Future MUN” displays correctly and professionally everywhere.
+* Dr. Vaishali Singh appears as the distinguished Faculty Coordinator at the top of the Team page with a refined and unique presentation.

@@ -188,6 +188,73 @@ export default function Team() {
           </p>
         </motion.div>
 
+        {/* Faculty Coordinator */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center mb-36"
+        >
+          {/* Section label */}
+          <div className="flex items-center gap-4 mb-12">
+            <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary/40" />
+            <span className="text-[11px] font-semibold tracking-[0.3em] text-primary/70 uppercase">Faculty Coordinator</span>
+            <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary/40" />
+          </div>
+
+          {/* Card */}
+          <div className="relative group max-w-xs w-full">
+            {/* Outer ambient glow */}
+            <div className="absolute -inset-6 rounded-[3rem] bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl pointer-events-none" />
+            {/* Gold border glow */}
+            <div className="absolute -inset-px rounded-[2.5rem] border border-primary/30 group-hover:border-primary/60 transition-colors duration-500" />
+
+            <div className="relative rounded-[2.5rem] border border-primary/20 bg-gradient-to-b from-primary/[0.06] via-white/[0.03] to-transparent backdrop-blur-sm px-10 pt-14 pb-12 flex flex-col items-center gap-8 transition-all duration-500 hover:shadow-[0_0_80px_rgba(180,140,40,0.1),0_30px_80px_rgba(0,0,0,0.5)] hover:-translate-y-1">
+
+              {/* Avatar */}
+              <div className="relative flex-shrink-0">
+                {/* Ambient glow */}
+                <div className="absolute inset-0 rounded-full bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-3xl scale-150" />
+                {/* Outer spinning ring */}
+                <div
+                  className="absolute -inset-[7px] rounded-full border border-primary/20 group-hover:border-primary/40 transition-all duration-700 group-hover:rotate-90"
+                  style={{ transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)" }}
+                />
+                {/* Solid accent ring */}
+                <div className="absolute -inset-[3px] rounded-full border border-primary/40 group-hover:border-primary/80 transition-all duration-500 group-hover:scale-105" />
+
+                {/* Circle */}
+                <div
+                  className="relative w-48 h-48 rounded-full flex items-center justify-center shadow-2xl"
+                  style={{
+                    background: "radial-gradient(circle at 35% 35%, rgba(180,140,40,0.12), rgba(255,255,255,0.03))",
+                    border: "1px solid rgba(180,140,40,0.15)",
+                  }}
+                >
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/15 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+                  <span className="relative text-4xl font-serif font-semibold text-primary/80 group-hover:text-primary tracking-widest select-none transition-colors duration-300">
+                    VS
+                  </span>
+                </div>
+              </div>
+
+              {/* Name & role */}
+              <div className="text-center space-y-3">
+                <h3 className="text-2xl md:text-3xl font-serif font-semibold text-white/95 group-hover:text-primary transition-colors duration-300 leading-snug tracking-wide">
+                  Dr. Vaishali Singh
+                </h3>
+                <div className="flex justify-center">
+                  <span className="px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-medium tracking-widest uppercase">
+                    Faculty Coordinator
+                  </span>
+                </div>
+                {/* Decorative underline */}
+                <div className="h-px w-0 group-hover:w-full bg-gradient-to-r from-transparent via-primary/60 to-transparent transition-all duration-600 mx-auto" />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         {/* All sections */}
         <div className="space-y-36">
           {teamStructure.map((section) => (
