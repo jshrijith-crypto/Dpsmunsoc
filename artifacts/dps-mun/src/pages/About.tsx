@@ -69,8 +69,8 @@ export default function About() {
               <div className="h-[1px] w-12 bg-primary/40 hidden md:block" />
             </motion.div>
             
-            <motion.h1 variants={fadeInUp} className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold mb-6 leading-none tracking-tight">
-              The Diplomatic<br/>Society
+            <motion.h1 variants={fadeInUp} className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight tracking-tight">
+              The Diplomatic Society
             </motion.h1>
             
             <motion.p variants={fadeInUp} className="text-2xl md:text-4xl font-serif italic text-primary/90 mb-8 max-w-3xl mx-auto leading-tight">
