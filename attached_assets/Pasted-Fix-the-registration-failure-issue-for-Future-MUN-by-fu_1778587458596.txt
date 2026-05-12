@@ -1,0 +1,114 @@
+Fix the registration failure issue for “Future MUN” by fully integrating it into the existing registration API, backend validation system, database flow, and authenticated admin dashboard.
+
+CURRENT ISSUE:
+
+* “Future MUN” appears correctly in the frontend registration dropdown.
+* However, form submission fails.
+* All other events currently work correctly.
+
+REQUIRED FIX:
+The registration API and backend handling for “Future MUN” must work EXACTLY the same way as the existing events:
+
+* IntraMUN 2026
+* Synthesis 2026
+* Policy X
+
+---
+
+## API & BACKEND REQUIREMENTS
+
+Ensure the registration API:
+
+* accepts “Future MUN” as a valid event value
+* processes FMUN submissions using the exact same logic as the other events
+* returns successful responses exactly like the other working registrations
+* preserves current validation and sanitization behavior
+
+Check and update:
+
+* API route validation
+* allowed event arrays
+* event enums
+* schema validation
+* request body validation
+* TypeScript types/interfaces if present
+* middleware validation logic
+* backend event handling logic
+
+Do NOT create a separate API flow for FMUN.
+
+The existing registration architecture should simply recognize:
+“Future MUN”
+as another valid event.
+
+---
+
+## DATABASE REQUIREMENTS
+
+Ensure FMUN registrations:
+
+* save successfully into the same database collection/table currently used for registrations
+* follow the exact same insertion logic as existing events
+* preserve the current schema structure
+* maintain compatibility with existing admin retrieval logic
+
+Do NOT:
+
+* create a separate collection/table
+* duplicate schemas
+* alter existing database architecture unnecessarily
+
+---
+
+## ADMIN DASHBOARD REQUIREMENTS
+
+Ensure successful FMUN registrations:
+
+* appear automatically in the authenticated admin dashboard
+* display exactly like existing event registrations
+* remain compatible with existing filtering/search/export logic if present
+
+The admin system should recognize:
+“Future MUN”
+exactly the same way it recognizes the current events.
+
+---
+
+## ERROR HANDLING
+
+Add proper backend error logging for failed registrations so future validation/API issues can be identified quickly.
+
+If validation fails:
+
+* log the exact reason in the backend console.
+
+---
+
+## PRESERVE
+
+Do NOT break:
+
+* current working event registrations
+* authentication system
+* MongoDB/database connection
+* admin authentication
+* routing
+* frontend styling
+* cinematic UI/UX
+
+Maintain:
+
+* existing premium design
+* responsiveness
+* smooth form interactions
+
+---
+
+## FINAL GOAL
+
+“Future MUN” registrations should:
+
+* submit successfully,
+* pass through the same API flow as the other events,
+* save correctly in the database,
+* and appear in the authenticated admin dashboard exactly like all currently working registrations.
