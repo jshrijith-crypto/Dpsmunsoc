@@ -1,0 +1,104 @@
+Fix the Admin Dashboard functionality after importing the project into a new Replit environment.
+
+CURRENT ISSUE:
+The Admin page/authenticated dashboard is not functioning properly in the newly imported Replit project, even though the codebase is the latest version.
+
+Most likely cause:
+Missing or improperly configured environment variables / secrets after GitHub import.
+
+---
+
+## REQUIRED DIAGNOSTIC & FIXES
+
+1. Check all environment variables / secrets required for:
+
+* admin authentication
+* database connectivity
+* registration retrieval
+* session handling
+* API routes
+* JWT/auth logic
+* protected admin access
+
+2. Verify and restore proper usage of:
+
+* process.env variables
+* secrets loading
+* backend configuration
+* authentication middleware
+
+3. Ensure the following systems work correctly:
+
+* admin login/authentication
+* protected admin routes
+* registration retrieval from database
+* event filtering/display
+* FMUN registrations visibility
+* API communication between frontend and backend
+
+---
+
+## DATABASE & API CHECKS
+
+Verify:
+
+* MongoDB/database connection initializes successfully
+* database URI is correctly consumed from environment variables
+* API endpoints return valid responses
+* admin routes are authenticated properly
+* registration data fetches correctly from the database
+
+Ensure all existing event registrations including:
+
+* IntraMUN 2026
+* Synthesis 2026
+* Policy X
+* Future MUN
+
+display properly inside the admin dashboard.
+
+---
+
+## ERROR HANDLING & DEBUGGING
+
+Add proper backend and frontend error logging for:
+
+* failed authentication
+* failed API requests
+* failed database connections
+* missing environment variables
+* failed registration fetches
+
+Console errors should clearly indicate the exact failing component.
+
+---
+
+## PRESERVE
+
+Do NOT:
+
+* redesign the admin dashboard
+* alter database schema unnecessarily
+* remove authentication
+* modify unrelated pages
+* break existing registrations
+
+Maintain:
+
+* current admin UI
+* current backend architecture
+* premium styling
+* responsiveness
+* existing routes and logic
+
+---
+
+## FINAL GOAL
+
+The imported Replit project should have a fully functional authenticated admin dashboard where:
+
+* login works correctly,
+* database connectivity is restored,
+* registrations load successfully,
+* FMUN registrations appear properly,
+* and all existing admin functionality behaves exactly like the original working Replit project.
