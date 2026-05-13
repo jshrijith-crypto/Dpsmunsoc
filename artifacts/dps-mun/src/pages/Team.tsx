@@ -180,7 +180,7 @@ export default function Team() {
             Our People
           </div>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-8 leading-[1.05]">
-            The Executive <br className="hidden md:block" />
+            The Secretariate <br className="hidden md:block" />
             <span className="text-primary italic">Board</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl mx-auto">
