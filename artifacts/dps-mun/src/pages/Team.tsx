@@ -2,6 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
+const PHOTO_POSITION: Record<string, string> = {
+  "Nipunita K Sarma": "center 15%",
+  "Varun": "center 20%",
+  "Samruddha": "center 35%",
+  "B Bhanu Harini": "center 55%",
+};
+
 const PHOTOS: Record<string, string> = {
   "B Bhanu Harini": "/team/b-bhanu-harini.jpeg",
   "Keshav Agarwal": "/team/keshav-agarwal.jpeg",
@@ -87,6 +94,7 @@ const MAX_W: Record<number, string> = {
 function MemberCard({ name, index, large }: { name: string; index: number; large?: boolean }) {
   const initials = getInitials(name);
   const photo = PHOTOS[name];
+  const photoPosition = PHOTO_POSITION[name] ?? "center top";
   const avatarSize = large ? "w-44 h-44" : "w-36 h-36";
   const initialsSize = large ? "text-3xl" : "text-2xl";
 
@@ -125,7 +133,8 @@ function MemberCard({ name, index, large }: { name: string; index: number; large
                 <img
                   src={photo}
                   alt={name}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  style={{ objectPosition: photoPosition }}
                 />
                 {/* Cinematic overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
