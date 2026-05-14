@@ -2,6 +2,24 @@ import React from "react";
 import { motion } from "framer-motion";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
+const PHOTOS: Record<string, string> = {
+  "B Bhanu Harini": "/team/b-bhanu-harini.jpeg",
+  "Keshav Agarwal": "/team/keshav-agarwal.jpeg",
+  "Rituraj Chowdhury": "/team/rituraj-chowdhury.png",
+  "Nipunita K Sarma": "/team/nipunita-k-sarma.jpeg",
+  "Adharsh Arjun": "/team/adharsh-arjun.jpeg",
+  "Jennifer Maria Tenny": "/team/jennifer-maria-tenny.jpeg",
+  "Sarah Bohra": "/team/sarah-bohra.jpeg",
+  "Yash Thakkar": "/team/yash-thakkar.jpeg",
+  "Vibha Jain": "/team/vibha-jain.jpeg",
+  "Varun": "/team/ps-varun-kumar.jpeg",
+  "Nirav": "/team/nirav-jain.jpeg",
+  "Pranav": "/team/pranav-menon.jpeg",
+  "Alaina": "/team/alaina-darique.jpeg",
+  "Upendhar": "/team/upendhar.jpeg",
+  "Samruddha": "/team/samruddha-k.jpeg",
+};
+
 const teamStructure = [
   {
     role: "Convener",
@@ -68,6 +86,7 @@ const MAX_W: Record<number, string> = {
 
 function MemberCard({ name, index, large }: { name: string; index: number; large?: boolean }) {
   const initials = getInitials(name);
+  const photo = PHOTOS[name];
   const avatarSize = large ? "w-44 h-44" : "w-36 h-36";
   const initialsSize = large ? "text-3xl" : "text-2xl";
 
@@ -96,20 +115,38 @@ function MemberCard({ name, index, large }: { name: string; index: number; large
 
           {/* Circle */}
           <div
-            className={`relative ${avatarSize} rounded-full flex items-center justify-center shadow-2xl`}
+            className={`relative ${avatarSize} rounded-full overflow-hidden shadow-2xl`}
             style={{
-              background:
-                "radial-gradient(circle at 35% 35%, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
               border: "1px solid rgba(255,255,255,0.08)",
             }}
           >
-            {/* Inner subtle glow */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <span
-              className={`relative ${initialsSize} font-serif font-semibold text-primary/80 group-hover:text-primary tracking-widest select-none transition-colors duration-300`}
-            >
-              {initials}
-            </span>
+            {photo ? (
+              <>
+                <img
+                  src={photo}
+                  alt={name}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* Cinematic overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
+              </>
+            ) : (
+              <>
+                <div
+                  className="w-full h-full flex items-center justify-center"
+                  style={{
+                    background: "radial-gradient(circle at 35% 35%, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
+                  }}
+                >
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <span
+                    className={`relative ${initialsSize} font-serif font-semibold text-primary/80 group-hover:text-primary tracking-widest select-none transition-colors duration-300`}
+                  >
+                    {initials}
+                  </span>
+                </div>
+              </>
+            )}
           </div>
         </div>
 

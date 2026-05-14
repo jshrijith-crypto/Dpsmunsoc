@@ -1,0 +1,103 @@
+Update the Team page by replacing the existing placeholder/profile visuals with the uploaded team member photographs.
+
+The uploaded image filenames contain:
+
+* the member’s name
+* and their role/position
+
+Use those filenames to correctly match each uploaded image to the corresponding existing team member card.
+
+---
+
+## IMAGE IMPLEMENTATION REQUIREMENTS
+
+For each existing team member card:
+
+* Replace the current placeholder/profile image with the corresponding uploaded photograph.
+* Do NOT create duplicate cards.
+* Do NOT alter existing names or positions unless required for accurate matching.
+
+---
+
+## VISUAL STYLE REQUIREMENTS
+
+Maintain the premium cinematic aesthetic of the website.
+
+Team photos should:
+
+* feel elegant and professional
+* integrate naturally into the dark-gold visual identity
+* preserve strong facial clarity
+* maintain a polished conference/society aesthetic
+
+Recommended styling:
+
+* consistent portrait-oriented crop ratio
+* uniform image sizing across all members
+* subtle cinematic dark gradient overlay if appropriate
+* smooth hover transitions
+* refined border radius/shadow treatment
+* visually balanced spacing
+
+The final result should feel:
+
+* cohesive
+* premium
+* intentional
+* professionally curated
+
+---
+
+## CONSISTENCY REQUIREMENTS
+
+Ensure:
+
+* all profile images use consistent dimensions/aspect ratios
+* image alignment remains clean across desktop and mobile
+* inconsistent image sizes do not break layout structure
+* cards remain visually symmetrical and balanced
+
+If uploaded images have different dimensions:
+
+* intelligently crop/position them while preserving face visibility and composition quality.
+
+---
+
+## PRESERVE
+
+Do NOT:
+
+* redesign the Team page
+* alter animations unnecessarily
+* change typography/layout structure
+* modify unrelated pages
+* break responsiveness
+
+Maintain:
+
+* existing transitions
+* cinematic aesthetic
+* premium UI consistency
+* responsiveness
+* smooth interactions
+
+---
+
+## SPECIAL PROFILE PRESERVATION
+
+Preserve the distinct styling already applied to:
+Dr. Vaishali Singh
+(Faculty Coordinator)
+
+Ensure her card continues to remain visually distinguished from the student executive board while still integrating cohesively with the updated team visuals.
+
+---
+
+## FINAL GOAL
+
+The Team page should feel like a professionally designed executive/society showcase featuring:
+
+* polished member portraits,
+* consistent premium styling,
+* cinematic presentation,
+* and strong visual cohesion across all team members.
