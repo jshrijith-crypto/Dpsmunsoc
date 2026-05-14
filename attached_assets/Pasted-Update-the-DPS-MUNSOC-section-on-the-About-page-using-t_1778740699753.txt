@@ -1,0 +1,70 @@
+Update the DPS MUNSOC section on the About page using the following refined content and structure.
+
+IMPORTANT:
+
+* Replace the existing descriptive paragraph content with the refined version below.
+* Preserve the current premium cinematic layout and visual style.
+* Maintain the existing heading:
+  “Built By Students. Driven By Ideas.”
+* Do NOT redesign the page.
+* Preserve responsiveness, animations, spacing, and typography hierarchy.
+* Do NOT use em dashes anywhere in the text.
+
+---
+
+## UPDATED ABOUT CONTENT
+
+SECTION LABEL:
+ABOUT DPS MUNSOC
+
+MAIN DESCRIPTION:
+
+The Department of Professional Studies (DPS) Debate and MUN Society at CHRIST (Deemed to be University) is a student-led organisation focused on diplomacy, public speaking, negotiation, and critical discourse. Through debate, policy simulation, and Model United Nations conferences, the society creates a platform for students to develop confidence, analytical thinking, and leadership in high-pressure environments.
+
+The society is centred around two major initiatives each year. The Forum serves as the intra-departmental platform featuring IntraMUN, Synthesis, and PolicyX, offering students structured exposure to debate and diplomacy. Future MUN, the society’s flagship inter-collegiate conference, brings together delegates from multiple institutions for immersive committee simulations and intellectual exchange.
+
+Beyond conferences, the society conducts workshops, training sessions, and mentorship initiatives that strengthen research, communication, negotiation, and decision-making skills. With a strong culture of collaboration and global awareness, DPS MUNSOC continues to cultivate students who are articulate, informed, and prepared for meaningful leadership beyond the classroom.
+
+---
+
+## KEYWORD TAGS
+
+Keep the existing keyword tags aesthetic and styling.
+
+Use these tags:
+
+* Public Speaking
+* Diplomacy
+* Negotiation
+* Critical Thinking
+* Leadership
+* Research
+
+---
+
+## STYLE REQUIREMENTS
+
+The writing should feel:
+
+* human
+* elegant
+* sophisticated
+* professional
+* realistic
+* non-AI generated
+
+Maintain:
+
+* premium cinematic feel
+* readability
+* balanced spacing
+* refined typography hierarchy
+
+Do NOT:
+
+* create oversized text blocks
+* alter the existing layout structure
+* modify unrelated sections/pages
+
+FINAL GOAL:
+The About section should feel more refined, institutionally polished, and representative of a premium debate and diplomacy society while preserving the website’s cinematic aesthetic.
