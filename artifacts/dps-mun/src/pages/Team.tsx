@@ -87,7 +87,6 @@ const MAX_W: Record<number, string> = {
 function MemberCard({ name, index, large }: { name: string; index: number; large?: boolean }) {
   const initials = getInitials(name);
   const photo = PHOTOS[name];
-  const avatarSize = large ? "w-44 h-44" : "w-36 h-36";
   const initialsSize = large ? "text-3xl" : "text-2xl";
 
   return (
@@ -99,61 +98,50 @@ function MemberCard({ name, index, large }: { name: string; index: number; large
       className="group flex flex-col items-center"
     >
       {/* Glass card */}
-      <div className="w-full rounded-[2rem] border border-white/[0.06] bg-gradient-to-b from-white/[0.04] to-transparent backdrop-blur-sm px-8 pt-12 pb-10 flex flex-col items-center gap-7 transition-all duration-500 hover:border-primary/25 hover:bg-white/[0.06] hover:shadow-[0_0_60px_rgba(180,140,40,0.07),0_20px_60px_rgba(0,0,0,0.4)] hover:-translate-y-1">
+      <div className="w-full rounded-[2rem] border border-white/[0.06] bg-gradient-to-b from-white/[0.04] to-transparent backdrop-blur-sm overflow-hidden flex flex-col transition-all duration-500 hover:border-primary/25 hover:bg-white/[0.06] hover:shadow-[0_0_60px_rgba(180,140,40,0.07),0_20px_60px_rgba(0,0,0,0.4)] hover:-translate-y-1">
 
-        {/* Avatar */}
-        <div className="relative flex-shrink-0">
-          {/* Ambient glow */}
-          <div className="absolute inset-0 rounded-full bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl scale-150" />
-          {/* Spinning ring on hover */}
-          <div
-            className="absolute -inset-[5px] rounded-full border border-dashed border-primary/0 group-hover:border-primary/20 transition-all duration-700 group-hover:rotate-90"
-            style={{ transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)" }}
-          />
-          {/* Solid ring */}
-          <div className="absolute -inset-[3px] rounded-full border border-primary/0 group-hover:border-primary/50 transition-all duration-500 group-hover:scale-105" />
+        {/* Portrait image area — 4:5 ratio, object-contain to show full photo */}
+        <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4/5" }}>
+          {/* Subtle ambient glow on hover */}
+          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10" />
 
-          {/* Circle */}
-          <div
-            className={`relative ${avatarSize} rounded-full overflow-hidden shadow-2xl`}
-            style={{
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
-          >
-            {photo ? (
-              <>
-                <img
-                  src={photo}
-                  alt={name}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
-                {/* Cinematic overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
-              </>
-            ) : (
-              <>
-                <div
-                  className="w-full h-full flex items-center justify-center"
-                  style={{
-                    background: "radial-gradient(circle at 35% 35%, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
-                  }}
-                >
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span
-                    className={`relative ${initialsSize} font-serif font-semibold text-primary/80 group-hover:text-primary tracking-widest select-none transition-colors duration-300`}
-                  >
-                    {initials}
-                  </span>
-                </div>
-              </>
-            )}
-          </div>
+          {photo ? (
+            <>
+              {/* Dark backdrop for contain letterboxing */}
+              <div className="absolute inset-0 bg-[#0c0a08]" />
+              <img
+                src={photo}
+                alt={name}
+                className="relative z-[1] w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              {/* Bottom gradient for name blending */}
+              <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent z-[2]" />
+              {/* Top vignette */}
+              <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-black/20 to-transparent z-[2]" />
+              {/* Subtle gold border highlight on hover */}
+              <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/20 transition-colors duration-500 z-[3] rounded-[2rem]" />
+            </>
+          ) : (
+            <div
+              className="w-full h-full flex items-center justify-center"
+              style={{
+                background: "radial-gradient(circle at 35% 35%, rgba(255,255,255,0.06), rgba(255,255,255,0.01))",
+              }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <span
+                className={`relative ${initialsSize} font-serif font-semibold text-primary/80 group-hover:text-primary tracking-widest select-none transition-colors duration-300`}
+              >
+                {initials}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Name */}
-        <div className="text-center space-y-1">
+        <div className="px-6 py-5 text-center space-y-1">
           <h3
-            className={`${large ? "text-xl md:text-2xl" : "text-lg md:text-xl"} font-serif font-semibold text-white/90 group-hover:text-primary transition-colors duration-300 leading-snug tracking-wide`}
+            className={`${large ? "text-xl md:text-2xl" : "text-base md:text-lg"} font-serif font-semibold text-white/90 group-hover:text-primary transition-colors duration-300 leading-snug tracking-wide`}
           >
             {name}
           </h3>
