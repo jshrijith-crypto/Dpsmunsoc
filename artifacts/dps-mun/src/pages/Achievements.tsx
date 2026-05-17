@@ -108,8 +108,8 @@ const conferences = [
 ];
 
 const additionalAchievements = [
-  { text: "Lionna Sharley — Third Place at BLOSSOMS 25–26" },
-  { text: "Prarthana Vargheese — Third Place at Verbattle 2025" },
+  { text: "Lionna Sharley, Third Place at BLOSSOMS 25–26" },
+  { text: "Prarthana Vargheese, Third Place at Verbattle 2025" },
 ];
 
 const awardColors: Record<string, string> = {
@@ -183,7 +183,7 @@ export default function Achievements() {
                 animate="visible"
                 className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mx-auto leading-relaxed"
               >
-                A culture of excellence, leadership, and informed diplomacy —
+                A culture of excellence, leadership, and informed diplomacy,
                 reflected across prestigious conferences throughout India.
               </motion.p>
             </div>

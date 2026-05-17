@@ -52,7 +52,7 @@ export default function Admin() {
   const [authChecked, setAuthChecked] = React.useState(false);
   const [loggingOut, setLoggingOut] = React.useState(false);
 
-  // Auth guard — check session on mount
+  // Auth guard: check session on mount
   React.useEffect(() => {
     async function checkAuth() {
       try {

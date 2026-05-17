@@ -208,7 +208,7 @@ export default function Home() {
             <span className="text-primary text-xs font-medium tracking-widest uppercase mb-4 block">About DPS</span>
             <h2 className="text-4xl md:text-6xl font-serif mb-8 leading-tight">Where Commerce<br/>Meets Ambition</h2>
             <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
-              What began in 2002 as the Centre for Career Advancement evolved into a dynamic professional ecosystem built to prepare students for the real world — not just examinations.
+              What began in 2002 as the Centre for Career Advancement evolved into a dynamic professional ecosystem built to prepare students for the real world, not just examinations.
             </p>
           </motion.div>
 

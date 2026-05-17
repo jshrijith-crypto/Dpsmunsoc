@@ -27,7 +27,7 @@ export default function About() {
     <div className="min-h-screen text-foreground overflow-hidden selection:bg-primary/30 selection:text-primary-foreground relative">
       <PageBackdrop />
 
-      {/* SECTION 1 — HERO */}
+      {/* SECTION 1: HERO */}
       <section className="relative min-h-[100dvh] flex items-center justify-center py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/20" />
@@ -78,13 +78,13 @@ export default function About() {
             </motion.p>
 
             <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground font-light max-w-2xl mx-auto leading-relaxed">
-              A student-led society dedicated to diplomacy, critical discourse, and leadership — rooted in CHRIST (Deemed to be University), Bangalore.
+              A student-led society dedicated to diplomacy, critical discourse, and leadership, rooted in CHRIST (Deemed to be University), Bangalore.
             </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* SECTION — DPS MUNSOC */}
+      {/* SECTION: DPS MUNSOC */}
       <section className="py-24 md:py-40 relative">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid lg:grid-cols-12 gap-16 items-center mb-24">
@@ -182,7 +182,7 @@ export default function About() {
             className="max-w-4xl mx-auto text-center relative mb-24"
           >
             <p className="text-3xl md:text-5xl font-serif text-foreground/90 italic leading-tight">
-              "Some of the world's biggest problems begin getting solved around a table — one well-researched speech at a time."
+              "Some of the world's biggest problems begin getting solved around a table, one well-researched speech at a time."
             </p>
           </motion.div>
 
@@ -210,7 +210,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* SECTION — WHY IT MATTERS */}
+      {/* SECTION: WHY IT MATTERS */}
       <section className="py-24 md:py-40 relative">
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div 
@@ -276,13 +276,13 @@ export default function About() {
             className="text-center max-w-4xl mx-auto"
           >
             <p className="text-2xl md:text-4xl font-serif italic text-primary/90 leading-relaxed">
-              "The society exists to shape thoughtful individuals capable of creating meaningful change — locally and globally."
+              "The society exists to shape thoughtful individuals capable of creating meaningful change, locally and globally."
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* SECTION — FINAL CTA */}
+      {/* SECTION: FINAL CTA */}
       <section className="py-32 md:py-48 relative bg-black overflow-hidden border-t border-white/5">
         <div className="absolute inset-0 z-0">
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/20 rounded-full blur-[120px] mix-blend-screen opacity-60 pointer-events-none"></div>
