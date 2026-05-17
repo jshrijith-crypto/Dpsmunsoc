@@ -189,7 +189,7 @@ export default function About() {
             >
               <h3 className="text-2xl font-serif mb-8 text-primary">What You Gain</h3>
               <ul className="space-y-4">
-                {['Mentorship', 'Welcoming Culture', 'Friendships', 'Collaboration', 'Personal Growth'].map((item) => (
+                {['Strategic Communication', 'Policy Analysis', 'Crisis Management', 'Committee Experience', 'Team Collaboration', 'Global Perspective'].map((item) => (
                   <li key={item} className="flex items-center gap-4 text-lg font-light">
                     <Star className="w-5 h-5 text-primary/60" />
                     <span>{item}</span>
