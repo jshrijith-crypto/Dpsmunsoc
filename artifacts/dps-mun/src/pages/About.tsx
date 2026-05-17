@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { 
   Globe, Star, BookOpen, Target,
   ExternalLink, ArrowRight, CheckCircle2, Sparkles
@@ -21,6 +21,38 @@ const staggerContainer = {
     }
   }
 };
+
+const EVENT_NAV = [
+  { label: "IntraMUN", anchor: "the-forum" },
+  { label: "Policy X", anchor: "the-forum" },
+  { label: "Synthesis", anchor: "the-forum" },
+  { label: "Future MUN", anchor: "future-mun" },
+];
+
+function EventNavList() {
+  const [, navigate] = useLocation();
+
+  function handleClick(anchor: string) {
+    sessionStorage.setItem("scrollTo", anchor);
+    navigate("/events");
+  }
+
+  return (
+    <ul className="space-y-4">
+      {EVENT_NAV.map(({ label, anchor }) => (
+        <li key={label}>
+          <button
+            onClick={() => handleClick(anchor)}
+            className="flex items-center gap-4 text-lg font-light w-full text-left group/item hover:text-primary transition-colors duration-200 cursor-pointer"
+          >
+            <CheckCircle2 className="w-5 h-5 text-primary/60 flex-shrink-0 group-hover/item:text-primary transition-colors duration-200" />
+            <span>{label}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function About() {
   return (
@@ -145,14 +177,7 @@ export default function About() {
               className="p-10 rounded-3xl bg-white/[0.02] border border-white/[0.05] backdrop-blur-sm"
             >
               <h3 className="text-2xl font-serif mb-8 text-primary">What We Do</h3>
-              <ul className="space-y-4">
-                {['IntraMUN', 'Policy X', 'Synthesis', 'Future MUN'].map((item) => (
-                  <li key={item} className="flex items-center gap-4 text-lg font-light">
-                    <CheckCircle2 className="w-5 h-5 text-primary/60" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <EventNavList />
             </motion.div>
 
             <motion.div 

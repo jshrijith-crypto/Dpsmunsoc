@@ -1,3 +1,4 @@
+import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,17 @@ const fadeInUp = {
 };
 
 export default function Events() {
+  React.useEffect(() => {
+    const anchor = sessionStorage.getItem("scrollTo");
+    if (anchor) {
+      sessionStorage.removeItem("scrollTo");
+      setTimeout(() => {
+        const el = document.getElementById(anchor);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen pt-24 pb-32 relative">
       <PageBackdrop />
@@ -55,6 +67,7 @@ export default function Events() {
           {primaryEvents.map((event, index) => (
             <motion.div
               key={event.id}
+              id={event.id}
               initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
