@@ -63,7 +63,6 @@ const teamStructure = [
       "Alaina",
       "Upendhar",
       "Samruddha",
-      "Amrutha",
     ],
     maxCols: 4,
   },
