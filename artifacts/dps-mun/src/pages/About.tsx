@@ -146,7 +146,7 @@ export default function About() {
             >
               <h3 className="text-2xl font-serif mb-8 text-primary">What We Do</h3>
               <ul className="space-y-4">
-                {['IntraMUN', 'Synthesis', 'Workshops', 'Debates', 'Conferences'].map((item) => (
+                {['IntraMUN', 'Policy X', 'Synthesis', 'Future MUN'].map((item) => (
                   <li key={item} className="flex items-center gap-4 text-lg font-light">
                     <CheckCircle2 className="w-5 h-5 text-primary/60" />
                     <span>{item}</span>
