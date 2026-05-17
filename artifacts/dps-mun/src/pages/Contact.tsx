@@ -132,7 +132,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Email</p>
-                    <a href="mailto:dpsmun@christuniversity.in" className="text-muted-foreground hover:text-primary transition-colors font-light mt-1 block">dpsmun@christuniversity.in</a>
+                    <a href="mailto:futuremun.dps@fest.christuniversity.in" className="text-muted-foreground hover:text-primary transition-colors font-light mt-1 block">futuremun.dps@fest.christuniversity.in</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">

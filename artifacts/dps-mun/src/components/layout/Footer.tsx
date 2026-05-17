@@ -41,7 +41,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Mail size={18} className="shrink-0 text-primary" />
-                <a href="mailto:dpsmun@christuniversity.in" className="hover:text-primary transition-colors">dpsmun@christuniversity.in</a>
+                <a href="mailto:futuremun.dps@fest.christuniversity.in" className="hover:text-primary transition-colors">futuremun.dps@fest.christuniversity.in</a>
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Instagram size={18} className="shrink-0 text-primary" />
