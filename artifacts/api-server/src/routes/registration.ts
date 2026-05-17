@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { SubmitRegistrationBody } from "@workspace/api-zod";
 import { connectMongoDB } from "../lib/mongodb";
 import Registration from "../models/Registration";
+import { requireAdmin } from "../middleware/requireAdmin";
 
 const router: IRouter = Router();
 
@@ -52,7 +53,7 @@ router.post("/register", async (req, res): Promise<void> => {
   }
 });
 
-router.get("/registrations", async (_req, res): Promise<void> => {
+router.get("/registrations", requireAdmin, async (_req, res): Promise<void> => {
   try {
     await connectMongoDB();
     const registrations = await Registration.find().sort({ submittedAt: 1 });
