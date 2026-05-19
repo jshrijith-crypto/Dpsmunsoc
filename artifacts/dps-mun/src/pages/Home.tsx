@@ -268,17 +268,6 @@ export default function Home() {
             ))}
           </div>
 
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="text-center"
-          >
-            <p className="text-2xl md:text-3xl font-serif text-primary/90 italic max-w-4xl mx-auto leading-relaxed">
-              "DPS believes education should empower students to make meaningful impact wherever they go."
-            </p>
-          </motion.div>
         </div>
       </section>
 
