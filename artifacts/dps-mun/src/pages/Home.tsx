@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Globe, Users, Trophy, ChevronRight, Award, Building2, Lightbulb } from "lucide-react";
 import heroBgVideo from "@assets/Not_just_debates._Not_just_resolutions.A_generation_of_voices__1778224666197.mp4";
+import PageBackdrop from "@/components/layout/PageBackdrop";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -23,6 +24,7 @@ const staggerContainer = {
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      <PageBackdrop />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Video background */}
