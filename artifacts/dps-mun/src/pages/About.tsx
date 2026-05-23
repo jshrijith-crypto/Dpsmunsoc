@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   Globe, Star, BookOpen, Target,
-  ExternalLink, ArrowRight, CheckCircle2, Sparkles
+  ExternalLink, CheckCircle2, Sparkles
 } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
 import PageBackdrop from "@/components/layout/PageBackdrop";
@@ -303,42 +303,6 @@ export default function About() {
             <p className="text-2xl md:text-4xl font-serif italic text-primary/90 leading-relaxed">
               "The society exists to shape thoughtful individuals capable of creating meaningful change, locally and globally."
             </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* SECTION: FINAL CTA */}
-      <section className="py-32 md:py-48 relative bg-black overflow-hidden border-t border-white/5">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/20 rounded-full blur-[120px] mix-blend-screen opacity-60 pointer-events-none"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto"
-          >
-            <h2 className="text-5xl md:text-7xl font-serif mb-8 text-white">Join The Society</h2>
-            <p className="text-xl md:text-2xl text-primary/80 font-light mb-16">
-              Step into a community built on diplomacy, leadership, and ideas that matter.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Link href="/register" className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground rounded-full font-medium text-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
-                Register Now <ArrowRight className="w-5 h-5" />
-              </Link>
-              
-              <Link href="/events" className="w-full sm:w-auto px-8 py-4 bg-transparent border border-primary/40 text-primary rounded-full font-medium text-lg hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
-                Explore Events
-              </Link>
-
-              <Link href="/team" className="w-full sm:w-auto px-8 py-4 bg-transparent text-muted-foreground hover:text-foreground rounded-full font-medium text-lg transition-colors flex items-center justify-center gap-2">
-                Meet The Team
-              </Link>
-            </div>
           </motion.div>
         </div>
       </section>

@@ -1,0 +1,88 @@
+# PRD: Remove Registration CTAs and Related Promotional Text
+
+## Objective
+Clean up the website by completely removing all registration-related call-to-actions and promotional text from the following pages:
+- Home Page
+- About Page
+- Achievements Page
+
+The website should feel more informational and elegant rather than recruitment-focused.
+
+---
+
+## Required Changes
+
+### 1. Remove Registration Buttons/Options
+Completely remove any:
+- "Register" buttons
+- "Join Now" buttons
+- "Apply" buttons
+- Registration cards/sections
+- CTA buttons linked to forms
+- Navigation items leading to registration
+
+This removal must apply specifically to:
+- Home page
+- About page
+- Achievements page
+
+Do NOT leave empty spacing or broken layouts after removal.
+
+---
+
+### 2. Remove Registration-Oriented Text
+Search across the Home, About, and Achievements pages and remove all text lines/slogans related to:
+- Joining the society
+- Registering
+- Becoming a member
+- Recruitment/promotional onboarding
+
+Examples include (but are not limited to):
+- "Step Into The Chamber"
+- "Join The Society"
+- "Become Part Of..."
+- "Register Now"
+- "Start Your Journey"
+- Any similar CTA/promotional phrases
+
+Replace removed sections with:
+- cleaner spacing
+- elegant layout balancing
+- informational content if necessary
+
+Avoid abrupt empty areas.
+
+---
+
+### 3. Preserve Visual Consistency
+After removing the sections:
+- maintain responsive layout
+- maintain alignment and spacing
+- avoid awkward gaps
+- ensure animations do not trigger for removed elements
+- remove unused imports/components related to registration sections
+
+---
+
+### 4. Cleanup
+Also remove:
+- unused state variables
+- unused hooks
+- unused CSS classes
+- unused animations
+- unused routes/components tied to registration CTA sections
+
+Ensure no console errors remain.
+
+---
+
+## Design Goal
+The website should now feel:
+- premium
+- minimal
+- elegant
+- institution-focused
+- non-commercial
+- less recruitment-oriented
+
+The transition after removals should feel intentional and polished.

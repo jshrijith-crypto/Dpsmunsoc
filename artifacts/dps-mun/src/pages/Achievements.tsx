@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { Shield, ArrowRight } from "lucide-react";
+import { Shield } from "lucide-react";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -405,38 +404,6 @@ export default function Achievements() {
                 leadership, adjudication expertise, and strong reputation
                 within the MUN circuit.
               </p>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── FINAL CTA ── */}
-        <section className="py-32 border-t border-white/[0.06] relative overflow-hidden">
-          <div
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full blur-[120px] opacity-30 pointer-events-none"
-            style={{ background: "hsl(var(--primary) / 0.4)" }}
-          />
-          <div className="container mx-auto px-4 relative z-10 text-center">
-            <motion.div
-              variants={fadeUp}
-              custom={0}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VIEWPORT}
-              className="max-w-2xl mx-auto"
-            >
-              <h2 className="text-5xl md:text-6xl font-serif mb-6">
-                Write Your Chapter
-              </h2>
-              <p className="text-xl text-primary/80 font-light mb-12">
-                Every award here started with one delegate stepping up to the
-                podium.
-              </p>
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-medium text-lg hover:bg-primary/90 transition-colors duration-300"
-              >
-                Register Now <ArrowRight className="w-5 h-5" />
-              </Link>
             </motion.div>
           </div>
         </section>

@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Globe, Users, Trophy, ChevronRight, Award, Building2, Lightbulb } from "lucide-react";
+import { Globe, Users, Trophy, Award, Building2, Lightbulb } from "lucide-react";
 import heroBgVideo from "@assets/Not_just_debates._Not_just_resolutions.A_generation_of_voices__1778224666197.mp4";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
@@ -80,11 +80,6 @@ export default function Home() {
             <Link href="/events">
               <Button size="lg" className="h-14 px-10 text-base uppercase tracking-widest">
                 Explore Events
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button variant="outline" size="lg" className="h-14 px-10 text-base uppercase tracking-widest border-white/30 text-white hover:bg-white/10 hover:border-white/50">
-                Register Now
               </Button>
             </Link>
           </motion.div>
@@ -273,25 +268,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 bg-primary/5 border-t border-primary/20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
-
-        <div className="container relative z-10 mx-auto px-4 md:px-8 text-center max-w-3xl">
-          <h2 className="text-4xl md:text-5xl font-serif mb-6">Step into the Chamber</h2>
-          <p className="text-lg text-muted-foreground mb-10 font-light">
-            Your journey into international diplomacy and high-stakes debate begins here.
-            Join the DPS MUN Society today.
-          </p>
-          <Link href="/register">
-            <Button size="lg" className="h-14 px-10 text-lg uppercase tracking-wide group">
-              Submit Application
-              <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }
