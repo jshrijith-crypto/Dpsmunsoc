@@ -1,0 +1,114 @@
+# PRD: Reconnect Website to Existing Database & Restore Admin Access
+
+## Objective
+Reconnect the website to the previously used database and fully restore admin panel functionality exactly as it worked earlier.
+
+The website was previously connected successfully, and that architecture/functionality should now be reinstated cleanly.
+
+---
+
+# Core Requirements
+
+## 1. Restore Database Connection
+
+Reconnect the website backend to the existing database previously used by the project.
+
+Requirements:
+- restore environment variable configuration
+- reconnect database client/setup
+- ensure secure connection handling
+- verify database operations work correctly
+- restore all necessary schemas/models/configuration
+
+The application should properly communicate with the database again.
+
+---
+
+# 2. Restore Admin Page Access
+
+Re-enable the admin system and admin page functionality.
+
+This includes:
+- admin route access
+- authentication/session handling
+- admin dashboard visibility
+- protected route behavior
+- login persistence (if previously implemented)
+
+The admin page should function exactly like before.
+
+---
+
+# 3. Restore Existing Functionalities
+
+Ensure previously working database-powered features are operational again, including:
+- registrations/submissions
+- contact form storage
+- authentication/session handling
+- admin data viewing
+- any existing CRUD operations
+- MongoDB/database queries
+- backend API communication
+
+Reconnect all broken integrations.
+
+---
+
+# 4. Environment Variable Configuration
+
+Ensure:
+- `.env` usage is restored properly
+- secrets are NOT hardcoded
+- database URI is securely referenced
+- environment loading works correctly in Replit
+
+Example:
+- MongoDB URI
+- session secrets
+- auth secrets
+- API keys if applicable
+
+---
+
+# 5. Admin Security
+
+Ensure:
+- protected admin routes
+- unauthorized users cannot access admin panel
+- sessions/authentication work securely
+- database credentials remain hidden
+
+---
+
+# 6. Backend Verification
+
+Verify:
+- server starts correctly
+- database connects successfully
+- API routes function
+- admin routes work
+- no console/backend errors exist
+
+---
+
+# 7. Maintain Existing Frontend Design
+
+DO NOT:
+- redesign the website
+- alter UI styling unnecessarily
+- modify layout/theme
+- change typography
+- affect responsiveness
+
+Only restore backend/database/admin connectivity.
+
+---
+
+# Expected Final Result
+
+The website should:
+- function like the earlier connected version
+- communicate properly with the database
+- allow admin access again
+- store/retrieve data correctly
+- preserve current UI improvements and latest frontend design
