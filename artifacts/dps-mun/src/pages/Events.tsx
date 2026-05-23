@@ -47,7 +47,7 @@ export default function Events() {
   }, []);
 
   return (
-    <div className="min-h-screen pt-24 pb-32 relative">
+    <div className="pt-24 pb-32 relative">
       <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8 relative z-10">
 
