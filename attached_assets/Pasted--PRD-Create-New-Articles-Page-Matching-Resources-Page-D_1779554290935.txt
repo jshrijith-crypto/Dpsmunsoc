@@ -1,0 +1,123 @@
+# PRD: Create New “Articles” Page Matching Resources Page Design
+
+## Objective
+Create a brand-new “Articles” page for the website that visually matches the existing Resources page design and aesthetic.
+
+The Articles page will contain downloadable/viewable PDF article cards using the same elegant black-and-gold design language already used throughout the site.
+
+Two PDF article files will be uploaded and must be integrated into the page.
+
+---
+
+# Design Requirements
+
+The new Articles page should:
+- visually match the existing Resources page
+- preserve the premium black/gold aesthetic
+- use the same typography hierarchy
+- use the same card styling
+- use the same spacing system
+- maintain the same responsive behavior
+- feel like a natural extension of the website
+
+Use the Resources page as the visual/design reference.
+
+---
+
+# Page Structure
+
+## Hero/Header Section
+
+Create a top section similar to Resources with:
+
+### Small Label
+`THE JOURNAL`
+
+### Main Heading
+`Articles`
+
+### Description Text
+Use elegant editorial-style text such as:
+
+“Curated analysis, perspectives, and research exploring diplomacy, international relations, policy, and global discourse.”
+
+Maintain the same visual hierarchy as the Resources page.
+
+---
+
+# Articles Section
+
+Create a section displaying the uploaded PDFs as article cards.
+
+Each article card should include:
+- PDF/file icon
+- article title
+- file type indicator (`PDF`)
+- clean metadata styling
+- action button
+
+Use the same visual card design as the brochure/resource cards.
+
+---
+
+# File Integration
+
+The two uploaded PDF files must:
+- be properly linked
+- open/download correctly
+- be stored and referenced cleanly within the project
+
+Buttons may say:
+- “Read Article”
+OR
+- “Open PDF”
+
+Maintain consistency across both cards.
+
+---
+
+# Navigation
+
+Add “Articles” to the website navigation/menu.
+
+The route should be:
+`/articles`
+
+Ensure routing works properly.
+
+---
+
+# Responsiveness
+
+The page must:
+- look polished on desktop
+- remain fully responsive on tablet/mobile
+- maintain spacing consistency
+- preserve readability
+
+---
+
+# Constraints
+
+DO NOT:
+- redesign the existing website style
+- alter the Resources page
+- change the current theme
+- introduce bright/new colors
+- add unnecessary animations
+- modify unrelated pages
+
+Only create and integrate the new Articles page.
+
+---
+
+# Final Goal
+
+The final Articles page should feel:
+- intellectual
+- editorial
+- premium
+- elegant
+- institutionally polished
+
+It should look like an official publication archive belonging to the society.

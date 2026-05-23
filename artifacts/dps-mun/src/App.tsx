@@ -15,6 +15,7 @@ import TheForum from "@/pages/TheForum";
 import FutureMUN from "@/pages/FutureMUN";
 import Achievements from "@/pages/Achievements";
 import Resources from "@/pages/Resources";
+import Articles from "@/pages/Articles";
 import Register from "@/pages/Register";
 import Team from "@/pages/Team";
 import Contact from "@/pages/Contact";
@@ -36,6 +37,7 @@ function Router() {
           <Route path="/events/future-mun" component={FutureMUN} />
           <Route path="/achievements" component={Achievements} />
           <Route path="/resources" component={Resources} />
+          <Route path="/articles" component={Articles} />
           <Route path="/register" component={Register} />
           <Route path="/team" component={Team} />
           <Route path="/contact" component={Contact} />
