@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -50,6 +51,12 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <div className="h-6 w-px bg-white/10"></div>
+          <Link href="/register">
+            <Button variant="default" className="uppercase tracking-wide font-semibold">
+              Register Now
+            </Button>
+          </Link>
         </nav>
 
         {/* Mobile Toggle */}
@@ -76,6 +83,11 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <Link href="/register" onClick={() => setIsOpen(false)}>
+            <Button className="w-full mt-4 uppercase tracking-wide font-semibold">
+              Register Now
+            </Button>
+          </Link>
         </div>
       )}
     </header>
