@@ -126,7 +126,7 @@ export default function About() {
               transition={{ duration: 0.8 }}
               className="lg:col-span-5"
             >
-              <span className="text-primary text-xs font-medium tracking-widest uppercase mb-4 block">About DPS MUNSOC</span>
+              <span className="text-primary text-sm font-medium tracking-widest uppercase mb-4 block">About DPS MUNSOC</span>
               <h2 className="text-4xl md:text-6xl font-serif mb-8 leading-tight">Built By Students.<br/>Driven By Ideas.</h2>
             </motion.div>
             
@@ -210,7 +210,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-24"
           >
-            <span className="text-primary text-xs font-medium tracking-widest uppercase mb-4 block">Impact</span>
+            <span className="text-primary text-sm font-medium tracking-widest uppercase mb-4 block">Impact</span>
             <h2 className="text-4xl md:text-6xl font-serif mb-6">Beyond Debate.<br/>Beyond Conferences.</h2>
             <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
               The society develops more than speakers.
