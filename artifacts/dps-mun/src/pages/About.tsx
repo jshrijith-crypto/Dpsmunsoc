@@ -2,9 +2,8 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   Globe, Star, BookOpen, Target,
-  ExternalLink, CheckCircle2, Sparkles
+  CheckCircle2, Sparkles
 } from "lucide-react";
-import { SiInstagram } from "react-icons/si";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
 const fadeInUp = {
@@ -199,39 +198,6 @@ export default function About() {
             </motion.div>
           </div>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto text-center relative mb-24"
-          >
-            <p className="text-3xl md:text-5xl font-serif text-foreground/90 italic leading-tight">
-              "Some of the world's biggest problems begin getting solved around a table, one well-researched speech at a time."
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="flex justify-center"
-          >
-            <a 
-              href="https://www.instagram.com/dps.munsoc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center p-8 md:p-12 rounded-3xl bg-white/[0.02] border border-primary/30 hover:border-primary/60 transition-all duration-500 hover:bg-white/[0.04] backdrop-blur-sm w-full max-w-md"
-            >
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 mb-6">
-                <SiInstagram className="text-primary w-8 h-8" />
-              </div>
-              <h4 className="text-2xl font-medium mb-3">@dps.munsoc</h4>
-              <p className="text-primary font-medium flex items-center justify-center gap-2">
-                Follow on Instagram <ExternalLink className="w-4 h-4" />
-              </p>
-            </a>
-          </motion.div>
         </div>
       </section>
 
