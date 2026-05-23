@@ -259,17 +259,6 @@ export default function About() {
             ))}
           </div>
 
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <p className="text-2xl md:text-4xl font-serif italic text-primary/90 leading-relaxed">
-              "The society exists to shape thoughtful individuals capable of creating meaningful change, locally and globally."
-            </p>
-          </motion.div>
         </div>
       </section>
 
