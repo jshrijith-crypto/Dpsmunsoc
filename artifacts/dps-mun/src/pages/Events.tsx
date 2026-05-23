@@ -47,12 +47,12 @@ export default function Events() {
   }, []);
 
   return (
-    <div className="pt-24 pb-32 relative">
+    <div className="pt-24 pb-12 relative">
       <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8 relative z-10">
 
         {/* Header */}
-        <div className="max-w-4xl mb-24">
+        <div className="max-w-4xl mb-12">
           <motion.div {...fadeInUp}>
             <div className="text-sm font-medium tracking-widest text-primary uppercase mb-4">Our Events</div>
             <h1 className="text-5xl md:text-7xl font-serif font-bold mb-8">The Conference Ecosystem</h1>

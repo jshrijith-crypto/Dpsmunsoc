@@ -27,7 +27,7 @@ function Router() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="relative">
+      <main className="flex-1 relative">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/about" component={About} />
