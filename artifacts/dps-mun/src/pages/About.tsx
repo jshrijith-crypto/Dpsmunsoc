@@ -138,10 +138,7 @@ export default function About() {
               className="lg:col-span-7 space-y-6 text-lg text-muted-foreground font-light leading-relaxed"
             >
               <p>
-                The Department of Professional Studies (DPS) Debate and MUN Society at CHRIST (Deemed to be University) is a student-led organisation focused on diplomacy, public speaking, negotiation, and critical discourse. Through debate, policy simulation, and Model United Nations conferences, the society creates a platform for students to develop confidence, analytical thinking, and leadership in high-pressure environments.
-              </p>
-              <p>
-                The society is centred around two major initiatives each year. The Forum serves as the intra-departmental platform featuring IntraMUN, Synthesis, and PolicyX, offering students structured exposure to debate and diplomacy. Future MUN, the society's flagship inter-collegiate conference, brings together delegates from multiple institutions for immersive committee simulations and intellectual exchange.
+                The Department of Professional Studies (DPS) Debate and MUN Society at CHRIST (Deemed to be University) is a student-led organisation focused on diplomacy, public speaking, negotiation, and critical discourse. Through debate, policy simulation, and Model United Nations conferences, the society creates a platform for students to develop confidence, analytical thinking, and leadership in high-pressure environments. The society is centred around two major initiatives each year: The Forum, featuring IntraMUN, Synthesis, and PolicyX, and Future MUN, its flagship inter-collegiate conference that brings together delegates from multiple institutions for committee simulations and intellectual exchange.
               </p>
               <p>
                 Beyond conferences, the society conducts workshops, training sessions, and mentorship initiatives that strengthen research, communication, negotiation, and decision-making skills. With a strong culture of collaboration and global awareness, DPS MUNSOC continues to cultivate students who are articulate, informed, and prepared for meaningful leadership beyond the classroom.
