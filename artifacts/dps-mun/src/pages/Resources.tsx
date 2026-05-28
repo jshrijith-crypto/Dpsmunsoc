@@ -27,7 +27,7 @@ const categories = [
     title: "Rulebooks",
     icon: Archive,
     files: [
-      { name: "INTRA MUN Rulebook", size: "6.9 MB", href: "/intramun-rulebook.pdf", download: "INTRA MUN Rulebook.pdf" },
+      { name: "IntraMUN Rulebook", size: "6.9 MB", href: "/intramun-rulebook.pdf", download: "IntraMUN Rulebook.pdf" },
       { name: "Policy X Rulebook", size: "7.3 MB", href: "/policyX-rulebook.pdf", download: "Policy X Rulebook.pdf" },
       { name: "Synthesis Rulebook", size: "8.9 MB", href: "/synthesis-rulebook.pdf", download: "Synthesis Rulebook.pdf" },
     ]
