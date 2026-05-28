@@ -1,0 +1,94 @@
+# PRD: Add One Additional PDF Article to Existing Articles Page
+
+## Objective
+Add one new PDF article card to the existing Articles page while preserving the current design, layout, spacing, and functionality exactly as it already is.
+
+A new PDF file will be uploaded and must be integrated cleanly into the Articles section.
+
+---
+
+# IMPORTANT
+
+The current Articles page is already visually perfect.
+
+DO NOT redesign, restructure, or restyle the page.
+
+Only add one additional article entry consistent with the existing cards.
+
+---
+
+# Required Changes
+
+## 1. Integrate Uploaded PDF
+
+Add the newly uploaded PDF article into the Articles page.
+
+Requirements:
+- properly store/reference the PDF
+- ensure the file opens/downloads correctly
+- maintain clean project structure
+
+---
+
+# 2. Create New Article Card
+
+Create one additional article card matching the existing design EXACTLY.
+
+The new card must match:
+- dimensions
+- spacing
+- typography
+- icon styling
+- hover behavior
+- button styling
+- card border/background
+- responsiveness
+
+Use the existing article cards as the design reference.
+
+---
+
+# 3. Article Card Content
+
+The new article card should include:
+- article title
+- author name
+- short description/excerpt
+- PDF label
+- action button
+
+Use the same formatting hierarchy as the existing article cards.
+
+---
+
+# 4. Layout Preservation
+
+Ensure:
+- card grid alignment remains clean
+- spacing remains balanced
+- responsiveness stays intact
+- desktop/tablet/mobile layouts remain polished
+
+The new card should feel naturally integrated into the existing layout.
+
+---
+
+# VERY IMPORTANT CONSTRAINTS
+
+DO NOT:
+- redesign the Articles page
+- change hero section
+- modify typography system
+- alter animations
+- change existing article cards
+- adjust color palette
+- modify navbar/footer
+- affect other pages
+
+ONLY add the new article seamlessly into the current page.
+
+---
+
+# Final Goal
+
+The Articles page should look exactly the same as it does now — simply with one additional professionally integrated article card added to the archive.

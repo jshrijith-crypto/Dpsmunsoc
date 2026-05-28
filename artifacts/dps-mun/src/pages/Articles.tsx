@@ -20,6 +20,14 @@ const articles = [
     href: "/tamil-nadu-election-2026.pdf",
     filename: "Tamil-Nadu-Election-2026.pdf",
   },
+  {
+    title: "NEET 2026: A Systemic Negligence That Failed Over 2 Million Medical Aspirants",
+    author: "Lionna Sharley",
+    description:
+      "An examination of the NEET UG 2026 paper leak scandal — tracing the systemic failures, the CBI probe, the emotional toll on over 2.28 million aspirants, and the urgent case for overhauling India's examination infrastructure.",
+    href: "/neet-2026-article.pdf",
+    filename: "NEET-2026-Article.pdf",
+  },
 ];
 
 export default function Articles() {
