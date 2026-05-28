@@ -15,7 +15,7 @@ const categories = [
     ]
   },
   {
-    title: "Study Guides",
+    title: "Background Guides",
     icon: Book,
     files: [
       { name: "UNSC: Nuclear Non-Proliferation", size: "5.6 MB" },
