@@ -216,20 +216,6 @@ export default function Home() {
             viewport={{ once: true }}
             className="mb-24"
           >
-            <div className="flex flex-wrap justify-center gap-4 md:gap-6 mb-8">
-              {['ACCA', 'CPA', 'CFA', 'CIMA', 'CA'].map((cert) => (
-                <motion.div 
-                  key={cert}
-                  variants={fadeInUp}
-                  className="px-8 py-4 rounded-xl bg-white/[0.02] border border-primary/30 text-primary font-medium tracking-widest text-lg backdrop-blur-sm"
-                >
-                  {cert}
-                </motion.div>
-              ))}
-            </div>
-            <p className="text-center text-muted-foreground text-sm uppercase tracking-widest">
-              Globally recognised pathways integrated with academic excellence.
-            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-24 max-w-6xl mx-auto">
