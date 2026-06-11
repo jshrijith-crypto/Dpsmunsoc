@@ -126,7 +126,7 @@ export default function About() {
               transition={{ duration: 0.8 }}
               className="lg:col-span-5"
             >
-              <span className="text-primary text-base font-medium tracking-widest uppercase mb-4 block">About DPS MUNSOC</span>
+              <span className="text-primary text-sm font-medium tracking-widest uppercase mb-4 block">About DPS MUNSOC</span>
               <h2 className="text-4xl md:text-6xl font-serif mb-8 leading-tight">Built By Students.<br/>Driven By Ideas.</h2>
             </motion.div>
             
@@ -135,7 +135,7 @@ export default function About() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="lg:col-span-7 space-y-6 text-xl text-muted-foreground font-light leading-relaxed"
+              className="lg:col-span-7 space-y-6 text-lg text-muted-foreground font-light leading-relaxed"
             >
               <p>
                 The Department of Professional Studies (DPS) Debate and MUN Society at CHRIST (Deemed to be University) is a student-led organisation focused on diplomacy, public speaking, negotiation, and critical discourse. Through debate, policy simulation, and Model United Nations conferences, the society creates a platform for students to develop confidence, analytical thinking, and leadership in high-pressure environments. The society is centred around two major initiatives each year: The Forum, featuring IntraMUN, Synthesis, and PolicyX, and Future MUN, its flagship inter-collegiate conference that brings together delegates from multiple institutions for committee simulations and intellectual exchange.
