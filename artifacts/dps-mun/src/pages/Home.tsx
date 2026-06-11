@@ -202,9 +202,9 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-center mb-24 max-w-3xl mx-auto"
           >
-            <span className="text-primary text-xs font-medium tracking-widest uppercase mb-4 block">About DPS</span>
+            <span className="text-primary text-sm font-medium tracking-widest uppercase mb-4 block">About DPS</span>
 
-            <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
+            <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
               What began in 2002 as the Centre for Career Advancement evolved into a dynamic professional ecosystem built to prepare students for the real world, not just examinations.
             </p>
           </motion.div>
