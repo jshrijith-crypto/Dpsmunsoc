@@ -34,8 +34,12 @@ export default function Home() {
             loop
             muted
             playsInline
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
             aria-hidden="true"
-            className="w-full h-full object-cover object-center"
+            tabIndex={-1}
+            className="w-full h-full object-cover object-center pointer-events-none"
           >
             <source src={heroBgVideo} type="video/mp4" />
           </video>
