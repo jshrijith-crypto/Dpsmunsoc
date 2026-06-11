@@ -138,7 +138,7 @@ export default function Home() {
               className="lg:col-span-6 space-y-8"
             >
               <div>
-                <span className="text-primary text-xs font-medium tracking-widest uppercase mb-4 block">About Christ University</span>
+                <span className="text-primary text-sm font-medium tracking-widest uppercase mb-4 block">About Christ University</span>
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-tight">
                   Excellence & Service<br/>Since 1969
                 </h2>
