@@ -1,0 +1,135 @@
+# PRD: Fix MongoDB Connection for Published Replit Website
+
+## Objective
+
+Fix the database connection issue so that the published website connects reliably to MongoDB Atlas even when the Replit editor/workspace is closed.
+
+The website currently appears to connect to the database only when the Replit workspace is active. This must be corrected so the deployed website works independently.
+
+## Current Stack
+
+* Hosting: Replit
+* Backend: Node.js
+* Database: MongoDB Atlas
+* Stored data:
+
+  * sessions
+  * registrations
+  * contact form submissions
+
+## Important Security Rule
+
+Do NOT connect the frontend directly to MongoDB.
+
+MongoDB credentials must never be placed inside frontend code.
+
+Correct structure:
+
+Frontend website
+→ Node.js backend API
+→ MongoDB Atlas
+
+The MongoDB connection string must only exist in secure environment variables.
+
+## Required Fixes
+
+1. Ensure the Node.js backend is part of the deployed Replit app, not only the development workspace.
+
+2. Ensure the frontend sends requests to the deployed backend API, not localhost or temporary development URLs.
+
+3. Replace any frontend API calls such as:
+
+   * localhost
+   * 127.0.0.1
+   * temporary Replit dev URLs
+
+   with proper production-safe API routes.
+
+4. Store the MongoDB Atlas connection string in Replit Secrets / Environment Variables.
+
+Use an environment variable such as:
+
+MONGODB_URI
+
+Do not hardcode the MongoDB URI anywhere in the codebase.
+
+5. Ensure the backend connects to MongoDB Atlas on server startup.
+
+6. Add proper error handling for database connection failures.
+
+7. Add a health check route such as:
+
+GET /api/health
+
+It should return:
+
+* server status
+* MongoDB connection status
+
+8. Ensure these website features work on the published URL even after closing Replit:
+
+   * registration form submission
+   * contact form submission
+   * admin sessions/login
+   * viewing stored registrations/contact data in admin panel
+
+## MongoDB Atlas Configuration
+
+Check MongoDB Atlas Network Access.
+
+If needed, configure access so the deployed Replit backend can connect.
+
+Do NOT expose the database publicly unless necessary.
+
+If 0.0.0.0/0 is used temporarily for testing, mention that it is less secure and should be restricted later if possible.
+
+## Session Handling
+
+Fix session storage so admin login/session functionality works on the deployed website.
+
+Requirements:
+
+* sessions should not depend on Replit workspace memory only
+* sessions should persist properly using MongoDB or a production-safe session store
+* admin login should work from the published website
+* closing the Replit editor should not break admin sessions
+
+## Production Requirements
+
+The deployed website must work independently from the Replit development workspace.
+
+After deployment:
+
+* close the Replit editor
+* open the published website URL
+* test registration form
+* test contact form
+* test admin login
+* verify data appears in MongoDB Atlas
+
+## Do Not Change
+
+Do NOT change:
+
+* website design
+* animations
+* current aesthetics
+* event pages
+* homepage layout
+* navbar
+* forms design
+* admin page design
+
+Only fix backend/database connectivity and production deployment configuration.
+
+## Acceptance Criteria
+
+* Published website connects to MongoDB Atlas without the Replit editor being open
+* registrations are saved successfully
+* contact submissions are saved successfully
+* admin sessions/login work correctly
+* no MongoDB credentials are exposed in frontend code
+* frontend communicates only with backend API routes
+* backend uses environment variables securely
+* health check confirms MongoDB connection
+* current website design remains unchanged
