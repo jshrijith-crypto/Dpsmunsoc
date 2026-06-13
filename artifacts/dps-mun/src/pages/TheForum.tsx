@@ -205,6 +205,7 @@ export default function TheForum() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="relative group border border-white/10 bg-white/[0.01] hover:bg-white/[0.03] transition-colors duration-400 rounded-3xl overflow-hidden"
+              style={{ scrollMarginTop: "96px" }}
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300" />
 

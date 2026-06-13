@@ -1,0 +1,73 @@
+# PRD: Fix Logo Showcase Smooth Scroll Position
+
+## Objective
+
+Fix the scroll behavior for the three logos in THE FORUM showcase section.
+
+Currently, when clicking the IntraMUN, Policy X, or Synthesis logo, the page scrolls too far down and lands around the lower portion of the event card, hiding or cutting off the event card heading.
+
+The desired behavior is that clicking a logo should scroll to the corresponding event card and show the whole card properly, including the title/header at the top.
+
+## Required Behavior
+
+When clicking:
+
+* IntraMUN logo → scroll to the IntraMUN event card
+* Policy X logo → scroll to the Policy X event card
+* Synthesis logo → scroll to the Synthesis event card
+
+The scroll destination should align so that:
+
+* the full event card is visible as much as possible
+* the event title is clearly visible
+* the card heading is not hidden behind the navbar/header
+* the scroll does not land on the Register Now / Learn More button area
+* the selected card feels like the main focused section on screen
+
+## Technical Requirements
+
+Use proper scroll offset handling.
+
+Possible solutions:
+
+1. Add `scroll-margin-top` to each event card anchor target.
+2. Adjust the smooth scroll function to account for fixed/sticky navbar height.
+3. Use `element.scrollIntoView()` with correct positioning, such as `block: "start"`, combined with CSS scroll margin.
+
+Recommended CSS approach:
+
+```css
+.event-card-anchor {
+  scroll-margin-top: 120px;
+}
+```
+
+Adjust the value based on the actual navbar/header height.
+
+## Important Preservation Rules
+
+Do NOT change:
+
+* event card design
+* event card content
+* THE FORUM logo showcase design
+* logo hover effects
+* existing animations
+* existing colors
+* layout
+* responsiveness
+* buttons
+* registration links
+* Learn More functionality
+
+Only fix the scroll positioning.
+
+## Acceptance Criteria
+
+* Clicking each logo scrolls to the correct event card.
+* The event title/heading is visible after scrolling.
+* The card is not cut off at the top.
+* The page does not scroll too far down to the button area.
+* Smooth scrolling still works.
+* Desktop and mobile behavior are both correct.
+* Existing aesthetics and animations remain unchanged.
