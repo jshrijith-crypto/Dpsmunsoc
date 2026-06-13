@@ -158,8 +158,8 @@ export default function TheForum() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
               { logo: logoIntraMUN, alt: "IntraMUN 2026", anchor: "intramun-2026" },
-              { logo: logoPolicyX, alt: "Policy X 2026", anchor: "policy-x" },
               { logo: logoSynthesis, alt: "Synthesis 2026", anchor: "synthesis-2026" },
+              { logo: logoPolicyX, alt: "Policy X 2026", anchor: "policy-x" },
             ].map(({ logo, alt, anchor }) => (
               <motion.button
                 key={anchor}
