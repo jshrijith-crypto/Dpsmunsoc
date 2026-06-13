@@ -10,6 +10,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Calendar, MapPin, ArrowRight, ChevronLeft } from "lucide-react";
+import logoIntraMUN from "@assets/Proposal_doc_-_IntraMUN_1781350603417.png";
+import logoPolicyX from "@assets/Proposal_doc_-_PolicyX_1781350603417.png";
+import logoSynthesis from "@assets/Proposal_doc_-_synthesis_1781350603418.png";
 
 type EventDetail = {
   id: string;
@@ -139,10 +142,63 @@ export default function TheForum() {
           </motion.div>
         </div>
 
+        {/* Logo Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-24"
+        >
+          <div className="text-center mb-12">
+            <div className="text-sm font-medium tracking-widest text-primary uppercase mb-3">The Forum</div>
+            <p className="text-lg text-muted-foreground font-light">The flagship event ecosystem of DPS MUN Society.</p>
+            <div className="mt-6 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {[
+              { logo: logoIntraMUN, alt: "IntraMUN 2026", anchor: "intramun-2026" },
+              { logo: logoPolicyX, alt: "Policy X 2026", anchor: "policy-x" },
+              { logo: logoSynthesis, alt: "Synthesis 2026", anchor: "synthesis-2026" },
+            ].map(({ logo, alt, anchor }) => (
+              <motion.button
+                key={anchor}
+                whileHover={{ scale: 1.03 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                onClick={() => {
+                  document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="group relative flex items-center justify-center p-8 rounded-2xl bg-black border border-primary/20 hover:border-primary/50 backdrop-blur-sm transition-colors duration-300 cursor-pointer overflow-hidden"
+                style={{ boxShadow: "0 0 0 0 transparent" }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 28px 4px hsl(43 74% 49% / 0.15)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 0 0 transparent";
+                }}
+              >
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  style={{
+                    background: "linear-gradient(105deg, transparent 40%, hsl(43 74% 49% / 0.06) 50%, transparent 60%)",
+                  }}
+                />
+                <img
+                  src={logo}
+                  alt={alt}
+                  className="h-16 w-auto object-contain select-none relative z-10"
+                  draggable={false}
+                  loading="lazy"
+                />
+              </motion.button>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Sub-Event List */}
         <div className="space-y-16">
           {subEvents.map((event, index) => (
             <motion.div
+              id={event.id}
               key={event.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}

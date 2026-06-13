@@ -1,0 +1,199 @@
+# PRD: Add Premium "THE FORUM" Logo Showcase Navigation Section
+
+## Objective
+
+Enhance the existing "THE FORUM" section by adding a premium logo showcase strip above the existing event cards.
+
+The purpose is to elevate the visual identity of THE FORUM and establish IntraMUN, Policy X, and Synthesis as flagship event brands while preserving the current event cards and website aesthetics.
+
+---
+
+## Critical Requirement
+
+DO NOT:
+
+* Remove any existing event cards
+* Change event card layouts
+* Change event content
+* Change typography
+* Change spacing of existing cards
+* Change existing animations
+* Change responsiveness
+* Change button styling
+* Change current THE FORUM functionality
+
+This is an enhancement only.
+
+The current design should remain intact.
+
+---
+
+## New Section Placement
+
+Place a new premium showcase section directly above the existing THE FORUM event cards.
+
+Structure:
+
+THE FORUM
+
+Flagship Event Ecosystem of DPS MUN Society
+
+[ IntraMUN Logo ] [ Policy X Logo ] [ Synthesis Logo ]
+
+↓
+
+Existing event cards remain below
+
+---
+
+## Logo Assets
+
+I will upload:
+
+* IntraMUN logo
+* Policy X logo
+* Synthesis logo
+
+Use these uploaded files.
+
+---
+
+## Logo Showcase Layout
+
+Desktop:
+
+Display the three logos in a single row.
+
+Example:
+
+[ IntraMUN ]     [ Policy X ]     [ Synthesis ]
+
+Centered horizontally.
+
+Maintain generous spacing.
+
+Do not overcrowd.
+
+Mobile:
+
+Stack logos vertically or use a responsive horizontal scroll layout.
+
+Must remain elegant and responsive.
+
+---
+
+## Logo Card Styling
+
+Each logo should appear inside a premium card.
+
+Card style:
+
+* Black background
+* Very subtle gold border
+* Slight glassmorphism effect
+* Rounded corners
+* Consistent sizing
+* Premium luxury aesthetic matching the rest of the website
+
+Cards should visually belong to the existing DPS MUN design system.
+
+---
+
+## Hover Effects
+
+On desktop hover:
+
+* Slight scale increase (1.03x maximum)
+* Soft gold glow
+* Elegant gold reflection sweep
+* Smooth transition
+
+DO NOT:
+
+* Bounce
+* Rotate
+* Flash
+* Use excessive animation
+
+The effect should feel professional and institutional.
+
+---
+
+## Navigation Functionality
+
+Each logo acts as navigation.
+
+Clicking:
+
+IntraMUN Logo
+→ Smoothly scroll to the IntraMUN card below
+
+Policy X Logo
+→ Smoothly scroll to the Policy X card below
+
+Synthesis Logo
+→ Smoothly scroll to the Synthesis card below
+
+Requirements:
+
+* Smooth scrolling
+* No page reload
+* No route change
+* No popup
+* No modal
+
+Simply navigate users to the relevant event card already on the page.
+
+---
+
+## Section Introduction
+
+Above the logos display:
+
+Title:
+THE FORUM
+
+Subtitle:
+The flagship event ecosystem of DPS MUN Society.
+
+Optional decorative gold divider beneath title.
+
+Must match the current black-gold visual identity.
+
+---
+
+## Visual Hierarchy
+
+The new logo showcase should:
+
+1. Introduce THE FORUM
+2. Establish event branding
+3. Guide users toward event cards
+
+The event cards should still remain the primary source of information.
+
+The logos are meant to elevate branding and navigation.
+
+---
+
+## Performance Requirements
+
+* Lazy load logo assets if necessary
+* Maintain current page performance
+* Maintain responsiveness
+* No layout shifts
+* No impact on existing animations
+
+---
+
+## Acceptance Criteria
+
+* New logo showcase appears above THE FORUM cards
+* All three uploaded logos are displayed professionally
+* Hover effects are elegant and subtle
+* Clicking logos smoothly scrolls to corresponding event cards
+* Existing event cards remain unchanged
+* Existing aesthetics remain unchanged
+* Mobile responsiveness remains intact
+* Section feels premium, institutional, and conference-grade
+* Final result should resemble a flagship university conference platform rather than a typical student club events page
