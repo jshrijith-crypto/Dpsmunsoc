@@ -33,6 +33,10 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get("/api/healthz", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 const sessionSecret = process.env["SESSION_SECRET"];
 if (!sessionSecret) {
   throw new Error("SESSION_SECRET environment variable is required.");
