@@ -1,0 +1,59 @@
+# Global Page Scroll Reset Enhancement
+
+## Objective
+
+Improve navigation experience across the DPS MUNSOC website by ensuring that every page opens from the top when a user navigates between pages.
+
+## Current Issue
+
+When a user scrolls to any position on a page and then navigates to another page, the browser preserves the previous scroll position. As a result, the next page may open midway or at the bottom, causing users to miss important content and creating a confusing experience.
+
+## Desired Behavior
+
+For every internal page transition across the website:
+
+* The newly opened page must always begin from the top.
+* Previous scroll positions must never be preserved.
+* The transition should smoothly scroll to the top.
+* The behavior must work consistently on desktop, tablet, and mobile devices.
+* The solution should apply globally across all website pages without requiring page-specific implementation.
+
+## User Scenarios
+
+### Scenario 1
+
+* User scrolls to the bottom of a page.
+* User clicks a navigation item.
+* The next page loads and smoothly starts from the very top.
+
+### Scenario 2
+
+* User scrolls halfway through a page.
+* User navigates to another page.
+* The destination page begins from the top regardless of the previous position.
+
+### Scenario 3
+
+* User accesses the website from a mobile device.
+* User navigates between any pages.
+* Every page consistently opens from the top.
+
+## Technical Requirements
+
+* Implement a global solution that executes on every page load.
+* Disable browser behavior that restores previous scroll positions.
+* Trigger a smooth scroll-to-top action whenever a new page is opened.
+* Ensure compatibility with all modern browsers and mobile devices.
+* Verify functionality across every page of the website before deployment.
+
+## Acceptance Criteria
+
+✅ Every page opens from the top.
+
+✅ No page remembers the previous page's scroll position.
+
+✅ Works on desktop and mobile.
+
+✅ Smooth scrolling behavior is visible during page transitions.
+
+✅ Implemented globally across the entire website.
