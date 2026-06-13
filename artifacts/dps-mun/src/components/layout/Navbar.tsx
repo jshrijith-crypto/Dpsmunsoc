@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@assets/logo_(3)_1781348283059.png";
 
 const links = [
   { href: "/", label: "Home" },
@@ -22,9 +23,12 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-primary rounded flex items-center justify-center text-primary-foreground font-serif font-bold text-xl transition-transform group-hover:scale-105">
-            D
-          </div>
+          <img
+            src={logo}
+            alt="DPS MUN Society"
+            className="h-11 md:h-13 w-auto object-contain transition-transform group-hover:scale-105 select-none"
+            draggable={false}
+          />
           <div className="flex flex-col">
             <span className="font-serif font-semibold tracking-wide text-lg leading-tight uppercase">
               DPS MUN

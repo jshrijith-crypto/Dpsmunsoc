@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import LogoIntro from "@/components/layout/LogoIntro";
 
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -69,6 +70,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <LogoIntro />
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>

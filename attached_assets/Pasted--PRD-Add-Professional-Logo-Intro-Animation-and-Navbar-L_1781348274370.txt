@@ -1,0 +1,111 @@
+# PRD: Add Professional Logo Intro Animation and Navbar Logo
+
+## Objective
+
+Add a premium, professional logo intro animation to the homepage and place the DPS MUNSOC logo in the top-left corner/navbar area permanently.
+
+## Important Rule
+
+Do NOT change the current website design, effects, animations, colors, layout, hero video styling, navigation structure, or overall aesthetics. Only add the logo intro and navbar logo.
+
+## Logo File
+
+I will upload the logo image into the project assets folder. Use that logo file for both:
+
+1. The intro animation
+2. The top-left navbar logo
+
+## Part 1: Homepage Logo Intro Animation
+
+### Behavior
+
+When a visitor opens the website for the first time in a browser session:
+
+1. Show a full-screen black intro overlay.
+2. Display the DPS MUNSOC logo in the center.
+3. Animate it professionally:
+
+   * smooth fade-in
+   * slight scale-in
+   * subtle gold glow/shimmer
+   * no spinning
+   * no bouncing
+   * no sound effects
+4. After around 1.5 to 2 seconds, fade out the intro overlay.
+5. Then reveal the existing homepage hero section and allow the current hero video to continue as it already does.
+
+### Session Rule
+
+The intro animation should play only once per browser session.
+
+Use `sessionStorage` so that:
+
+* First visit: intro animation plays
+* Refresh or navigating back during the same session: intro does not replay
+
+## Part 2: Preserve Current Hero Video
+
+The current hero video must remain exactly the same.
+
+Do not change:
+
+* video source
+* video position
+* video size
+* video overlay
+* current animations
+* hero text
+* buttons
+* responsiveness
+* mobile behavior
+
+The logo intro should fade into the existing homepage smoothly without disrupting the current video or effects.
+
+## Part 3: Top-Left Navbar Logo
+
+Add the DPS MUNSOC logo to the top-left corner of the website navigation/header.
+
+### Requirements
+
+1. The logo should appear on all pages.
+2. It should be placed before or near the existing website name/branding.
+3. It should be clickable and redirect to the homepage.
+4. It should be clean, small, and professional.
+5. It should not disturb the existing navbar layout.
+
+### Suggested Size
+
+Desktop:
+
+* Logo height: 42px to 55px
+
+Mobile:
+
+* Logo height: 34px to 42px
+
+Adjust only if needed to preserve the current navbar aesthetics.
+
+## Design Style
+
+The logo intro and navbar logo must match the current black-and-gold premium theme.
+
+The final result should feel:
+
+* formal
+* institutional
+* elegant
+* professional
+* diplomatic
+* premium
+
+It should NOT feel flashy, childish, gaming-like, or overly animated.
+
+## Acceptance Criteria
+
+* Logo intro appears only once per browser session.
+* Intro lasts around 1.5 to 2 seconds.
+* Existing homepage video and animations remain unchanged.
+* No current effects or aesthetics are removed.
+* Logo appears in the top-left/navbar area on all pages.
+* Logo is responsive on mobile and desktop.
+* Website still looks clean, premium, and professional.
