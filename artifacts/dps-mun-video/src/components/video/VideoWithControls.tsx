@@ -1,22 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, Repeat } from 'lucide-react';
+import { ChevronDown, ChevronUp, Repeat, ExternalLink, Circle, Download, Video } from 'lucide-react';
 import VideoTemplate, { SCENE_DURATIONS } from './VideoTemplate';
 import { useSceneControls } from './useSceneControls';
 
 const PROGRESS_TICK_MS = 60;
+const TOTAL_DURATION_MS = Object.values(SCENE_DURATIONS).reduce((a, b) => a + b, 0);
 
-interface ControlBarProps {
-  visible: boolean;
-  collapsed: boolean;
-  locked: boolean;
-  sceneKeys: string[];
-  activeIndex: number;
-  activeDuration: number;
-  tick: number;
-  onToggleLock: () => void;
-  onJumpTo: (index: number) => void;
-  onToggleCollapsed: () => void;
-}
+// ─── Progress Segments ────────────────────────────────────────────────────────
 
 function ProgressSegments({
   sceneKeys,
@@ -36,9 +26,7 @@ function ProgressSegments({
   useEffect(() => {
     setElapsed(0);
     const start = performance.now();
-    const id = window.setInterval(() => {
-      setElapsed(performance.now() - start);
-    }, PROGRESS_TICK_MS);
+    const id = window.setInterval(() => setElapsed(performance.now() - start), PROGRESS_TICK_MS);
     return () => window.clearInterval(id);
   }, [tick]);
 
@@ -48,7 +36,6 @@ function ProgressSegments({
     <div className="flex-1 flex items-center gap-1.5">
       {sceneKeys.map((key, i) => {
         const isActive = i === activeIndex;
-        const fill = isActive ? progress * 100 : 0;
         return (
           <button
             key={key}
@@ -59,7 +46,7 @@ function ProgressSegments({
           >
             <div
               className="absolute inset-y-0 left-0 bg-white/90 rounded-full transition-[width] duration-100"
-              style={{ width: `${fill}%` }}
+              style={{ width: isActive ? `${progress * 100}%` : '0%' }}
             />
           </button>
         );
@@ -68,36 +55,40 @@ function ProgressSegments({
   );
 }
 
+// ─── Control Bar ──────────────────────────────────────────────────────────────
+
+interface ControlBarProps {
+  visible: boolean;
+  collapsed: boolean;
+  locked: boolean;
+  sceneKeys: string[];
+  activeIndex: number;
+  activeDuration: number;
+  tick: number;
+  onToggleLock: () => void;
+  onJumpTo: (index: number) => void;
+  onToggleCollapsed: () => void;
+  onOpenExport: () => void;
+}
+
 function ControlBar({
-  visible,
-  collapsed,
-  locked,
-  sceneKeys,
-  activeIndex,
-  activeDuration,
-  tick,
-  onToggleLock,
-  onJumpTo,
-  onToggleCollapsed,
+  visible, collapsed, locked, sceneKeys, activeIndex, activeDuration, tick,
+  onToggleLock, onJumpTo, onToggleCollapsed, onOpenExport,
 }: ControlBarProps) {
   return (
     <div
       className={`flex items-center gap-3 bg-black/50 backdrop-blur-sm px-5 py-4 transition-all duration-200 ease-out ${
-        visible
-          ? 'translate-y-0 opacity-100 pointer-events-auto'
-          : 'translate-y-full opacity-0 pointer-events-none'
+        visible ? 'translate-y-0 opacity-100 pointer-events-auto' : 'translate-y-full opacity-0 pointer-events-none'
       }`}
       aria-hidden={!visible}
     >
       <button
         onClick={onToggleLock}
         className={`w-14 h-14 flex items-center justify-center transition-colors rounded-lg shrink-0 ${
-          locked
-            ? 'text-white bg-white/15 hover:bg-white/25'
-            : 'text-white/60 hover:text-white hover:bg-white/10'
+          locked ? 'text-white bg-white/15 hover:bg-white/25' : 'text-white/60 hover:text-white hover:bg-white/10'
         }`}
-        title={locked ? 'Loop current scene: on' : 'Loop current scene: off'}
-        aria-label={locked ? 'Loop current scene: on' : 'Loop current scene: off'}
+        title={locked ? 'Loop scene: on' : 'Loop scene: off'}
+        aria-label={locked ? 'Loop scene: on' : 'Loop scene: off'}
         aria-pressed={locked}
       >
         <Repeat className="w-8 h-8" />
@@ -117,6 +108,17 @@ function ControlBar({
         {activeIndex + 1}/{sceneKeys.length}
       </div>
 
+      <div className="w-px self-stretch bg-white/15" aria-hidden="true" />
+
+      <button
+        onClick={onOpenExport}
+        className="w-14 h-14 flex items-center justify-center text-[#C9A84C]/80 hover:text-[#C9A84C] hover:bg-[#C9A84C]/10 transition-colors rounded-lg shrink-0"
+        title="Export video"
+        aria-label="Export video"
+      >
+        <ExternalLink className="w-7 h-7" />
+      </button>
+
       <button
         onClick={onToggleCollapsed}
         className="w-14 h-14 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors rounded-lg shrink-0"
@@ -130,20 +132,190 @@ function ControlBar({
   );
 }
 
+// ─── Export Page (top-level, non-iframed) ─────────────────────────────────────
+
+type ExportState = 'idle' | 'requesting' | 'recording' | 'done' | 'error';
+
+function ExportOverlay({
+  exportState,
+  elapsed,
+  downloadUrl,
+  onExport,
+  onReset,
+}: {
+  exportState: ExportState;
+  elapsed: number;
+  downloadUrl: string | null;
+  onExport: () => void;
+  onReset: () => void;
+}) {
+  const remaining = Math.max(0, Math.ceil((TOTAL_DURATION_MS - elapsed) / 1000));
+  const progressPct = Math.min(100, (elapsed / TOTAL_DURATION_MS) * 100);
+
+  return (
+    <div className="absolute inset-x-0 bottom-0 z-50 flex flex-col items-center pb-10 pointer-events-none">
+      {exportState === 'idle' && (
+        <button
+          onClick={onExport}
+          className="pointer-events-auto flex items-center gap-3 px-8 py-4 bg-[#C9A84C] hover:bg-[#dbb85c] text-[#0a0a0a] font-sans font-semibold text-lg rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
+        >
+          <Video className="w-5 h-5" />
+          Export Video
+        </button>
+      )}
+
+      {exportState === 'requesting' && (
+        <div className="pointer-events-auto flex flex-col items-center gap-3 px-8 py-5 bg-black/80 backdrop-blur-sm rounded-2xl border border-white/10 text-center">
+          <p className="text-white font-sans text-base">In the dialog, select <strong className="text-[#C9A84C]">this tab</strong> to share</p>
+          <p className="text-white/50 font-sans text-sm">Then click Share to begin recording</p>
+        </div>
+      )}
+
+      {exportState === 'recording' && (
+        <div className="pointer-events-auto flex flex-col items-center gap-4 px-8 py-5 bg-black/80 backdrop-blur-sm rounded-2xl border border-white/10 min-w-[320px]">
+          <div className="flex items-center gap-3">
+            <Circle className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" />
+            <span className="text-white font-sans text-base font-medium">Recording — {remaining}s remaining</span>
+          </div>
+          <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#C9A84C] rounded-full transition-[width] duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+          <p className="text-white/40 font-sans text-xs">Do not switch tabs or resize the window</p>
+        </div>
+      )}
+
+      {exportState === 'done' && downloadUrl && (
+        <div className="pointer-events-auto flex flex-col items-center gap-4 px-8 py-5 bg-black/80 backdrop-blur-sm rounded-2xl border border-[#C9A84C]/30">
+          <p className="text-[#C9A84C] font-sans text-base font-semibold">Recording complete</p>
+          <a
+            href={downloadUrl}
+            download="dps-mun-society.webm"
+            className="flex items-center gap-3 px-8 py-4 bg-[#C9A84C] hover:bg-[#dbb85c] text-[#0a0a0a] font-sans font-semibold text-lg rounded-full shadow-2xl transition-all hover:scale-105 active:scale-95"
+          >
+            <Download className="w-5 h-5" />
+            Download Video
+          </a>
+          <button onClick={onReset} className="text-white/40 hover:text-white/70 font-sans text-sm transition-colors">
+            Record again
+          </button>
+        </div>
+      )}
+
+      {exportState === 'error' && (
+        <div className="pointer-events-auto flex flex-col items-center gap-3 px-8 py-5 bg-black/80 backdrop-blur-sm rounded-2xl border border-red-500/30">
+          <p className="text-red-400 font-sans text-base">Recording failed or was cancelled</p>
+          <button
+            onClick={onReset}
+            className="px-6 py-2 border border-white/20 text-white/70 hover:text-white font-sans text-sm rounded-full transition-colors"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ExportPage() {
+  const [exportState, setExportState] = useState<ExportState>('idle');
+  const [elapsed, setElapsed] = useState(0);
+  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [videoKey, setVideoKey] = useState(0);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const elapsedIntervalRef = useRef<number | null>(null);
+
+  const reset = useCallback(() => {
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    setDownloadUrl(null);
+    setExportState('idle');
+    setElapsed(0);
+    recorderRef.current = null;
+    chunksRef.current = [];
+    if (elapsedIntervalRef.current) window.clearInterval(elapsedIntervalRef.current);
+  }, [downloadUrl]);
+
+  const handleExport = useCallback(async () => {
+    setExportState('requesting');
+    chunksRef.current = [];
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { frameRate: 60 } as MediaTrackConstraints,
+        audio: false,
+      });
+    } catch {
+      setExportState('error');
+      return;
+    }
+
+    const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+      .find(t => MediaRecorder.isTypeSupported(t)) ?? 'video/webm';
+
+    const recorder = new MediaRecorder(stream, { mimeType });
+    recorderRef.current = recorder;
+
+    recorder.ondataavailable = (e) => {
+      if (e.data.size > 0) chunksRef.current.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (elapsedIntervalRef.current) window.clearInterval(elapsedIntervalRef.current);
+      const blob = new Blob(chunksRef.current, { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      setDownloadUrl(url);
+      setExportState('done');
+      // Clean up recording hooks
+      delete window.startRecording;
+      delete window.stopRecording;
+    };
+
+    // Wire into the video player lifecycle hooks
+    window.startRecording = async () => {
+      recorder.start(200);
+      setExportState('recording');
+      setElapsed(0);
+      const start = performance.now();
+      elapsedIntervalRef.current = window.setInterval(() => {
+        setElapsed(performance.now() - start);
+      }, 200);
+    };
+
+    window.stopRecording = () => {
+      if (recorder.state === 'recording') recorder.stop();
+    };
+
+    // Remount VideoTemplate so useVideoPlayer fires startRecording fresh
+    setVideoKey(k => k + 1);
+  }, []);
+
+  return (
+    <div className="relative w-full h-screen bg-black overflow-hidden">
+      <VideoTemplate key={videoKey} loop={false} />
+      <ExportOverlay
+        exportState={exportState}
+        elapsed={elapsed}
+        downloadUrl={downloadUrl}
+        onExport={handleExport}
+        onReset={reset}
+      />
+    </div>
+  );
+}
+
+// ─── Main export ──────────────────────────────────────────────────────────────
+
 export default function VideoWithControls() {
   const isIframed = typeof window !== 'undefined' && window.self !== window.top;
 
   const {
-    sceneKeys,
-    activeIndex,
-    locked,
-    mountKey,
-    tick,
-    durations,
-    activeDuration,
-    onSceneChange,
-    jumpTo,
-    toggleLock,
+    sceneKeys, activeIndex, locked, mountKey, tick,
+    durations, activeDuration, onSceneChange, jumpTo, toggleLock,
   } = useSceneControls(SCENE_DURATIONS);
 
   const sensorRef = useRef<HTMLDivElement | null>(null);
@@ -157,21 +329,21 @@ export default function VideoWithControls() {
   const handlePointerLeave = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse') setHovering(false);
   }, []);
-  const handlePointerDown = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (e.pointerType === 'mouse') return;
-      if (collapsed) setTapPinned(true);
-    },
-    [collapsed],
-  );
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse') return;
+    if (collapsed) setTapPinned(true);
+  }, [collapsed]);
+
   const handleToggleCollapsed = useCallback(() => {
-    setCollapsed((c) => {
-      if (!c) {
-        setHovering(false);
-        setTapPinned(false);
-      }
+    setCollapsed(c => {
+      if (!c) { setHovering(false); setTapPinned(false); }
       return !c;
     });
+  }, []);
+
+  const handleOpenExport = useCallback(() => {
+    const url = window.location.href.split('?')[0] + '?export=1';
+    window.open(url, '_blank', 'noopener');
   }, []);
 
   useEffect(() => {
@@ -187,7 +359,14 @@ export default function VideoWithControls() {
 
   const barVisible = !collapsed || hovering || tapPinned;
 
-  if (!isIframed) return <VideoTemplate />;
+  // Non-iframed: check if this is the export page (opened from button) or bare top-level
+  if (!isIframed) {
+    const isExportPage =
+      typeof window !== 'undefined' && window.location.search.includes('export=1');
+    if (isExportPage) return <ExportPage />;
+    // Bare top-level (recording pipeline): play clean with no UI
+    return <VideoTemplate />;
+  }
 
   return (
     <div className="relative w-full h-screen">
@@ -218,6 +397,7 @@ export default function VideoWithControls() {
           onToggleLock={toggleLock}
           onJumpTo={jumpTo}
           onToggleCollapsed={handleToggleCollapsed}
+          onOpenExport={handleOpenExport}
         />
       </div>
     </div>
