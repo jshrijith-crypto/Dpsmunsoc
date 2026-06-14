@@ -162,21 +162,21 @@ export default function TheForum() {
               whileHover={{ scale: 1.015, transition: { duration: 0.3, ease: "easeOut" } }}
               style={{
                 scrollMarginTop: "96px",
-                background: "rgba(0,0,0,0.28)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                border: "1px solid rgba(212,175,55,0.10)",
-                boxShadow: "0 6px 24px rgba(0,0,0,0.30), inset 0 1px 0 rgba(212,175,55,0.04)",
+                background: "rgba(0,0,0,0.08)",
+                backdropFilter: "blur(8px)",
+                WebkitBackdropFilter: "blur(8px)",
+                border: "1px solid rgba(212,175,55,0.06)",
+                boxShadow: "0 4px 20px rgba(0,0,0,0.18), inset 0 1px 0 rgba(212,175,55,0.03)",
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.border = "1px solid rgba(212,175,55,0.26)";
-                el.style.boxShadow = "0 8px 32px rgba(0,0,0,0.40), 0 0 18px rgba(212,175,55,0.06), inset 0 1px 0 rgba(212,175,55,0.08)";
+                el.style.border = "1px solid rgba(212,175,55,0.18)";
+                el.style.boxShadow = "0 6px 28px rgba(0,0,0,0.28), 0 0 16px rgba(212,175,55,0.05), inset 0 1px 0 rgba(212,175,55,0.06)";
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.border = "1px solid rgba(212,175,55,0.10)";
-                el.style.boxShadow = "0 6px 24px rgba(0,0,0,0.30), inset 0 1px 0 rgba(212,175,55,0.04)";
+                el.style.border = "1px solid rgba(212,175,55,0.06)";
+                el.style.boxShadow = "0 4px 20px rgba(0,0,0,0.18), inset 0 1px 0 rgba(212,175,55,0.03)";
               }}
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
@@ -191,7 +191,7 @@ export default function TheForum() {
                         src={eventLogos[event.id]}
                         alt={event.title}
                         draggable={false}
-                        className="h-14 w-auto object-contain select-none mb-5"
+                        className="h-20 w-auto object-contain select-none mb-5"
                         loading="lazy"
                       />
                     )}
