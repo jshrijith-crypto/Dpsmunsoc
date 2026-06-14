@@ -1,0 +1,138 @@
+The Forum page is very close to the desired design.
+
+Do NOT redesign the page.
+Do NOT change the overall layout.
+Do NOT change navigation.
+Do NOT move sections.
+Do NOT alter buttons, spacing system, animations, typography hierarchy, or responsiveness.
+
+I want the following refinements.
+
+==================================================
+
+1. REMOVE REDUNDANT EVENT TITLES
+   ==================================================
+
+Each event card now contains:
+
+* Event logo
+* Large white title
+* Gold subtitle
+
+The logo already contains the event name.
+
+Examples:
+
+* IntraMUN logo already says IntraMUN
+* Synthesis logo already says Synthesis
+* PolicyX logo already says PolicyX
+* Future MUN logo already says Future MUN
+
+Because of this, the large white headings are visually repetitive.
+
+Remove the large white event titles:
+
+* Remove "IntraMUN 2026"
+* Remove "Synthesis 2026"
+* Remove "PolicyX 2026"
+* Remove "Future MUN"
+
+Keep the logos.
+
+The logos should become the primary identity element for each event.
+
+==================================================
+2. KEEP AND ELEVATE THE GOLD SUBTITLE
+=====================================
+
+The gold subtitle should become the primary text beneath the logo.
+
+Examples:
+
+IntraMUN:
+Flagship MUN Conference
+
+Synthesis:
+Advanced Debate Tournament
+
+PolicyX:
+Policy Simulation Experience
+
+Future MUN:
+Intercollegiate MUN Conference
+
+Increase visual prominence slightly:
+
+* slightly larger font size
+* improved spacing
+* maintain gold color
+
+Do not make them oversized.
+
+==================================================
+3. REPLACE FUTURE MUN LOGO
+==========================
+
+I will upload a new Future MUN logo.
+
+Replace the current Future MUN logo with the newly uploaded version.
+
+Requirements:
+
+* Preserve transparency
+* No background box
+* Maintain aspect ratio
+* Use high-quality rendering
+* Match the scale and alignment of the other event logos
+
+==================================================
+4. INCREASE CARD TRANSPARENCY
+=============================
+
+The cards are still too opaque and block too much of the page background.
+
+Make the event cards noticeably more transparent while maintaining readability.
+
+Desired direction:
+
+background: rgba(0,0,0,0.28);
+
+backdrop-filter: blur(12px);
+
+border: 1px solid rgba(212,175,55,0.10);
+
+The background texture should subtly show through the cards.
+
+Avoid bright glassmorphism.
+
+Avoid white frosted effects.
+
+Maintain the premium black-and-gold aesthetic.
+
+==================================================
+5. UNIFY CARD APPEARANCE
+========================
+
+Ensure all event cards have:
+
+* identical transparency
+* identical border treatment
+* identical logo positioning
+* identical spacing system
+* identical visual hierarchy
+
+The Forum section and Future MUN section should feel like parts of the same design system.
+
+==================================================
+EXPECTED RESULT
+===============
+
+The event logos should become the primary visual identity.
+
+The redundant white titles should disappear.
+
+The gold subtitles should provide context.
+
+The cards should feel lighter, more premium, and better integrated with the background texture.
+
+The page should retain its professional DPS MUNSOC aesthetic while appearing cleaner and more intentional.

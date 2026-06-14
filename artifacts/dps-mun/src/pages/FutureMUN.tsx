@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 import { ArrowRight, ChevronLeft } from "lucide-react";
-import futureMunLogo from "@assets/ChatGPT_Image_Jun_14,_2026,_04_21_21_PM_1781434482726.png";
+import futureMunLogo from "@assets/FMUN_logo_transparent_1781434850755.png";
 
 const sections = [
   {
