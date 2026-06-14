@@ -1,0 +1,140 @@
+# PRD: Transform Event Cards into Full Logo-Branded Hero Cards
+
+## Objective
+
+Redesign THE FORUM event cards so that each card uses its respective event logo as the primary visual background element.
+
+The logo should no longer behave like a small watermark.
+
+Instead, the logo should become the dominant visual identity of the card while maintaining readability and the premium black-gold aesthetic.
+
+---
+
+## Desired Visual Direction
+
+Each event card should feel like a dedicated event poster.
+
+The event logo should occupy a large portion of the card and act as the card's primary backdrop.
+
+Examples:
+
+* IntraMUN card → large IntraMUN logo fills most of the card
+* Policy X card → large Policy X logo fills most of the card
+* Synthesis card → large Synthesis logo fills most of the card
+
+The card should instantly communicate its event identity.
+
+---
+
+## Logo Treatment
+
+### Size
+
+Increase logo size significantly.
+
+Target:
+
+* 60%–80% of card height
+* 50%–70% of card width
+
+The logo should be a major visual element.
+
+---
+
+### Opacity
+
+Increase opacity compared to the current implementation.
+
+Target range:
+
+* 15%–25%
+
+Adjust as necessary for readability.
+
+The logo should be clearly visible without overwhelming content.
+
+---
+
+### Positioning
+
+The logo should sit behind the content layer.
+
+Preferred placement:
+
+* center-right
+* bottom-right
+* partially extending behind the title and description area
+
+The logo should feel intentionally integrated into the design.
+
+---
+
+## Content Layer
+
+All text, buttons, dates, locations, and information panels must remain above the logo.
+
+Maintain strong contrast and readability.
+
+If necessary:
+
+* add subtle dark overlay
+* add soft gradient behind text
+
+Only if needed to preserve readability.
+
+---
+
+## Event-Specific Branding
+
+### IntraMUN
+
+Use the full IntraMUN logo as the backdrop.
+
+The globe and wreath should be visible and recognizable.
+
+---
+
+### Policy X
+
+Use the parliament and wreath logo prominently.
+
+Create a strong governance/institutional feel.
+
+---
+
+### Synthesis
+
+Use the Synthesis emblem and microphone prominently.
+
+Create a premium debate-event identity.
+
+---
+
+## Preserve
+
+Do NOT change:
+
+* card layout
+* card dimensions
+* card spacing
+* text content
+* buttons
+* hover effects
+* scroll behavior
+* responsiveness
+* THE FORUM section layout
+* existing animations
+
+Only transform the visual branding of the cards.
+
+---
+
+## Acceptance Criteria
+
+* Each card immediately reflects its event identity.
+* Logos become a major visual element.
+* Logos are clearly visible.
+* Text remains readable.
+* Cards look premium and professionally designed.
+* Existing functionality remains unchanged.
+* The section feels like three flagship events rather than three generic cards.

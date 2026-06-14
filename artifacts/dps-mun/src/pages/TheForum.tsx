@@ -225,11 +225,11 @@ export default function TheForum() {
                       alt=""
                       aria-hidden="true"
                       draggable={false}
-                      className="absolute bottom-0 right-0 w-56 md:w-72 h-auto object-contain pointer-events-none select-none"
+                      className="absolute bottom-0 right-0 w-[70%] md:w-[65%] max-h-[80%] h-auto object-contain pointer-events-none select-none"
                       style={{
-                        opacity: 0.06,
-                        filter: "grayscale(30%) sepia(20%) brightness(1.1)",
-                        transform: "translate(8%, 8%)",
+                        opacity: 0.18,
+                        filter: "grayscale(20%) sepia(15%) brightness(1.15)",
+                        transform: "translate(6%, 6%)",
                       }}
                     />
                   )}
