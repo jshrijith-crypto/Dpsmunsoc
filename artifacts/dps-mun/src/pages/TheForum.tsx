@@ -210,29 +210,34 @@ export default function TheForum() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="relative group border border-white/10 bg-white/[0.01] hover:bg-white/[0.03] transition-colors duration-400 rounded-3xl overflow-hidden"
+              className="relative group border border-white/10 bg-[#080808] hover:bg-[#0c0c0c] transition-colors duration-400 rounded-3xl overflow-hidden"
               style={{ scrollMarginTop: "96px" }}
             >
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300" />
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
 
-              <div className="p-8 md:p-12 grid md:grid-cols-12 gap-8 md:gap-12">
+              {/* Full-card logo background */}
+              {eventLogos[event.id] && (
+                <img
+                  src={eventLogos[event.id]}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
+                  style={{
+                    opacity: 0.14,
+                    filter: "grayscale(15%) sepia(10%) brightness(1.2)",
+                    transform: "scale(1.05)",
+                  }}
+                />
+              )}
+
+              {/* Dark readability overlay */}
+              <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.45) 100%)" }} />
+
+              <div className="p-8 md:p-12 grid md:grid-cols-12 gap-8 md:gap-12 relative z-10">
 
                 {/* Left col */}
-                <div className="md:col-span-7 flex flex-col justify-between relative overflow-hidden">
-                  {eventLogos[event.id] && (
-                    <img
-                      src={eventLogos[event.id]}
-                      alt=""
-                      aria-hidden="true"
-                      draggable={false}
-                      className="absolute bottom-0 right-0 w-[70%] md:w-[65%] max-h-[80%] h-auto object-contain pointer-events-none select-none"
-                      style={{
-                        opacity: 0.18,
-                        filter: "grayscale(20%) sepia(15%) brightness(1.15)",
-                        transform: "translate(6%, 6%)",
-                      }}
-                    />
-                  )}
+                <div className="md:col-span-7 flex flex-col justify-between">
                   <div>
                     <h2 className="text-3xl md:text-4xl font-serif font-bold mb-2">{event.title}</h2>
                     <h3 className="text-lg text-primary mb-6">{event.subtitle}</h3>

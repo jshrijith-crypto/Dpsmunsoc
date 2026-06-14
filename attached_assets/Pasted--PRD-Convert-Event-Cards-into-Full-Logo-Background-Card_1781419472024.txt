@@ -1,0 +1,176 @@
+# PRD: Convert Event Cards into Full Logo Background Cards
+
+## Objective
+
+Redesign THE FORUM event cards so that the event logo becomes the primary background of the entire card.
+
+The existing page texture/background must NOT appear inside the event cards.
+
+Each card should feel like its own branded event panel rather than a transparent container placed on top of the page background.
+
+---
+
+## Current Issue
+
+The event cards currently inherit/show the section background texture.
+
+As a result:
+
+* the card does not feel distinct from the page
+* the event logo appears disconnected
+* branding impact is reduced
+
+---
+
+## Desired Design
+
+Each event card should have:
+
+1. Its own dark background layer
+2. A large full-card event logo background
+3. A subtle dark overlay for readability
+4. Content layered above everything
+
+The card should feel like a premium event poster.
+
+---
+
+## Logo Usage
+
+### IntraMUN Card
+
+Use the IntraMUN logo as the full background artwork.
+
+### Policy X Card
+
+Use the Policy X logo as the full background artwork.
+
+### Synthesis Card
+
+Use the Synthesis logo as the full background artwork.
+
+---
+
+## Logo Size
+
+The logo should occupy most of the card.
+
+Target:
+
+* 80%–100% of card height
+* 70%–100% of card width
+
+The logo should be immediately visible.
+
+---
+
+## Logo Placement
+
+Position logo centrally within the card.
+
+Allow portions of the logo to extend behind:
+
+* title
+* description
+* dates
+* buttons
+
+The logo should feel integrated into the entire card.
+
+---
+
+## Opacity
+
+Recommended opacity:
+
+10%–15%
+
+If readability remains excellent:
+
+15%–20%
+
+Do NOT exceed the point where text becomes difficult to read.
+
+Prioritize elegance over visibility.
+
+---
+
+## Dark Overlay
+
+Add a subtle dark overlay above the logo but below the content.
+
+Purpose:
+
+* maintain readability
+* preserve premium aesthetic
+* keep logo visible
+
+Suggested overlay:
+
+* black overlay
+* 60%–75% opacity
+
+Adjust as needed.
+
+---
+
+## Remove Existing Background Texture
+
+Inside event cards:
+
+REMOVE the current page texture/background.
+
+The page texture should remain outside the cards only.
+
+Cards should have their own independent visual identity.
+
+---
+
+## Layer Structure
+
+Correct order:
+
+Layer 1:
+Dark card background
+
+Layer 2:
+Large event logo
+
+Layer 3:
+Dark readability overlay
+
+Layer 4:
+Text, buttons, dates, committees
+
+Layer 5:
+Hover effects and borders
+
+---
+
+## Preserve
+
+Do NOT change:
+
+* card dimensions
+* spacing
+* typography
+* committee panel
+* buttons
+* hover effects
+* animations
+* responsiveness
+* logo navigation strip above
+* scroll behavior
+
+Only redesign the visual background treatment of the cards.
+
+---
+
+## Acceptance Criteria
+
+* Page texture is no longer visible inside event cards.
+* Event logos become the dominant visual background.
+* Cards feel individually branded.
+* Text remains perfectly readable.
+* Existing black-and-gold luxury aesthetic is preserved.
+* The section feels like three flagship event showcases rather than three generic cards.
