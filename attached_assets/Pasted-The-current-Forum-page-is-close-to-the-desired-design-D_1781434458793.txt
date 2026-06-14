@@ -1,0 +1,93 @@
+The current Forum page is close to the desired design.
+
+Do NOT redesign the page.
+Do NOT change the layout structure.
+Do NOT move sections.
+Do NOT change the navigation, typography system, spacing system, buttons, or page hierarchy.
+
+I want two specific improvements.
+
+==================================================
+
+1. MERGE THE LOGO AND TITLE AREA
+   ==================================================
+
+Currently the event logo sits above the event title.
+
+I want the logo and title to feel like a single identity block.
+
+For each event card:
+
+Current:
+
+[LOGO]
+
+IntraMUN 2026
+
+Flagship MUN Conference
+
+Desired:
+
+[LOGO]  IntraMUN 2026
+
+Flagship MUN Conference
+
+Requirements:
+
+* Place the logo and event title on the same horizontal row.
+* Vertically align them.
+* Maintain comfortable spacing between logo and title.
+* Keep the subtitle below the combined logo/title row.
+* Preserve responsiveness on tablet and mobile.
+* Ensure logos remain sharp and high quality.
+
+The logo should feel integrated into the title area rather than floating above it.
+
+==================================================
+2. MAKE THE EVENT CARDS MORE TRANSLUCENT
+========================================
+
+The cards currently appear too solid and hide most of the beautiful page background.
+
+Increase transparency while maintaining readability.
+
+Desired styling direction:
+
+background: rgba(0,0,0,0.35);
+
+backdrop-filter: blur(12px);
+
+border: 1px solid rgba(212,175,55,0.12);
+
+Requirements:
+
+* Allow more of the page texture to show through.
+* Preserve text readability.
+* Maintain the premium black-and-gold aesthetic.
+* Avoid bright glassmorphism.
+* Avoid frosted white effects.
+* Keep the appearance elegant and understated.
+
+==================================================
+3. SUBTLE CARD POLISH
+=====================
+
+Add:
+
+* Slightly softer shadows.
+* Slightly softer borders.
+* Very subtle hover elevation.
+* Very subtle gold border glow on hover.
+
+No dramatic animations.
+
+==================================================
+EXPECTED RESULT
+===============
+
+The Forum page should look structurally identical to the current version, but:
+
+* The logos and titles should feel like one unified identity element.
+* The cards should feel lighter and more premium.
+* The background texture should subtly show through the cards.
+* The overall page should feel more sophisticated and less like large black blocks sitting on top of the background.

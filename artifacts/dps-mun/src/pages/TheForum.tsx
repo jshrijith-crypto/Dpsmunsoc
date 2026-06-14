@@ -162,21 +162,21 @@ export default function TheForum() {
               whileHover={{ scale: 1.015, transition: { duration: 0.3, ease: "easeOut" } }}
               style={{
                 scrollMarginTop: "96px",
-                background: "rgba(0,0,0,0.55)",
-                backdropFilter: "blur(14px)",
-                WebkitBackdropFilter: "blur(14px)",
+                background: "rgba(0,0,0,0.35)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
                 border: "1px solid rgba(212,175,55,0.12)",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(212,175,55,0.06)",
+                boxShadow: "0 6px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(212,175,55,0.05)",
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.border = "1px solid rgba(212,175,55,0.32)";
-                el.style.boxShadow = "0 12px 40px rgba(0,0,0,0.55), 0 0 24px rgba(212,175,55,0.08), inset 0 1px 0 rgba(212,175,55,0.10)";
+                el.style.border = "1px solid rgba(212,175,55,0.28)";
+                el.style.boxShadow = "0 10px 36px rgba(0,0,0,0.45), 0 0 20px rgba(212,175,55,0.07), inset 0 1px 0 rgba(212,175,55,0.08)";
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget as HTMLElement;
                 el.style.border = "1px solid rgba(212,175,55,0.12)";
-                el.style.boxShadow = "0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(212,175,55,0.06)";
+                el.style.boxShadow = "0 6px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(212,175,55,0.05)";
               }}
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
@@ -186,16 +186,18 @@ export default function TheForum() {
                 {/* Left col */}
                 <div className="md:col-span-7 flex flex-col justify-between">
                   <div>
-                    {eventLogos[event.id] && (
-                      <img
-                        src={eventLogos[event.id]}
-                        alt={event.title}
-                        draggable={false}
-                        className="h-16 w-auto object-contain mb-8 select-none"
-                        loading="lazy"
-                      />
-                    )}
-                    <h2 className="text-3xl md:text-4xl font-serif font-bold mb-2">{event.title}</h2>
+                    <div className="flex items-center gap-5 mb-3">
+                      {eventLogos[event.id] && (
+                        <img
+                          src={eventLogos[event.id]}
+                          alt={event.title}
+                          draggable={false}
+                          className="h-12 w-auto object-contain shrink-0 select-none"
+                          loading="lazy"
+                        />
+                      )}
+                      <h2 className="text-3xl md:text-4xl font-serif font-bold leading-tight">{event.title}</h2>
+                    </div>
                     <h3 className="text-lg text-primary mb-6">{event.subtitle}</h3>
                     <p className="text-muted-foreground leading-relaxed font-light text-lg mb-8">{event.desc}</p>
 
