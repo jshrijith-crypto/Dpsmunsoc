@@ -1,0 +1,46 @@
+I have uploaded the official Future MUN logo.
+
+I want you to integrate this logo into the existing Future MUN page.
+
+CRITICAL REQUIREMENTS:
+
+* Do NOT redesign the page.
+* Do NOT change the layout.
+* Do NOT add new sections.
+* Do NOT remove any existing sections.
+* Do NOT modify the navigation bar.
+* Do NOT change colors, typography, spacing system, animations, cards, buttons, or page structure.
+* Do NOT add statistics, committees, galleries, timelines, feature cards, or any new content.
+* Do NOT create a new hero section.
+* Do NOT move existing content to different locations.
+
+The Future MUN page already has the correct design. I only want the uploaded logo to be incorporated naturally into the existing page.
+
+LOGO IMPLEMENTATION:
+
+* Replace the current large "Future MUN" title text with the uploaded Future MUN logo.
+* The logo should function as the page title.
+* Keep the existing subtitle/label above it exactly as it is.
+* Keep the existing description below it exactly as it is.
+* Keep the existing Register and Brochure buttons exactly as they are.
+* Maintain the current content hierarchy and alignment.
+
+STYLING:
+
+* Preserve the logo's aspect ratio.
+* Make the logo responsive across desktop, tablet, and mobile.
+* Use a width that feels visually equivalent to the current title heading.
+* Add only a very subtle glow or shadow if necessary to match the existing premium black-and-gold aesthetic.
+* Do not place the logo inside a card, frame, badge, border, container, or decorative element.
+* Do not animate the logo beyond any existing page fade-in effects.
+
+TECHNICAL REQUIREMENTS:
+
+* Import the uploaded logo from the assets folder.
+* Create a dedicated class such as `.future-mun-logo`.
+* Add only the minimum CSS required for sizing and responsiveness.
+* Ensure no layout shifts occur on desktop, tablet, or mobile.
+
+EXPECTED RESULT:
+
+When a visitor opens the Future MUN page, everything should look exactly the same as it does now, except that the existing "Future MUN" heading has been replaced by the official Future MUN logo. No other visual, structural, or content changes should be made anywhere on the page.

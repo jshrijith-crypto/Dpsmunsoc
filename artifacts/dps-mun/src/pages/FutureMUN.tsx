@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 import { ArrowRight, ChevronLeft } from "lucide-react";
+import futureMunLogo from "@assets/Untitled_design_(7)_1781422818727.png";
 
 const sections = [
   {
@@ -63,7 +64,13 @@ export default function FutureMUN() {
           className="mb-28"
         >
           <div className="text-sm font-medium tracking-widest text-primary uppercase mb-4">Intercollegiate MUN Conference</div>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-8 leading-tight">Future MUN</h1>
+          <img
+            src={futureMunLogo}
+            alt="Future MUN"
+            className="future-mun-logo w-64 md:w-80 lg:w-96 h-auto object-contain mb-8"
+            style={{ filter: "drop-shadow(0 0 24px hsl(43 74% 49% / 0.18))" }}
+            draggable={false}
+          />
           <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed max-w-3xl">
             A conference experience shaped by diplomacy, debate, leadership, and intellectual exchange at CHRIST University.
           </p>

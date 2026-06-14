@@ -1,0 +1,41 @@
+I want to update ONLY the existing Future MUN page hero section by adding the FMUN logo that I will upload.
+
+STRICT REQUIREMENT:
+Do NOT redesign the page.
+Do NOT change the page structure.
+Do NOT add new sections.
+Do NOT remove existing text.
+Do NOT change the navbar, buttons, typography, spacing system, colors, animations, cards, or overall layout.
+The existing design must remain exactly the same.
+
+Task:
+1. I will upload the FMUN logo into the project assets folder.
+2. Add the FMUN logo inside the existing Future MUN hero section.
+3. Place the logo between the small label “INTERCOLLEGIATE MUN CONFERENCE” and the main “Future MUN” heading.
+4. The logo should be centered.
+5. The logo should look premium and naturally integrated into the current black/gold design.
+6. The logo should not disturb the existing layout or push content awkwardly.
+7. Keep the current heading, description, and buttons exactly as they are.
+
+Logo styling:
+- Desktop size: around 220px–280px wide.
+- Tablet size: around 180px–220px wide.
+- Mobile size: around 140px–170px wide.
+- Maintain aspect ratio.
+- Add a very subtle golden glow/drop shadow only if it matches the current design.
+- Do not add borders, new cards, frames, backgrounds, or extra decorative elements.
+- Do not make the logo spin, float, or animate aggressively.
+- At most, use the existing fade-in animation style already used on the page.
+
+Implementation instructions:
+- Find the existing Future MUN page/component.
+- Import/reference the uploaded FMUN logo correctly from the assets folder.
+- Insert the image into the existing hero content block.
+- Use a class name like `fmun-hero-logo`.
+- Add only the minimal CSS required for sizing, centering, and subtle glow.
+- Make sure the page remains fully responsive.
+- Test on desktop and mobile views.
+
+Expected final result:
+The Future MUN page should look exactly like it currently does, except the FMUN logo appears cleanly in the hero section above the “Future MUN” title.
+No other visual or structural changes should be made.
