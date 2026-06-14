@@ -1,0 +1,71 @@
+Audit the entire DPS MUNSOC website project and restore it to a fully functional state.
+
+Objectives:
+
+* Ensure the website behaves exactly as intended before migration.
+* Identify and fix any issues caused by importing/migrating the project to a new Replit account.
+* Preserve the existing design, layout, animations, styling, content, and functionality.
+
+Verify and restore the following:
+
+1. Frontend
+
+* All pages load correctly.
+* Navigation works across the entire website.
+* Responsive design works on desktop, tablet, and mobile.
+* Existing styling remains unchanged.
+
+2. Database Integration
+
+* Verify MongoDB connection.
+* Verify all database collections are accessible.
+* Ensure registrations are being stored correctly.
+* Ensure contact form submissions are stored correctly.
+* Ensure admin functionality reads data correctly from the database.
+
+3. Admin Portal
+
+* Verify authentication system works.
+* Verify admin login functions correctly.
+* Verify registrations can be viewed.
+* Verify contact submissions can be viewed.
+* Verify admin actions function correctly.
+
+4. Assets and Files
+
+* Verify all PDFs, brochures, logos, images, and resources load correctly.
+* Fix any broken asset references.
+* Ensure downloads function correctly.
+
+5. Environment Configuration
+
+* Check all environment variables.
+* Identify missing variables.
+* Clearly list any variables that must be manually re-added.
+* Do not hardcode secrets.
+
+6. Routing
+
+* Verify all pages and routes work.
+* Fix any broken internal links.
+* Verify direct URL access works correctly.
+
+7. Deployment
+
+* Ensure the website runs correctly in development.
+* Ensure the website runs correctly when deployed.
+* Ensure production builds succeed without errors.
+
+Important Constraints:
+
+* Do NOT redesign anything.
+* Do NOT change page layouts.
+* Do NOT change content.
+* Do NOT modify branding.
+* Do NOT remove features.
+
+Produce a report showing:
+
+* What was checked.
+* What was fixed.
+* Any missing credentials, API keys, database URIs, or secrets that require manual input.
