@@ -1,0 +1,103 @@
+I want to improve the visual hierarchy of the existing Forum page.
+
+IMPORTANT:
+Do NOT redesign the page.
+Do NOT change the page structure.
+Do NOT modify the overall DPS MUNSOC design language.
+Do NOT change typography, colors, navigation, animations, spacing system, section order, or page layout.
+
+The goal is to make the Forum page feel cleaner, more premium, and less repetitive.
+
+CHANGES REQUIRED:
+
+1. REMOVE THE TOP LOGO GALLERY
+
+Remove the three large logo cards currently displayed beneath the "THE FORUM" heading.
+
+These cards currently contain:
+
+* IntraMUN logo
+* Synthesis logo
+* PolicyX logo
+
+Completely remove this logo gallery section.
+
+2. INTEGRATE LOGOS INTO THEIR RESPECTIVE EVENT CARDS
+
+Each event should display its own logo inside its corresponding event card.
+
+Examples:
+
+* IntraMUN card should contain the IntraMUN logo.
+* Synthesis card should contain the Synthesis logo.
+* PolicyX card should contain the PolicyX logo.
+
+The logo should appear at the top of the card content and act as the visual identity of the event.
+
+3. KEEP THE EVENT TITLES
+
+Do NOT remove the event names.
+
+The final hierarchy should be:
+
+[Event Logo]
+
+Event Name
+(IntraMUN 2026 / Synthesis / PolicyX)
+
+Event Subtitle
+
+Description
+
+Additional content
+
+The logo should complement the title, not replace it.
+
+4. MAKE THE EVENT CARDS MORE PREMIUM
+
+Currently the cards appear as solid black blocks.
+
+Update them so they blend more naturally with the website background.
+
+Use:
+
+* subtle transparency
+* subtle backdrop blur
+* soft gold border
+* premium glass-like appearance
+
+Example direction:
+
+background: rgba(0,0,0,0.45);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(212,175,55,0.18);
+
+Keep the effect elegant and restrained.
+
+Avoid bright glassmorphism.
+
+Avoid excessive transparency.
+
+5. PRESERVE EXISTING CONTENT
+
+Do NOT remove:
+
+* descriptions
+* committee information
+* buttons
+* event details
+* existing functionality
+
+Only improve presentation.
+
+6. RESPONSIVENESS
+
+Ensure:
+
+* logos scale correctly on desktop, tablet, and mobile
+* card layouts remain responsive
+* text remains readable over the translucent backgrounds
+
+EXPECTED RESULT:
+
+The Forum page should feel cleaner and more professional by removing the redundant logo gallery at the top and incorporating each logo directly into its respective event card. The cards should have a refined translucent appearance that allows the page background texture to subtly show through while maintaining readability and the existing DPS MUNSOC black-and-gold aesthetic.

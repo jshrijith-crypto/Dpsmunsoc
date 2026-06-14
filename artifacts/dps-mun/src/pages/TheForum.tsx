@@ -148,58 +148,6 @@ export default function TheForum() {
           </motion.div>
         </div>
 
-        {/* Logo Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-24"
-        >
-          <div className="text-center mb-12">
-            <div className="text-sm font-medium tracking-widest text-primary uppercase mb-3">The Forum</div>
-            <p className="text-lg text-muted-foreground font-light">The flagship event ecosystem of DPS MUN Society.</p>
-            <div className="mt-6 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {[
-              { logo: logoIntraMUN, alt: "IntraMUN 2026", anchor: "intramun-2026" },
-              { logo: logoSynthesis, alt: "Synthesis 2026", anchor: "synthesis-2026" },
-              { logo: logoPolicyX, alt: "Policy X 2026", anchor: "policy-x" },
-            ].map(({ logo, alt, anchor }) => (
-              <motion.button
-                key={anchor}
-                whileHover={{ scale: 1.03 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                onClick={() => {
-                  document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                className="group relative flex items-center justify-center p-8 rounded-2xl bg-black border border-primary/20 hover:border-primary/50 backdrop-blur-sm transition-colors duration-300 cursor-pointer overflow-hidden"
-                style={{ boxShadow: "0 0 0 0 transparent" }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 28px 4px hsl(43 74% 49% / 0.15)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 0 0 0 transparent";
-                }}
-              >
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    background: "linear-gradient(105deg, transparent 40%, hsl(43 74% 49% / 0.06) 50%, transparent 60%)",
-                  }}
-                />
-                <img
-                  src={logo}
-                  alt={alt}
-                  className="h-16 w-auto object-contain select-none relative z-10"
-                  draggable={false}
-                  loading="lazy"
-                />
-              </motion.button>
-            ))}
-          </div>
-        </motion.div>
-
         {/* Sub-Event List */}
         <div className="space-y-16">
           {subEvents.map((event, index) => (
@@ -210,19 +158,37 @@ export default function TheForum() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="relative group border border-white/10 bg-[#080808] hover:bg-[#0c0c0c] transition-colors duration-400 rounded-3xl overflow-hidden"
-              style={{ scrollMarginTop: "96px" }}
+              className="relative group rounded-3xl overflow-hidden transition-colors duration-400"
+              style={{
+                scrollMarginTop: "96px",
+                background: "rgba(0,0,0,0.45)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
+                border: "1px solid rgba(212,175,55,0.18)",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.border = "1px solid rgba(212,175,55,0.35)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.border = "1px solid rgba(212,175,55,0.18)";
+              }}
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
-
-              {/* Dark readability overlay */}
-              <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.45) 100%)" }} />
 
               <div className="p-8 md:p-12 grid md:grid-cols-12 gap-8 md:gap-12 relative z-10">
 
                 {/* Left col */}
                 <div className="md:col-span-7 flex flex-col justify-between">
                   <div>
+                    {eventLogos[event.id] && (
+                      <img
+                        src={eventLogos[event.id]}
+                        alt={event.title}
+                        draggable={false}
+                        className="h-14 w-auto object-contain mb-6 select-none"
+                        loading="lazy"
+                      />
+                    )}
                     <h2 className="text-3xl md:text-4xl font-serif font-bold mb-2">{event.title}</h2>
                     <h3 className="text-lg text-primary mb-6">{event.subtitle}</h3>
                     <p className="text-muted-foreground leading-relaxed font-light text-lg mb-8">{event.desc}</p>
