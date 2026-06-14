@@ -215,22 +215,6 @@ export default function TheForum() {
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
 
-              {/* Full-card logo background */}
-              {eventLogos[event.id] && (
-                <img
-                  src={eventLogos[event.id]}
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                  className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
-                  style={{
-                    opacity: 0.14,
-                    filter: "grayscale(15%) sepia(10%) brightness(1.2)",
-                    transform: "scale(1.05)",
-                  }}
-                />
-              )}
-
               {/* Dark readability overlay */}
               <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(105deg, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.45) 100%)" }} />
 
