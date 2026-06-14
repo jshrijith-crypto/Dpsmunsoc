@@ -1,0 +1,132 @@
+# PRD: Add Event Logo Watermark Backdrops to THE FORUM Cards
+
+## Objective
+
+Enhance the existing THE FORUM event cards by adding each event's logo as a subtle branded backdrop inside its corresponding card.
+
+The logo should act as a watermark and become part of the visual identity of the card while preserving readability and the current premium black-gold aesthetic.
+
+## Important Rule
+
+Do NOT change:
+
+* card layout
+* card dimensions
+* typography
+* card content
+* committee/institutions/formats panel
+* buttons
+* hover effects
+* responsiveness
+* animations
+* existing background texture
+
+This is a visual enhancement only.
+
+## Logo Mapping
+
+IntraMUN Card
+→ Use IntraMUN logo as backdrop
+
+Policy X Card
+→ Use Policy X logo as backdrop
+
+Synthesis Card
+→ Use Synthesis logo as backdrop
+
+## Placement
+
+Place the watermark logo only in the main content area of each card.
+
+Do NOT place the logo behind:
+
+* committee panel
+* institutions panel
+* formats panel
+
+The right-side information panel should remain clean.
+
+Example layout:
+
+[ Main Content Area with Watermark Logo ]
+[ Event Title ]
+[ Description ]
+[ Date ]
+[ Location ]
+[ Buttons ]
+
+| Right Information Panel |
+| Committees / Formats etc |
+
+## Watermark Styling
+
+The watermark must be:
+
+* large
+* elegant
+* subtle
+* non-intrusive
+
+Suggested styling:
+
+* opacity: 4%–8%
+* slight blur if needed
+* grayscale/gold-toned to match theme
+* blend naturally into the card
+
+The logo should not compete with the text.
+
+Users should notice it only after looking at the card for a moment.
+
+## Positioning
+
+Preferred position:
+
+* bottom-right of the main content area
+  OR
+* center-right behind the content
+
+Avoid covering:
+
+* event title
+* description
+* buttons
+
+Ensure text remains fully readable.
+
+## Visual Goal
+
+Each card should feel uniquely branded.
+
+The logo should create the impression that:
+
+* IntraMUN has its own identity
+* Policy X has its own identity
+* Synthesis has its own identity
+
+while still feeling part of THE FORUM ecosystem.
+
+## Responsiveness
+
+Desktop:
+
+* large watermark logo
+
+Tablet:
+
+* scaled proportionally
+
+Mobile:
+
+* smaller watermark
+* maintain readability
+
+## Acceptance Criteria
+
+* Each event card contains its own logo watermark.
+* Watermark is subtle and elegant.
+* Text readability remains unchanged.
+* Existing background texture remains visible.
+* Committee/institutions/formats panels remain unaffected.
+* Existing aesthetics and animations remain unchanged.
+* Cards feel more premium, professional, and event-branded.

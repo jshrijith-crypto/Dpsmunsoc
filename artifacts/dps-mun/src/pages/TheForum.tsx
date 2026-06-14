@@ -30,6 +30,12 @@ type EventDetail = {
   highlights: { label: string; items: string[] }[];
 };
 
+const eventLogos: Record<string, string> = {
+  "intramun-2026": logoIntraMUN,
+  "synthesis-2026": logoSynthesis,
+  "policy-x": logoPolicyX,
+};
+
 const subEvents: EventDetail[] = [
   {
     id: "intramun-2026",
@@ -212,7 +218,21 @@ export default function TheForum() {
               <div className="p-8 md:p-12 grid md:grid-cols-12 gap-8 md:gap-12">
 
                 {/* Left col */}
-                <div className="md:col-span-7 flex flex-col justify-between">
+                <div className="md:col-span-7 flex flex-col justify-between relative overflow-hidden">
+                  {eventLogos[event.id] && (
+                    <img
+                      src={eventLogos[event.id]}
+                      alt=""
+                      aria-hidden="true"
+                      draggable={false}
+                      className="absolute bottom-0 right-0 w-56 md:w-72 h-auto object-contain pointer-events-none select-none"
+                      style={{
+                        opacity: 0.06,
+                        filter: "grayscale(30%) sepia(20%) brightness(1.1)",
+                        transform: "translate(8%, 8%)",
+                      }}
+                    />
+                  )}
                   <div>
                     <h2 className="text-3xl md:text-4xl font-serif font-bold mb-2">{event.title}</h2>
                     <h3 className="text-lg text-primary mb-6">{event.subtitle}</h3>
