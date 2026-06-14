@@ -165,18 +165,18 @@ export default function TheForum() {
                 background: "rgba(0,0,0,0.08)",
                 backdropFilter: "blur(8px)",
                 WebkitBackdropFilter: "blur(8px)",
-                border: "1px solid rgba(212,175,55,0.06)",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.18), inset 0 1px 0 rgba(212,175,55,0.03)",
+                border: "1px solid rgba(212,175,55,0.22)",
+                boxShadow: "0 4px 20px rgba(0,0,0,0.18), 0 0 12px rgba(212,175,55,0.04), inset 0 0 8px rgba(212,175,55,0.02)",
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.border = "1px solid rgba(212,175,55,0.18)";
-                el.style.boxShadow = "0 6px 28px rgba(0,0,0,0.28), 0 0 16px rgba(212,175,55,0.05), inset 0 1px 0 rgba(212,175,55,0.06)";
+                el.style.border = "1px solid rgba(212,175,55,0.38)";
+                el.style.boxShadow = "0 6px 28px rgba(0,0,0,0.28), 0 0 18px rgba(212,175,55,0.07), inset 0 0 10px rgba(212,175,55,0.03)";
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.border = "1px solid rgba(212,175,55,0.06)";
-                el.style.boxShadow = "0 4px 20px rgba(0,0,0,0.18), inset 0 1px 0 rgba(212,175,55,0.03)";
+                el.style.border = "1px solid rgba(212,175,55,0.22)";
+                el.style.boxShadow = "0 4px 20px rgba(0,0,0,0.18), 0 0 12px rgba(212,175,55,0.04), inset 0 0 8px rgba(212,175,55,0.02)";
               }}
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
@@ -191,7 +191,7 @@ export default function TheForum() {
                         src={eventLogos[event.id]}
                         alt={event.title}
                         draggable={false}
-                        className="h-20 w-auto object-contain select-none mb-5"
+                        className="h-[6.5rem] w-auto object-contain select-none mb-5"
                         loading="lazy"
                       />
                     )}
@@ -228,7 +228,7 @@ export default function TheForum() {
                 </div>
 
                 {/* Right col */}
-                <div className="md:col-span-5 bg-black/20 rounded-2xl p-6 md:p-8 border border-white/5">
+                <div className="md:col-span-5 bg-black/20 rounded-2xl p-6 md:p-8 border border-[rgba(212,175,55,0.10)]">
                   {event.committees && (
                     <div className="mb-6">
                       <h4 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Committees</h4>

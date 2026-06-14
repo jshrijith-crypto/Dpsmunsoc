@@ -1,0 +1,131 @@
+The Forum page is very close to the final desired design.
+
+IMPORTANT:
+
+* Do NOT redesign the page.
+* Do NOT change the layout.
+* Do NOT change section structure.
+* Do NOT modify typography hierarchy.
+* Do NOT alter spacing system.
+* Do NOT change buttons.
+* Do NOT move content.
+* Do NOT modify responsiveness.
+
+I only want the following visual refinements.
+
+==================================================
+
+1. PREMIUM GOLD BORDERS FOR EVENT CARDS
+   ==================================================
+
+Keep the current transparency exactly as it is.
+
+Do NOT darken the cards.
+Do NOT increase opacity.
+Do NOT change the existing glass/translucent effect.
+
+Add an elegant premium gold border around every Forum event card.
+
+Requirements:
+
+* Luxury black-and-gold aesthetic.
+* Refined and subtle.
+* No bright glow.
+* No neon effects.
+* No gaming-style visuals.
+
+Suggested direction:
+
+border: 1px solid rgba(212,175,55,0.22);
+
+Optional subtle depth:
+
+box-shadow:
+0 0 12px rgba(212,175,55,0.04),
+inset 0 0 8px rgba(212,175,55,0.02);
+
+The cards should feel premium and intentionally framed while still allowing the page background texture to remain visible.
+
+==================================================
+2. THIN GOLD BORDERS FOR INFORMATION PANELS
+===========================================
+
+The committee/formats panels should have their own subtle visual definition.
+
+Add a very thin premium gold border to:
+
+* Committees panel
+* Formats panel
+* Any equivalent information panel
+
+Suggested direction:
+
+border: 1px solid rgba(212,175,55,0.10);
+
+Requirements:
+
+* Very subtle.
+* Softer than the main card border.
+* Preserve transparency.
+* Preserve readability.
+
+The visual hierarchy should be:
+
+Main Card → stronger border
+
+Information Panel → lighter border
+
+==================================================
+3. INCREASE EVENT LOGO SIZE
+===========================
+
+Increase the size of all Forum event logos:
+
+* IntraMUN
+* Synthesis
+* PolicyX
+
+Increase logo size by approximately 30%.
+
+Maintain:
+
+* aspect ratio
+* alignment
+* responsiveness
+* image quality
+
+Do not crop logos.
+
+Do not stretch logos.
+
+The logos should become the primary visual identity of each event card.
+
+==================================================
+4. PRESERVE EVERYTHING ELSE
+===========================
+
+Do not change:
+
+* transparency
+* descriptions
+* subtitles
+* buttons
+* dates
+* locations
+* committee tags
+* content
+* layout
+
+Only refine visual hierarchy.
+
+==================================================
+EXPECTED RESULT
+===============
+
+The Forum page should retain its current structure and aesthetic while feeling more premium and refined through:
+
+* larger event logos (~30% larger)
+* elegant gold borders around event cards
+* subtle gold borders around committee/formats panels
+* stronger visual definition without sacrificing transparency
+* a more polished DPS MUNSOC presentation
