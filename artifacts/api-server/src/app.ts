@@ -1,4 +1,4 @@
-import express, { type Express } from "express";
+import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
 import session from "express-session";
 import MongoStore from "connect-mongo";
@@ -58,6 +58,7 @@ app.use(
       collectionName: "sessions",
       ttl: 8 * 60 * 60,
       autoRemove: "native",
+      touchAfter: 24 * 3600,
     }),
     cookie: {
       httpOnly: true,
@@ -69,5 +70,26 @@ app.use(
 );
 
 app.use("/api", router);
+
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  const isMongoError =
+    err instanceof Error &&
+    (err.name === "MongoError" ||
+      err.name === "MongoServerError" ||
+      err.name === "MongoNetworkError" ||
+      err.message?.toLowerCase().includes("mongo") ||
+      err.message?.toLowerCase().includes("buffering timed out"));
+
+  if (isMongoError) {
+    logger.warn({ err }, "MongoDB error on request — returning 503");
+    res.status(503).json({
+      error: "Database temporarily unavailable. Please try again in a moment.",
+    });
+    return;
+  }
+
+  logger.error({ err }, "Unhandled error");
+  res.status(500).json({ error: "Internal server error" });
+});
 
 export default app;

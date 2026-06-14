@@ -28,13 +28,38 @@ export async function connectMongoDB(): Promise<void> {
 
   await mongoose.connect(MONGODB_URI, {
     dbName: "dpsmunsocWebsite",
-    serverSelectionTimeoutMS: 10000,
+    serverSelectionTimeoutMS: 15000,
     socketTimeoutMS: 45000,
-    connectTimeoutMS: 10000,
+    connectTimeoutMS: 15000,
     heartbeatFrequencyMS: 10000,
     maxPoolSize: 10,
-    minPoolSize: 2,
+    minPoolSize: 1,
+    retryWrites: true,
+    retryReads: true,
   });
+}
+
+const MAX_RETRIES = 10;
+const BASE_DELAY_MS = 2000;
+const MAX_DELAY_MS = 30000;
+
+export async function connectMongoWithRetry(): Promise<void> {
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      await connectMongoDB();
+      return;
+    } catch (err) {
+      const delay = Math.min(BASE_DELAY_MS * 2 ** (attempt - 1), MAX_DELAY_MS);
+      logger.warn(
+        { err, attempt, nextRetryMs: delay },
+        `MongoDB connection attempt ${attempt}/${MAX_RETRIES} failed — retrying`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  logger.error(
+    "MongoDB: all connection attempts exhausted — DB-dependent routes will return 503 until reconnected",
+  );
 }
 
 export default mongoose;
