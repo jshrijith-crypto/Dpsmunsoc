@@ -158,19 +158,25 @@ export default function TheForum() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="relative group rounded-3xl overflow-hidden transition-colors duration-400"
+              className="relative group rounded-3xl overflow-hidden"
+              whileHover={{ scale: 1.015, transition: { duration: 0.3, ease: "easeOut" } }}
               style={{
                 scrollMarginTop: "96px",
-                background: "rgba(0,0,0,0.45)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                border: "1px solid rgba(212,175,55,0.18)",
+                background: "rgba(0,0,0,0.55)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                border: "1px solid rgba(212,175,55,0.12)",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(212,175,55,0.06)",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.border = "1px solid rgba(212,175,55,0.35)";
+                const el = e.currentTarget as HTMLElement;
+                el.style.border = "1px solid rgba(212,175,55,0.32)";
+                el.style.boxShadow = "0 12px 40px rgba(0,0,0,0.55), 0 0 24px rgba(212,175,55,0.08), inset 0 1px 0 rgba(212,175,55,0.10)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.border = "1px solid rgba(212,175,55,0.18)";
+                const el = e.currentTarget as HTMLElement;
+                el.style.border = "1px solid rgba(212,175,55,0.12)";
+                el.style.boxShadow = "0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(212,175,55,0.06)";
               }}
             >
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary/0 group-hover:bg-primary transition-colors duration-300 z-20" />
@@ -185,7 +191,7 @@ export default function TheForum() {
                         src={eventLogos[event.id]}
                         alt={event.title}
                         draggable={false}
-                        className="h-14 w-auto object-contain mb-6 select-none"
+                        className="h-16 w-auto object-contain mb-8 select-none"
                         loading="lazy"
                       />
                     )}

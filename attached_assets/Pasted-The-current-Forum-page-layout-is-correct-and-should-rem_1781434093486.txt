@@ -1,0 +1,85 @@
+The current Forum page layout is correct and should remain unchanged.
+
+IMPORTANT:
+
+* Do NOT redesign the page.
+* Do NOT change the page structure.
+* Do NOT move sections.
+* Do NOT modify navigation.
+* Do NOT remove any content.
+* Do NOT change typography hierarchy.
+* Do NOT alter button styling.
+* Do NOT modify responsiveness.
+
+The goal is to refine the existing event cards and make them feel more premium.
+
+CARD STYLING IMPROVEMENTS
+
+1. TRANSLUCENT PREMIUM CARDS
+
+The current event cards appear too solid and block the beautiful page background.
+
+Update the event cards so that:
+
+* The background texture subtly shows through.
+* Cards feel lighter and more sophisticated.
+* The effect remains elegant and readable.
+
+Suggested direction:
+
+background: rgba(0, 0, 0, 0.55);
+backdrop-filter: blur(14px);
+border: 1px solid rgba(212, 175, 55, 0.12);
+
+Do not make the cards overly transparent.
+
+Do not use bright glassmorphism.
+
+Maintain the premium DPS MUNSOC black-and-gold aesthetic.
+
+2. LOGO REFINEMENT
+
+Keep the event logos exactly where they are.
+
+However:
+
+* Slightly increase logo size (10–15%).
+* Improve spacing between logo and event title.
+* Ensure logo alignment feels intentional and balanced.
+* Logos should appear as part of the event identity, not pasted images.
+
+3. CARD DEPTH
+
+Add subtle visual depth:
+
+* soft shadow
+* subtle inner glow
+* refined border treatment
+
+Nothing flashy.
+
+The card should feel luxurious rather than modern-tech.
+
+4. HOVER EFFECTS
+
+Create a subtle hover effect:
+
+* slight border glow
+* slight elevation
+* very small scale increase (1.01–1.02)
+
+No dramatic animations.
+
+No card flipping.
+
+No excessive motion.
+
+5. BACKGROUND INTEGRATION
+
+Allow the existing page background texture to be visible through the cards just enough that the page feels cohesive.
+
+The cards should feel like they belong to the background rather than sitting on top of it as black rectangles.
+
+EXPECTED RESULT
+
+The Forum page should look exactly the same structurally, but the event cards should feel more premium, lighter, and better integrated into the overall DPS MUNSOC visual identity while preserving readability and professionalism.
