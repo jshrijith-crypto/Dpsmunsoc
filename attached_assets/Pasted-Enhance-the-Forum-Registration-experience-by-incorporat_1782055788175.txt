@@ -1,0 +1,160 @@
+Enhance the Forum Registration experience by incorporating the existing event logos already used on the Events page.
+
+IMPORTANT:
+
+Before making changes:
+
+* Analyze the existing Events page.
+* Locate the existing logos used for:
+
+  * IntraMUN 2026
+  * Synthesis 2026
+  * Policy X 2026
+
+Reuse the existing assets.
+
+Do NOT:
+
+* Create duplicate logo files.
+* Upload replacement logos.
+* Change the Events page.
+* Modify MongoDB.
+* Modify API routes.
+* Modify registration logic.
+* Modify admin functionality.
+
+Only enhance the visual presentation of the Forum Registration page.
+
+==================================================
+FORUM REGISTRATION PAGE
+=======================
+
+Page:
+
+/register/forum
+
+Current Structure:
+
+* IntraMUN Card
+* Synthesis Card
+* Policy X Card
+
+==================================================
+LOGO INTEGRATION
+================
+
+Each event card should display its existing event logo.
+
+Use the same logo already displayed on the Events page.
+
+Events:
+
+* IntraMUN 2026
+* Synthesis 2026
+* Policy X 2026
+
+==================================================
+CARD DESIGN
+===========
+
+Each card should contain:
+
+1. Event Logo
+2. Event Name
+3. Short Description
+4. Registration Status Badge
+5. Register Button
+
+Example Structure:
+
+[Event Logo]
+
+IntraMUN 2026
+
+Committee-based Model United Nations conference featuring multiple committees and portfolio allocations.
+
+REGISTRATIONS OPEN
+
+[REGISTER]
+
+==================================================
+LOGO REQUIREMENTS
+=================
+
+* Resize logos appropriately for card display.
+* Preserve aspect ratio.
+* Do not stretch or distort images.
+* Maintain image quality.
+* Ensure consistency across all cards.
+* Logos should be visually prominent but not overpowering.
+
+Recommended:
+
+Desktop:
+
+* Logo occupies approximately 25–35% of card height.
+
+Mobile:
+
+* Scale proportionally.
+
+==================================================
+VISUAL CONSISTENCY
+==================
+
+Maintain DPS MUNSOC branding:
+
+* Black background
+* Gold accents
+* Premium typography
+* Elegant spacing
+* Hover animations
+* Responsive design
+
+Cards should feel premium and event-focused.
+
+==================================================
+HOVER EFFECTS
+=============
+
+On hover:
+
+* Slight card elevation
+* Soft gold glow
+* Smooth transition
+* Subtle logo emphasis
+
+Avoid excessive animations.
+
+==================================================
+FALLBACK BEHAVIOR
+=================
+
+If an event logo cannot be located:
+
+* Preserve the card layout.
+* Display the event name normally.
+* Do not break the page.
+
+==================================================
+EXPECTED RESULT
+===============
+
+Registration Hub
+↓
+The Forum
+↓
+
+[IntraMUN Logo]
+IntraMUN 2026
+Register
+
+[Synthesis Logo]
+Synthesis 2026
+Register
+
+[Policy X Logo]
+Policy X 2026
+Register
+
+Users immediately recognize each event through its visual identity while maintaining a professional registration workflow.
