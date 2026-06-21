@@ -52,12 +52,12 @@ function ParticipantSection({
       <div className="grid md:grid-cols-2 gap-6">
         <FormField control={form.control} name={`${prefix}.name`} render={({ field }) => (
           <FormItem><FormLabel className={labelClass}>Full Name</FormLabel>
-            <FormControl><Input placeholder="Full name" className={inputClass} {...field} /></FormControl>
+            <FormControl><Input placeholder="John Doe" className={inputClass} {...field} /></FormControl>
             <FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name={`${prefix}.classSection`} render={({ field }) => (
           <FormItem><FormLabel className={labelClass}>Class & Section</FormLabel>
-            <FormControl><Input placeholder="XII — A" className={inputClass} {...field} /></FormControl>
+            <FormControl><Input placeholder="1BCOMP A" className={inputClass} {...field} /></FormControl>
             <FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name={`${prefix}.rollNumber`} render={({ field }) => (

@@ -153,12 +153,12 @@ export default function RegisterSynthesis() {
                         <div className="grid md:grid-cols-2 gap-6">
                           <FormField control={form.control} name="name" render={({ field }) => (
                             <FormItem><FormLabel className={labelClass}>Full Name</FormLabel>
-                              <FormControl><Input placeholder="Arjun Sharma" className={inputClass} {...field} /></FormControl>
+                              <FormControl><Input placeholder="John Doe" className={inputClass} {...field} /></FormControl>
                               <FormMessage /></FormItem>
                           )} />
                           <FormField control={form.control} name="classSection" render={({ field }) => (
                             <FormItem><FormLabel className={labelClass}>Class & Section</FormLabel>
-                              <FormControl><Input placeholder="XII — A" className={inputClass} {...field} /></FormControl>
+                              <FormControl><Input placeholder="1BCOMP A" className={inputClass} {...field} /></FormControl>
                               <FormMessage /></FormItem>
                           )} />
                           <FormField control={form.control} name="rollNumber" render={({ field }) => (
@@ -213,12 +213,12 @@ export default function RegisterSynthesis() {
                           <div className="grid md:grid-cols-2 gap-6">
                             <FormField control={form.control} name="teammate.name" render={({ field }) => (
                               <FormItem><FormLabel className={labelClass}>Full Name</FormLabel>
-                                <FormControl><Input placeholder="Teammate's name" className={inputClass} {...field} /></FormControl>
+                                <FormControl><Input placeholder="John Doe" className={inputClass} {...field} /></FormControl>
                                 <FormMessage /></FormItem>
                             )} />
                             <FormField control={form.control} name="teammate.classSection" render={({ field }) => (
                               <FormItem><FormLabel className={labelClass}>Class & Section</FormLabel>
-                                <FormControl><Input placeholder="XII — B" className={inputClass} {...field} /></FormControl>
+                                <FormControl><Input placeholder="1BCOMP A" className={inputClass} {...field} /></FormControl>
                                 <FormMessage /></FormItem>
                             )} />
                             <FormField control={form.control} name="teammate.rollNumber" render={({ field }) => (
