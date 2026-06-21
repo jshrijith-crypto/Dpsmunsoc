@@ -1,0 +1,362 @@
+Modify the DPS MUNSOC registration system to support multiple conferences and event-specific registration flows.
+
+IMPORTANT:
+
+* Do NOT redesign the rest of the website.
+* Do NOT modify navigation, homepage, events page, resources page, articles page, gallery page, contact page, or styling outside the registration system.
+* Do NOT change MongoDB connection logic.
+* Do NOT change admin authentication.
+* Do NOT change existing API architecture.
+* Do NOT remove existing registrations.
+* Do NOT create a new database.
+* Extend the existing database schema and admin functionality while preserving all current functionality.
+
+==================================================
+REGISTRATION PAGE RESTRUCTURE
+=============================
+
+The current registration page should become a Registration Hub.
+
+When users click any "Register" button anywhere on the website, they should still be routed to the same registration page.
+
+Replace the current direct registration form with two large conference cards.
+
+---
+
+## CARD 1: THE FORUM 2026
+
+Display:
+
+Title:
+THE FORUM 2026
+
+Description:
+The Forum consists of three flagship events:
+• IntraMUN 2026
+• Synthesis 2026
+• Policy X 2026
+
+Status Badge:
+REGISTRATIONS OPEN
+
+Primary Button:
+ENTER REGISTRATION
+
+Visual Style:
+
+* Premium black and gold DPS MUNSOC styling
+* Hover effects
+* Matches current website aesthetics
+
+When clicked:
+Navigate to a new page:
+
+/register/forum
+
+---
+
+## CARD 2: FUTURE MUN
+
+Display:
+
+Title:
+FUTURE MUN
+
+Description:
+Registrations will open soon.
+
+Status Badge:
+OPENING SOON
+
+Button:
+COMING SOON
+
+Requirements:
+
+* Button disabled
+* Card visible
+* Slightly dimmed appearance
+* No lock icon
+* Professional "coming soon" presentation
+
+==================================================
+FORUM REGISTRATION PAGE
+=======================
+
+Create a dedicated page:
+
+/register/forum
+
+Title:
+THE FORUM 2026
+
+Subtitle:
+Select the event you wish to register for.
+
+Display three event cards.
+
+---
+
+## EVENT CARD 1
+
+Title:
+IntraMUN 2026
+
+Description:
+Committee-based Model United Nations conference.
+
+Status:
+OPEN
+
+Button:
+REGISTER
+
+Clicking this opens:
+
+/register/forum/intramun
+
+---
+
+## EVENT CARD 2
+
+Title:
+Synthesis 2026
+
+Description:
+Debate and Ethics Competition
+
+Status:
+OPEN
+
+Button:
+REGISTER
+
+Clicking this opens:
+
+/register/forum/synthesis
+
+---
+
+## EVENT CARD 3
+
+Title:
+Policy X 2026
+
+Description:
+Public Policy and Institutional Simulation
+
+Status:
+OPEN
+
+Button:
+REGISTER
+
+Clicking this opens:
+
+/register/forum/policyx
+
+==================================================
+INTRAMUN REGISTRATION FORM
+==========================
+
+Collect:
+
+Personal Information:
+
+* Full Name
+* Class & Section
+* Roll Number
+* College Email ID
+* Phone Number
+
+Committee Preferences:
+Dropdown or ranked preferences using:
+
+* AIPPM
+* CCC
+* DISEC
+* ECOSOC
+* UNHRC
+* UNSC
+* IPJ
+* IPP
+
+Store:
+
+conference = "The Forum"
+event = "IntraMUN 2026"
+
+==================================================
+SYNTHESIS REGISTRATION FORM
+===========================
+
+Collect:
+
+Personal Information:
+
+* Full Name
+* Class & Section
+* Roll Number
+* College Email ID
+* Phone Number
+
+Format Selection:
+
+* Devil's Advocate: The Heretic's Defense
+* Ethical Gauntlet
+* Both
+
+If Ethical Gauntlet OR Both is selected:
+
+Display teammate section:
+
+Teammate Information:
+
+* Full Name
+* Class & Section
+* Roll Number
+* College Email ID
+* Phone Number
+
+Store:
+
+conference = "The Forum"
+event = "Synthesis 2026"
+
+==================================================
+POLICY X REGISTRATION FORM
+==========================
+
+Policy X is duo-only.
+
+Display:
+
+Participant 1 Information
+
+* Full Name
+* Class & Section
+* Roll Number
+* College Email ID
+* Phone Number
+
+Participant 2 Information
+
+* Full Name
+* Class & Section
+* Roll Number
+* College Email ID
+* Phone Number
+
+Institution Preference:
+
+* DRDO
+* NHRC
+* Supreme Court of India
+* RBI
+
+Store:
+
+conference = "The Forum"
+event = "Policy X 2026"
+
+==================================================
+DATABASE CHANGES
+================
+
+Preserve all existing registration collection functionality.
+
+Extend registration documents with:
+
+conference
+event
+
+Additional fields as required for:
+
+* teammate information
+* participant 2 information
+* committee preferences
+* institution preferences
+* synthesis format
+
+Do not remove existing fields.
+
+Do not break existing registrations.
+
+MongoDB connection must remain exactly as it currently works.
+
+==================================================
+ADMIN PAGE CHANGES
+==================
+
+Keep:
+
+* Existing admin login
+* Existing admin authentication
+* Existing admin routes
+* Existing API endpoints
+* Existing export functionality
+
+Add:
+
+Dashboard Statistics:
+
+* Total Registrations
+* IntraMUN Registrations
+* Synthesis Registrations
+* Policy X Registrations
+
+Add filtering:
+
+Filter by:
+
+* Conference
+* Event
+
+Add event badges to registration records.
+
+Examples:
+
+THE FORUM | IntraMUN
+
+THE FORUM | Synthesis
+
+THE FORUM | Policy X
+
+Export functionality must include:
+
+* conference
+* event
+* all event-specific fields
+
+==================================================
+UI REQUIREMENTS
+===============
+
+Maintain existing DPS MUNSOC design language:
+
+* Black background
+* Gold accents
+* Premium aesthetic
+* Smooth transitions
+* Mobile responsive
+* Desktop responsive
+
+Do not redesign unrelated pages.
+
+Only modify the registration workflow and the required admin/database integrations.
+
+==================================================
+EXPECTED RESULT
+===============
+
+User Flow:
+
+Register
+→ Registration Hub
+→ The Forum
+→ Select Event
+→ Event-Specific Form
+→ MongoDB Storage
+→ Admin Dashboard Visibility
+
+All existing admin functionality, MongoDB connectivity, APIs, exports, and authentication must continue working exactly as before.

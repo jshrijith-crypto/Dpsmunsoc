@@ -13,36 +13,64 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
   try {
     await connectMongoDB();
 
-    const registrations = await Registration.find().sort({ submittedAt: 1 }).lean();
+    const filter: Record<string, unknown> = {};
+    if (req.query["conference"]) filter["conference"] = req.query["conference"];
+    if (req.query["event"]) filter["event"] = req.query["event"];
 
-    const rows = registrations.map((r, i) => ({
-      "#": i + 1,
-      "Name": r.name,
-      "Email": r.email,
-      "Phone": r.phone,
-      "College / Institution": r.college,
-      "Event": r.event,
-      "Experience Level": r.experienceLevel,
-      "Submitted At": new Date(r.submittedAt).toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    }));
+    const registrations = await Registration.find(filter).sort({ submittedAt: 1 }).lean();
+
+    const rows = registrations.map((r, i) => {
+      const conferenceLabel = r.conference ? `${r.conference}` : "";
+      const eventLabel = r.event ?? "";
+      const formatLabels: Record<string, string> = {
+        "devils-advocate": "Devil's Advocate: The Heretic's Defense",
+        "ethical-gauntlet": "Ethical Gauntlet",
+        "both": "Both",
+      };
+
+      const base: Record<string, string | number> = {
+        "#": i + 1,
+        "Conference": conferenceLabel,
+        "Event": eventLabel,
+        "Name": r.name,
+        "Email": r.email,
+        "Phone": r.phone,
+        "Class & Section": r.classSection ?? "",
+        "Roll Number": r.rollNumber ?? "",
+        "College / Institution": r.college ?? "",
+        "Experience Level": r.experienceLevel ?? "",
+        "Committee Preferences": (r.committeePreferences ?? []).join(", "),
+        "Synthesis Format": r.synthesisFormat ? (formatLabels[r.synthesisFormat] ?? r.synthesisFormat) : "",
+        "Teammate Name": r.teammate?.name ?? "",
+        "Teammate Class & Section": r.teammate?.classSection ?? "",
+        "Teammate Roll Number": r.teammate?.rollNumber ?? "",
+        "Teammate Email": r.teammate?.email ?? "",
+        "Teammate Phone": r.teammate?.phone ?? "",
+        "Participant 2 Name": r.participant2?.name ?? "",
+        "Participant 2 Class & Section": r.participant2?.classSection ?? "",
+        "Participant 2 Roll Number": r.participant2?.rollNumber ?? "",
+        "Participant 2 Email": r.participant2?.email ?? "",
+        "Participant 2 Phone": r.participant2?.phone ?? "",
+        "Institution Preference": r.institutionPreference ?? "",
+        "Submitted At": new Date(r.submittedAt).toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      };
+      return base;
+    });
 
     const worksheet = XLSX.utils.json_to_sheet(rows);
     worksheet["!cols"] = [
-      { wch: 4 },
-      { wch: 28 },
-      { wch: 32 },
-      { wch: 16 },
-      { wch: 30 },
-      { wch: 18 },
-      { wch: 18 },
-      { wch: 22 },
+      { wch: 4 }, { wch: 14 }, { wch: 18 }, { wch: 28 }, { wch: 32 },
+      { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 28 }, { wch: 16 },
+      { wch: 30 }, { wch: 36 }, { wch: 26 }, { wch: 16 }, { wch: 14 },
+      { wch: 30 }, { wch: 16 }, { wch: 26 }, { wch: 16 }, { wch: 14 },
+      { wch: 30 }, { wch: 16 }, { wch: 26 }, { wch: 22 },
     ];
 
     const workbook = XLSX.utils.book_new();

@@ -18,6 +18,10 @@ import Achievements from "@/pages/Achievements";
 import Resources from "@/pages/Resources";
 import Articles from "@/pages/Articles";
 import Register from "@/pages/Register";
+import RegisterForum from "@/pages/RegisterForum";
+import RegisterIntraMUN from "@/pages/RegisterIntraMUN";
+import RegisterSynthesis from "@/pages/RegisterSynthesis";
+import RegisterPolicyX from "@/pages/RegisterPolicyX";
 import Team from "@/pages/Team";
 import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
@@ -49,6 +53,10 @@ function Router() {
           <Route path="/resources" component={Resources} />
           <Route path="/articles" component={Articles} />
           <Route path="/register" component={Register} />
+          <Route path="/register/forum" component={RegisterForum} />
+          <Route path="/register/forum/intramun" component={RegisterIntraMUN} />
+          <Route path="/register/forum/synthesis" component={RegisterSynthesis} />
+          <Route path="/register/forum/policyx" component={RegisterPolicyX} />
           <Route path="/team" component={Team} />
           <Route path="/contact" component={Contact} />
           <Route path="/admin/login" component={AdminLogin} />

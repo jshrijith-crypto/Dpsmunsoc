@@ -1,24 +1,67 @@
 import mongoose, { Schema, type Document } from "mongoose";
 
+export interface IParticipant {
+  name: string;
+  classSection: string;
+  rollNumber: string;
+  email: string;
+  phone: string;
+}
+
 export interface IRegistration extends Document {
   name: string;
   email: string;
   phone: string;
-  college: string;
+  college?: string;
   event: string;
-  experienceLevel: string;
+  experienceLevel?: string;
   submittedAt: Date;
+
+  conference?: string;
+  classSection?: string;
+  rollNumber?: string;
+
+  committeePreferences?: string[];
+
+  synthesisFormat?: string;
+  teammate?: IParticipant;
+
+  participant2?: IParticipant;
+  institutionPreference?: string;
 }
+
+const ParticipantSchema = new Schema<IParticipant>(
+  {
+    name: { type: String },
+    classSection: { type: String },
+    rollNumber: { type: String },
+    email: { type: String },
+    phone: { type: String },
+  },
+  { _id: false }
+);
 
 const RegistrationSchema = new Schema<IRegistration>(
   {
     name: { type: String, required: true },
     email: { type: String, required: true },
     phone: { type: String, required: true },
-    college: { type: String, required: true },
+    college: { type: String },
     event: { type: String, required: true },
-    experienceLevel: { type: String, required: true },
+    experienceLevel: { type: String },
     submittedAt: { type: Date, default: () => new Date() },
+
+    conference: { type: String },
+    classSection: { type: String },
+    rollNumber: { type: String },
+
+    committeePreferences: { type: [String] },
+
+    synthesisFormat: { type: String },
+    teammate: { type: ParticipantSchema },
+
+    participant2: { type: ParticipantSchema },
+    institutionPreference: { type: String },
   },
   {
     collection: "registrations",

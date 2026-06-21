@@ -1,312 +1,111 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { useToast } from "@/hooks/use-toast";
-import { useSubmitRegistration } from "@workspace/api-client-react";
-
+import { useLocation } from "wouter";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2, Loader2 } from "lucide-react";
-
-const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters").max(100),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(7, "Phone must be at least 7 characters").max(20),
-  college: z.string().min(1, "College is required").max(200),
-  event: z.enum(["intramun-2026", "synthesis-2026", "policy-x", "future-mun"]),
-  experienceLevel: z.enum(["beginner", "intermediate", "advanced"]),
-});
-
-type FormValues = z.infer<typeof formSchema>;
 
 export default function Register() {
-  const { toast } = useToast();
-  const [isSuccess, setIsSuccess] = React.useState(false);
-  const [submittedId, setSubmittedId] = React.useState<string | null>(null);
-
-  const queryParams = new URLSearchParams(window.location.search);
-  const defaultEvent = queryParams.get("event") ?? "intramun-2026";
-
-  const submitMutation = useSubmitRegistration();
-
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      college: "",
-      event: (["intramun-2026", "synthesis-2026", "policy-x", "future-mun"] as const).includes(
-        defaultEvent as any
-      )
-        ? (defaultEvent as FormValues["event"])
-        : "intramun-2026",
-      experienceLevel: "beginner",
-    },
-  });
-
-  function onSubmit(data: FormValues) {
-    submitMutation.mutate(
-      { data },
-      {
-        onSuccess: (result) => {
-          setSubmittedId(result.id);
-          setIsSuccess(true);
-          toast({
-            title: "Registration Successful",
-            description: "Your application has been received.",
-          });
-        },
-        onError: () => {
-          toast({
-            variant: "destructive",
-            title: "Registration Failed",
-            description: "Please check your details and try again.",
-          });
-        },
-      }
-    );
-  }
+  const [, navigate] = useLocation();
 
   return (
     <div className="min-h-screen pt-24 pb-32">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="max-w-3xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 max-w-3xl mx-auto"
+        >
+          <div className="text-xs font-medium tracking-widest text-primary uppercase mb-4">
+            DPS MUNSOC 2026
+          </div>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">
+            Registration Hub
+          </h1>
+          <p className="text-xl text-muted-foreground font-light">
+            Select a conference to begin your registration.
+          </p>
+        </motion.div>
+
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="group relative rounded-3xl p-8 md:p-10 cursor-pointer overflow-hidden"
+            style={{
+              background: "rgba(0,0,0,0.18)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              border: "1px solid rgba(212,175,55,0.22)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.22), 0 0 12px rgba(212,175,55,0.04)",
+            }}
+            whileHover={{ scale: 1.02 }}
+            onClick={() => navigate("/register/forum")}
           >
-            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">
-              Delegate Application
-            </h1>
-            <p className="text-xl text-muted-foreground font-light">
-              Secure your seat in the chamber. Complete the form below to register for upcoming events.
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-widest uppercase mb-8"
+              style={{ background: "rgba(212,175,55,0.12)", color: "rgb(212,175,55)", border: "1px solid rgba(212,175,55,0.22)" }}>
+              Registrations Open
+            </div>
+
+            <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 leading-tight">
+              The Forum 2026
+            </h2>
+            <p className="text-muted-foreground font-light leading-relaxed mb-6">
+              The Forum consists of three flagship events:
             </p>
+            <ul className="space-y-2 mb-10">
+              {["IntraMUN 2026", "Synthesis 2026", "Policy X 2026"].map((e) => (
+                <li key={e} className="flex items-center gap-3 text-sm">
+                  <span className="w-1 h-1 rounded-full bg-primary flex-shrink-0" />
+                  <span className="text-foreground/80">{e}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Button
+              className="w-full h-12 uppercase tracking-widest text-sm font-medium gap-2"
+              onClick={(e) => { e.stopPropagation(); navigate("/register/forum"); }}
+            >
+              Enter Registration
+              <ArrowRight className="w-4 h-4" />
+            </Button>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="relative rounded-3xl p-8 md:p-10 overflow-hidden opacity-60"
+            style={{
+              background: "rgba(0,0,0,0.12)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              border: "1px solid rgba(255,255,255,0.06)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.16)",
+            }}
           >
-            <Card className="bg-white/[0.02] border-white/10 backdrop-blur-sm">
-              <CardContent className="p-8 md:p-12">
-                {isSuccess ? (
-                  <div className="text-center py-16 flex flex-col items-center">
-                    <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mb-6">
-                      <CheckCircle2 className="w-10 h-10 text-primary" />
-                    </div>
-                    <h2 className="text-3xl font-serif mb-4">Application Received</h2>
-                    <p className="text-muted-foreground mb-2 max-w-md mx-auto">
-                      Your registration has been successfully submitted. Our team will review your application and contact you via email shortly.
-                    </p>
-                    {submittedId && (
-                      <p className="text-xs text-muted-foreground/60 mb-8 font-mono">
-                        Reference ID: {submittedId}
-                      </p>
-                    )}
-                    <Button
-                      onClick={() => {
-                        form.reset();
-                        setIsSuccess(false);
-                        setSubmittedId(null);
-                      }}
-                      variant="outline"
-                      className="border-white/20"
-                    >
-                      Submit Another Application
-                    </Button>
-                  </div>
-                ) : (
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                      <div className="grid md:grid-cols-2 gap-8">
-                        <FormField
-                          control={form.control}
-                          name="name"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">
-                                Full Name
-                              </FormLabel>
-                              <FormControl>
-                                <Input
-                                  data-testid="input-name"
-                                  placeholder="John Doe"
-                                  className="bg-black/20 border-white/10 h-12"
-                                  {...field}
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-widest uppercase mb-8"
+              style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.08)" }}>
+              Opening Soon
+            </div>
 
-                        <FormField
-                          control={form.control}
-                          name="email"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">
-                                Email Address
-                              </FormLabel>
-                              <FormControl>
-                                <Input
-                                  data-testid="input-email"
-                                  placeholder="john@example.com"
-                                  type="email"
-                                  className="bg-black/20 border-white/10 h-12"
-                                  {...field}
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
+            <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 leading-tight">
+              Future MUN
+            </h2>
+            <p className="text-muted-foreground font-light leading-relaxed mb-10">
+              Registrations will open soon. Stay tuned for updates on Future MUN.
+            </p>
 
-                        <FormField
-                          control={form.control}
-                          name="phone"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">
-                                Phone Number
-                              </FormLabel>
-                              <FormControl>
-                                <Input
-                                  data-testid="input-phone"
-                                  placeholder="+91 9876543210"
-                                  className="bg-black/20 border-white/10 h-12"
-                                  {...field}
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-
-                        <FormField
-                          control={form.control}
-                          name="college"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">
-                                Institution / College
-                              </FormLabel>
-                              <FormControl>
-                                <Input
-                                  data-testid="input-college"
-                                  placeholder="CHRIST University"
-                                  className="bg-black/20 border-white/10 h-12"
-                                  {...field}
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-
-                      <div className="border-t border-white/10 pt-8 grid md:grid-cols-2 gap-8">
-                        <FormField
-                          control={form.control}
-                          name="event"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">
-                                Select Event
-                              </FormLabel>
-                              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                  <SelectTrigger
-                                    data-testid="select-event"
-                                    className="bg-black/20 border-white/10 h-12"
-                                  >
-                                    <SelectValue placeholder="Select an event" />
-                                  </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                  <SelectItem value="intramun-2026">IntraMUN 2026</SelectItem>
-                                  <SelectItem value="synthesis-2026">Synthesis 2026</SelectItem>
-                                  <SelectItem value="policy-x">Policy X</SelectItem>
-                                  <SelectItem value="future-mun">Future MUN</SelectItem>
-                                </SelectContent>
-                              </Select>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-
-                        <FormField
-                          control={form.control}
-                          name="experienceLevel"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-widest text-muted-foreground">
-                                MUN Experience
-                              </FormLabel>
-                              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                  <SelectTrigger
-                                    data-testid="select-experience"
-                                    className="bg-black/20 border-white/10 h-12"
-                                  >
-                                    <SelectValue placeholder="Select level" />
-                                  </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                  <SelectItem value="beginner">Beginner (0–2 MUNs)</SelectItem>
-                                  <SelectItem value="intermediate">Intermediate (3–5 MUNs)</SelectItem>
-                                  <SelectItem value="advanced">Advanced (5+ MUNs)</SelectItem>
-                                </SelectContent>
-                              </Select>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-
-                      <Button
-                        data-testid="button-submit"
-                        type="submit"
-                        size="lg"
-                        className="w-full h-14 text-lg uppercase tracking-wide mt-8"
-                        disabled={submitMutation.isPending}
-                      >
-                        {submitMutation.isPending ? (
-                          <>
-                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                            Submitting...
-                          </>
-                        ) : (
-                          "Submit Application"
-                        )}
-                      </Button>
-                    </form>
-                  </Form>
-                )}
-              </CardContent>
-            </Card>
+            <Button
+              disabled
+              variant="outline"
+              className="w-full h-12 uppercase tracking-widest text-sm font-medium border-white/10 text-white/30 cursor-not-allowed"
+            >
+              Coming Soon
+            </Button>
           </motion.div>
         </div>
       </div>
