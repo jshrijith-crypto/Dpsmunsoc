@@ -164,7 +164,7 @@ router.get("/registrations", requireAdmin, async (req, res): Promise<void> => {
     if (req.query["conference"]) filter["conference"] = req.query["conference"];
     if (req.query["event"]) filter["event"] = req.query["event"];
 
-    const registrations = await Registration.find(filter).sort({ submittedAt: -1 });
+    const registrations = await Registration.find(filter).sort({ submittedAt: 1 });
 
     res.json({
       registrations: registrations.map((r) => ({
