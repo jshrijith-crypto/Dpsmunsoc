@@ -1,0 +1,177 @@
+Apply the following updates to the DPS MUNSOC website.
+
+IMPORTANT:
+
+Do NOT redesign the website.
+Do NOT modify MongoDB.
+Do NOT modify registration logic.
+Do NOT modify admin functionality.
+Do NOT modify API routes.
+Do NOT modify authentication.
+
+Only perform the specific content and navigation updates described below.
+
+==================================================
+PART 1
+FORUM EVENTS PAGE UPDATE
+========================
+
+Applies to:
+
+Events
+→ The Forum
+→ IntraMUN 2026
+→ Synthesis 2026
+→ Policy X 2026
+
+---
+
+## REMOVE DATE INFORMATION
+
+Remove all displayed event dates for:
+
+* IntraMUN 2026
+* Synthesis 2026
+* Policy X 2026
+
+Examples:
+
+Remove entries such as:
+
+August 20–22, 2026
+
+and any equivalent event date.
+
+---
+
+## UPDATE LOCATION
+
+Replace the current venue text with:
+
+Central Campus, CHRIST University
+
+Apply consistently to:
+
+* IntraMUN 2026
+* Synthesis 2026
+* Policy X 2026
+
+---
+
+## ICON BEHAVIOR
+
+Remove the calendar/date icon.
+
+Keep the location icon.
+
+Final display should only show:
+
+📍 Central Campus, CHRIST University
+
+---
+
+## LAYOUT
+
+Do not leave empty gaps after removing the date.
+
+The location element should naturally reposition itself and maintain visual balance.
+
+Preserve all existing styling, typography, responsiveness, animations, buttons, logos, and layouts.
+
+==================================================
+PART 2
+REGISTRATION PAGE FOOTER UPDATE
+===============================
+
+Applies to:
+
+* Registration Hub Page
+* Forum Registration Page
+* IntraMUN Registration Page
+* Synthesis Registration Page
+* Policy X Registration Page
+
+---
+
+## QUICK LINKS SECTION
+
+Update the footer Quick Links section.
+
+Currently only a limited set of pages are shown.
+
+Add links to ALL major website pages EXCEPT registration pages.
+
+Display:
+
+* Home
+* About
+* Events
+* Achievements
+* Resources
+* Articles
+* Team
+* Contact
+
+Do NOT include:
+
+* Register
+* Registration Hub
+* Forum Registration
+* IntraMUN Registration
+* Synthesis Registration
+* Policy X Registration
+* Any registration-related page
+
+---
+
+## BEHAVIOR
+
+All footer links should continue using the existing navigation system.
+
+Do not create duplicate routes.
+
+Do not create new pages.
+
+Simply expose existing public pages through the footer Quick Links section.
+
+---
+
+## STYLING
+
+Maintain existing footer styling:
+
+* Black background
+* Gold accents
+* Existing typography
+* Existing spacing
+* Existing hover effects
+* Existing responsive behavior
+
+==================================================
+EXPECTED RESULT
+===============
+
+Forum Event Cards:
+
+📍 Central Campus, CHRIST University
+
+(No dates displayed)
+
+---
+
+Registration Page Footer:
+
+Quick Links
+
+Home
+About
+Events
+Achievements
+Resources
+Articles
+Team
+Contact
+
+(No registration-related links shown)
+
+All existing functionality should continue working exactly as before.

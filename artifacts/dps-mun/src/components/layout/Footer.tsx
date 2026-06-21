@@ -25,10 +25,14 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg mb-6 text-foreground font-medium uppercase tracking-wide">Quick Links</h4>
             <ul className="space-y-4">
-              <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
+              <li><Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About</Link></li>
               <li><Link href="/events" className="text-muted-foreground hover:text-primary transition-colors">Events</Link></li>
+              <li><Link href="/achievements" className="text-muted-foreground hover:text-primary transition-colors">Achievements</Link></li>
               <li><Link href="/resources" className="text-muted-foreground hover:text-primary transition-colors">Resources</Link></li>
+              <li><Link href="/articles" className="text-muted-foreground hover:text-primary transition-colors">Articles</Link></li>
               <li><Link href="/team" className="text-muted-foreground hover:text-primary transition-colors">Team</Link></li>
+              <li><Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
             </ul>
           </div>
 

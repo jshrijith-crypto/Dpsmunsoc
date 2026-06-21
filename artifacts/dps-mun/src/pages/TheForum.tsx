@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Calendar, MapPin, ArrowRight, ChevronLeft } from "lucide-react";
+import { MapPin, ArrowRight, ChevronLeft } from "lucide-react";
 import logoIntraMUN from "@assets/Proposal_doc_-_IntraMUN_1781350603417.png";
 import logoPolicyX from "@assets/Proposal_doc_-_PolicyX_1781350603417.png";
 import logoSynthesis from "@assets/Proposal_doc_-_synthesis_1781350603418.png";
@@ -19,7 +19,6 @@ type EventDetail = {
   title: string;
   subtitle: string;
   desc: string;
-  date: string;
   location: string;
   committees?: string[];
   topics?: string[];
@@ -44,8 +43,7 @@ const subEvents: EventDetail[] = [
     desc: "Simulating international and domestic governance. Step into the shoes of world leaders and tackle the most pressing global challenges.",
     committees: ["UNSC", "AIPPM", "UNHRC", "IPC Journalism", "IPC Photography", "Crisis Committee", "UNGA-DISEC", "ECOSOC"],
     topics: ["Global poverty", "Nuclear policy", "Constitutional law", "Gender-based violence"],
-    date: "June 15–17, 2026",
-    location: "Main Campus, CHRIST University",
+    location: "Central Campus, CHRIST University",
     fullDescription:
       "IntraMUN 2026 is the flagship event of The Forum and recreates the Model United Nations experience through immersive simulations of international and domestic governance. The conference explores issues such as global poverty, nuclear policy, gender-based violence, and constitutional law. Designed for delegates of all experience levels, IntraMUN focuses on diplomacy, debate, negotiation, and leadership.",
     highlights: [
@@ -65,8 +63,7 @@ const subEvents: EventDetail[] = [
     subtitle: "Advanced Debate Tournament",
     desc: "An arena for unconventional thinking. Challenge established norms, defend the indefensible, and push the boundaries of rhetorical skill.",
     subEvents: ["Devil's Advocate: The Heretic's Defence", "Ethical Gauntlet"],
-    date: "August 20–22, 2026",
-    location: "Central Block, CHRIST University",
+    location: "Central Campus, CHRIST University",
     fullDescription:
       "Synthesis 2026 is a high-intensity debate event designed to push participants beyond conventional debating. Participants defend morally difficult positions, adapt to unexpected interruptions, engage in turncoat rounds, and participate in advanced ethical and geopolitical debates. The final stages involve policy debate requiring economic and political reasoning.",
     highlights: [
@@ -93,8 +90,7 @@ const subEvents: EventDetail[] = [
     desc: "A rigorous simulation of domestic policy formulation. Draft, defend, and amend policies under extreme simulated pressure.",
     institutions: ["RBI", "DRDO", "NHRC", "Supreme Court"],
     rounds: ["Blackout Crisis Simulation", "Pitch and Defence", "Deadlock Negotiation", "Reso X", "Press Meets", "Fault Lines", "General Assembly"],
-    date: "October 10–12, 2026",
-    location: "R&D Block, CHRIST University",
+    location: "Central Campus, CHRIST University",
     fullDescription:
       "Policy X is an immersive policymaking simulation involving institutions such as the RBI, DRDO, NHRC, and Supreme Court. Participants create policy responses, negotiate agreements, manage crises, answer press questions, and build final resolutions. Policy X emphasises strategic thinking, institutional negotiation, real-world governance, and actionable policymaking.",
     highlights: [
@@ -198,11 +194,7 @@ export default function TheForum() {
                     <h3 className="text-xl text-primary font-medium tracking-wide mb-6">{event.subtitle}</h3>
                     <p className="text-muted-foreground leading-relaxed font-light text-lg mb-8">{event.desc}</p>
 
-                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 mb-8 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-primary" />
-                        {event.date}
-                      </div>
+                    <div className="flex mb-8 text-sm text-muted-foreground">
                       <div className="flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-primary" />
                         {event.location}
@@ -316,11 +308,7 @@ export default function TheForum() {
                   <DialogTitle className="text-3xl md:text-4xl font-serif font-bold text-left leading-tight">
                     {selectedEvent.title}
                   </DialogTitle>
-                  <div className="flex flex-wrap gap-6 mt-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-primary" />
-                      {selectedEvent.date}
-                    </div>
+                  <div className="flex mt-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-primary" />
                       {selectedEvent.location}
