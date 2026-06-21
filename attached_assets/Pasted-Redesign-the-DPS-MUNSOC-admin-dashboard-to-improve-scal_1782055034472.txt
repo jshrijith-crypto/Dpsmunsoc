@@ -1,0 +1,313 @@
+Redesign the DPS MUNSOC admin dashboard to improve scalability, readability, and event management.
+
+IMPORTANT:
+
+Before making changes, analyze the existing admin dashboard, MongoDB schema, authentication system, API routes, export functionality, and registration collections.
+
+Preserve:
+
+* MongoDB connection
+* Admin authentication
+* Existing API endpoints
+* Existing registration data
+* Existing contact submissions
+* Existing export functionality
+
+Do NOT create a new database.
+Do NOT create new collections unless absolutely necessary.
+Extend the current system.
+
+==================================================
+ADMIN DASHBOARD REDESIGN
+========================
+
+The current dashboard relies on a single large table containing all registration types.
+
+Replace this with a professional tab-based dashboard structure.
+
+Maintain the existing DPS MUNSOC black and gold premium aesthetic.
+
+==================================================
+TOP DASHBOARD CARDS
+===================
+
+Keep dashboard statistics cards at the top.
+
+Display:
+
+* Total Registrations
+* IntraMUN Registrations
+* Synthesis Registrations
+* Policy X Registrations
+* Future MUN Registrations
+* Contact Submissions
+
+Cards should remain responsive and update automatically.
+
+==================================================
+ADMIN NAVIGATION TABS
+=====================
+
+Replace the single registration table with tabs.
+
+Tabs:
+
+Overview
+IntraMUN
+Synthesis
+Policy X
+Future MUN
+Contacts
+
+Only display the relevant dataset inside each tab.
+
+==================================================
+OVERVIEW TAB
+============
+
+Display:
+
+* Statistics cards
+* Recent registrations
+* Recent contact submissions
+* Registration trends
+
+Recent activity should display the newest 10 entries.
+
+==================================================
+INTRAMUN TAB
+============
+
+Show only IntraMUN registrations.
+
+Columns:
+
+Name
+Class & Section
+Roll Number
+Email
+Phone
+Committee Preferences
+Submitted Date
+
+Do NOT display:
+Conference
+Event
+
+Since users are already inside the IntraMUN tab.
+
+Add:
+
+Search
+Sort
+Export
+
+==================================================
+SYNTHESIS TAB
+=============
+
+Show only Synthesis registrations.
+
+Columns:
+
+Name
+Format Selected
+Teammate Name
+Email
+Phone
+Submitted Date
+
+Examples:
+
+Devil's Advocate
+Ethical Gauntlet
+Both
+
+Add:
+
+Search
+Sort
+Export
+
+==================================================
+POLICY X TAB
+============
+
+Show only Policy X registrations.
+
+Columns:
+
+Participant 1
+Participant 2
+Institution Preference
+Email
+Phone
+Submitted Date
+
+Add:
+
+Search
+Sort
+Export
+
+==================================================
+FUTURE MUN TAB
+==============
+
+Show Future MUN registrations.
+
+Prepare this section even if registrations are currently closed.
+
+Display:
+
+No registrations yet
+
+when empty.
+
+==================================================
+CONTACTS TAB
+============
+
+Show contact submissions separately.
+
+Columns:
+
+Name
+Email
+Subject
+Date Submitted
+
+Add:
+
+Search
+Sort
+Export
+
+==================================================
+EXPANDABLE REGISTRATION DETAILS
+===============================
+
+Each registration row should be expandable.
+
+When a row is clicked:
+
+Open a side drawer or modal.
+
+Display complete registration details.
+
+Example:
+
+Name
+Class & Section
+Roll Number
+Email
+Phone Number
+Event
+Committee Preferences
+Institution Preference
+Teammate Details
+Timestamp
+
+depending on registration type.
+
+The main table should remain clean and compact.
+
+==================================================
+SEARCH AND FILTERS
+==================
+
+Each tab should contain:
+
+Search Bar
+
+Search by:
+
+* Name
+* Email
+* Phone Number
+
+Sorting Options:
+
+* Oldest First
+* Newest First
+
+Default:
+
+Oldest First
+
+==================================================
+EXPORT FUNCTIONALITY
+====================
+
+Preserve existing export system.
+
+Exports should respect the active tab.
+
+Examples:
+
+If user is in IntraMUN tab:
+Export only IntraMUN registrations.
+
+If user is in Contacts tab:
+Export only contacts.
+
+==================================================
+EMPTY STATES
+============
+
+When a tab contains no data:
+
+Display:
+
+"No registrations yet"
+
+or
+
+"No contact submissions yet"
+
+instead of empty tables.
+
+==================================================
+UI REQUIREMENTS
+===============
+
+Maintain DPS MUNSOC branding:
+
+* Black background
+* Gold accents
+* Premium typography
+* Smooth animations
+* Responsive design
+* Mobile compatibility
+
+Do NOT redesign the public website.
+
+Only redesign the admin dashboard.
+
+==================================================
+EXPECTED RESULT
+===============
+
+Admin Dashboard
+
+Overview
+↓
+IntraMUN
+↓
+Synthesis
+↓
+Policy X
+↓
+Future MUN
+↓
+Contacts
+
+Each section contains only relevant data.
+
+Rows are clean.
+
+Full details are available through expandable records.
+
+Admin can manage hundreds of registrations without clutter.
+
+All existing MongoDB functionality, authentication, exports, and APIs continue working exactly as before.
