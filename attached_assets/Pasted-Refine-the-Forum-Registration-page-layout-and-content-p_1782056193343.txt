@@ -1,0 +1,198 @@
+Refine the Forum Registration page layout and content presentation.
+
+IMPORTANT:
+
+Do NOT modify:
+
+* MongoDB
+* Registration logic
+* Form submission logic
+* API routes
+* Admin dashboard
+* Event logos
+* Registration workflow
+
+Only improve the visual layout and content presentation of:
+
+/register/forum
+
+==================================================
+LAYOUT IMPROVEMENTS
+===================
+
+The current event cards do not fully utilize the available horizontal space.
+
+Requirements:
+
+1. Expand the event cards so they occupy the full available width of the content container.
+
+2. Reduce the large empty space on the right side of the page.
+
+3. Create a balanced 3-column layout where:
+
+* IntraMUN Card
+* Synthesis Card
+* Policy X Card
+
+stretch proportionally across the page width.
+
+4. Increase card width while maintaining comfortable spacing between cards.
+
+5. Maintain responsiveness:
+
+Desktop:
+
+* 3-column layout
+
+Tablet:
+
+* 2-column layout
+
+Mobile:
+
+* Single-column layout
+
+==================================================
+EVENT CONTENT
+=============
+
+Replace the generic descriptions currently shown on the cards.
+
+Use the actual event information already available on:
+
+Events Page
+→ The Forum
+→ Learn More
+→ IntraMUN
+
+Events Page
+→ The Forum
+→ Learn More
+→ Synthesis
+
+Events Page
+→ The Forum
+→ Learn More
+→ Policy X
+
+Pull the descriptions from those existing sections.
+
+Do NOT create placeholder descriptions.
+
+Reuse existing event content.
+
+==================================================
+CARD STRUCTURE
+==============
+
+Each card should contain:
+
+1. Existing Event Logo
+2. Registration Status Badge
+3. Event Name
+4. Event Description
+5. Key Highlights
+6. Register Button
+
+==================================================
+INTRAMUN CARD
+=============
+
+Use information from the IntraMUN Learn More section.
+
+Highlight items such as:
+
+* Committee-based conference
+* Multiple committees
+* Portfolio allocations
+* Delegate simulation
+
+Present highlights as elegant bullet points or badges.
+
+==================================================
+SYNTHESIS CARD
+==============
+
+Use information from the Synthesis Learn More section.
+
+Highlight items such as:
+
+* Debate competition
+* Ethical Gauntlet
+* Devil's Advocate
+* Critical thinking
+
+Present highlights as elegant bullet points or badges.
+
+==================================================
+POLICY X CARD
+=============
+
+Use information from the Policy X Learn More section.
+
+Highlight items such as:
+
+* Public policy simulation
+* RBI
+* DRDO
+* NHRC
+* Supreme Court
+
+Present highlights as elegant bullet points or badges.
+
+==================================================
+VISUAL ENHANCEMENT
+==================
+
+Make cards feel more premium.
+
+Requirements:
+
+* Larger card footprint
+* Better visual hierarchy
+* More breathing room
+* Consistent spacing
+* Improved typography
+
+The page should feel similar to a premium event showcase rather than a simple registration menu.
+
+==================================================
+HOVER EFFECTS
+=============
+
+Enhance hover state:
+
+* Slight elevation
+* Soft gold border glow
+* Smooth transitions
+* Subtle logo emphasis
+
+Keep interactions elegant and professional.
+
+==================================================
+EXPECTED RESULT
+===============
+
+The Forum 2026
+↓
+Select Your Event
+
+[Large IntraMUN Card]
+Logo
+Description
+Highlights
+Register
+
+[Large Synthesis Card]
+Logo
+Description
+Highlights
+Register
+
+[Large Policy X Card]
+Logo
+Description
+Highlights
+Register
+
+Cards should fully utilize available horizontal space and provide enough information for users to understand each event before registering.
