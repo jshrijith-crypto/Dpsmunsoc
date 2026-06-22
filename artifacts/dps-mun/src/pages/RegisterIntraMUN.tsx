@@ -437,11 +437,11 @@ export default function RegisterIntraMUN() {
                           <FormField control={form.control} name="munExperience" render={({ field }) => (
                             <FormItem>
                               <FormLabel className={labelClass}>
-                                Previous MUN Experience (If any) <span className="text-destructive">*</span>
+                                Previous MUN Experience (If any)
                               </FormLabel>
                               <FormControl>
                                 <Textarea
-                                  placeholder="Example: DPSMUN 2025 - Delegate, XYZMUN 2024 - Chairperson"
+                                  placeholder=""
                                   className="bg-black/20 border-white/10 min-h-[100px] resize-y"
                                   {...field}
                                 />
