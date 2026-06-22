@@ -1,0 +1,135 @@
+Improve the existing Registrations Export to Excel functionality in the Admin Dashboard.
+
+Important:
+
+* Do not remove the current export feature.
+* Do not redesign the admin dashboard.
+* Do not change registration forms.
+* Do not change MongoDB collections.
+* Do not change admin authentication.
+* Preserve existing functionality and styling.
+
+Goal:
+The current export works, but the exported Excel file should be structured specifically for DPS MUNSOC event management and delegate allocation.
+
+Export Requirements:
+
+Continue exporting registrations as an Excel (.xlsx) file.
+
+Instead of a generic export, generate separate sheets for:
+
+1. IntraMUN
+2. Synthesis
+3. Policy X
+
+━━━━━━━━━━━━━━━━━━━━━━━
+INTRAMUN SHEET
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Columns:
+
+* Submitted At
+
+* Full Name
+
+* Class & Section
+
+* Register Number
+
+* College Email ID
+
+* Phone Number
+
+* Previous MUN Experience
+
+* 1st Preference Committee
+
+* 1st Preference Portfolio 1
+
+* 1st Preference Portfolio 2
+
+* 1st Preference Portfolio 3
+
+* 2nd Preference Committee
+
+* 2nd Preference Portfolio 1
+
+* 2nd Preference Portfolio 2
+
+* 2nd Preference Portfolio 3
+
+* 3rd Preference Committee
+
+* 3rd Preference Portfolio 1
+
+* 3rd Preference Portfolio 2
+
+* 3rd Preference Portfolio 3
+
+━━━━━━━━━━━━━━━━━━━━━━━
+SYNTHESIS SHEET
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Columns:
+
+* Submitted At
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+* Selected Format
+
+━━━━━━━━━━━━━━━━━━━━━━━
+POLICY X SHEET
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Columns:
+
+* Submitted At
+
+Participant 1
+
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+
+Participant 2
+
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+
+Institution Preferences
+
+* Institution Preference 1
+* Institution Preference 2
+
+━━━━━━━━━━━━━━━━━━━━━━━
+EXPORT BEHAVIOR
+━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Keep the existing Export Registrations button.
+2. Export all registrations into one Excel workbook.
+3. Create separate sheets for each event.
+4. If a sheet has no registrations, still create it with column headers.
+5. Handle missing fields gracefully.
+6. Use readable column names.
+7. Preserve submission timestamps if available.
+8. Ensure exported data matches exactly what is stored in MongoDB.
+
+Testing:
+
+1. Verify the export still works.
+2. Verify all three sheets are generated.
+3. Verify event-specific fields appear correctly.
+4. Verify empty sheets still contain headers.
+5. Verify the file opens correctly in Microsoft Excel and Google Sheets.
+
+Expected Result:
+
+The exported Excel file becomes a professional event-management workbook that can be directly used for committee allocations, participant review, and registration management.

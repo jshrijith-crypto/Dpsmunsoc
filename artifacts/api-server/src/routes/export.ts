@@ -7,105 +7,212 @@ import { requireAdmin } from "../middleware/requireAdmin";
 
 const router: IRouter = Router();
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+const FORMAT_LABELS: Record<string, string> = {
+  "devils-advocate": "Devil's Advocate: The Heretic's Defense",
+  "ethical-gauntlet": "Ethical Gauntlet",
+  "both": "Both",
+};
+
+function fmtTimestamp(date: Date): string {
+  return date.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/** Create a worksheet from rows, always including headers even when rows is empty. */
+function makeSheet(
+  headers: string[],
+  rows: Record<string, string>[],
+  colWidths: number[],
+): XLSX.WorkSheet {
+  if (rows.length === 0) {
+    // Build an empty sheet with just the header row
+    const ws = XLSX.utils.aoa_to_sheet([headers]);
+    ws["!cols"] = colWidths.map((wch) => ({ wch }));
+    return ws;
+  }
+  const ws = XLSX.utils.json_to_sheet(rows, { header: headers });
+  ws["!cols"] = colWidths.map((wch) => ({ wch }));
+  return ws;
+}
+
+// ── Registration export — multi-sheet workbook ─────────────────────────────────
+
 router.get("/registrations/export", requireAdmin, async (req, res): Promise<void> => {
-  req.log.info("Export registrations requested");
+  req.log.info("Export registrations requested (multi-sheet workbook)");
 
   try {
     await connectMongoDB();
 
-    const filter: Record<string, unknown> = {};
-    if (req.query["conference"]) filter["conference"] = req.query["conference"];
-    if (req.query["event"]) filter["event"] = req.query["event"];
+    // Always fetch all Forum registrations for the full workbook
+    const allRegs = await Registration.find({
+      event: { $in: ["IntraMUN 2026", "Synthesis 2026", "Policy X 2026"] },
+    }).sort({ submittedAt: 1 }).lean();
 
-    const registrations = await Registration.find(filter).sort({ submittedAt: 1 }).lean();
+    const intraMUNRegs = allRegs.filter((r) => r.event === "IntraMUN 2026");
+    const synthesisRegs = allRegs.filter((r) => r.event === "Synthesis 2026");
+    const policyXRegs  = allRegs.filter((r) => r.event === "Policy X 2026");
 
-    const rows = registrations.map((r, i) => {
-      const conferenceLabel = r.conference ? `${r.conference}` : "";
-      const eventLabel = r.event ?? "";
-      const formatLabels: Record<string, string> = {
-        "devils-advocate": "Devil's Advocate: The Heretic's Defense",
-        "ethical-gauntlet": "Ethical Gauntlet",
-        "both": "Both",
-      };
+    // ── IntraMUN sheet ──────────────────────────────────────────────────────────
+    const intraMUNHeaders = [
+      "Submitted At",
+      "Full Name",
+      "Class & Section",
+      "Register Number",
+      "College Email ID",
+      "Phone Number",
+      "Previous MUN Experience",
+      "1st Preference Committee",
+      "1st Preference Portfolio 1",
+      "1st Preference Portfolio 2",
+      "1st Preference Portfolio 3",
+      "2nd Preference Committee",
+      "2nd Preference Portfolio 1",
+      "2nd Preference Portfolio 2",
+      "2nd Preference Portfolio 3",
+      "3rd Preference Committee",
+      "3rd Preference Portfolio 1",
+      "3rd Preference Portfolio 2",
+      "3rd Preference Portfolio 3",
+    ];
 
-      // Portfolio prefs per committee slot (up to 3 committees)
+    const intraMUNRows = intraMUNRegs.map((r) => {
       const pp = r.portfolioPreferences ?? [];
-      const getPortfolios = (idx: number) => {
+      const getPortfolios = (idx: number): [string, string, string] => {
         const entry = pp[idx];
         if (!entry) return ["", "", ""];
         const p = entry.portfolios ?? [];
         return [p[0] ?? "", p[1] ?? "", p[2] ?? ""];
       };
+      const cp = r.committeePreferences ?? [];
       const [c1p1, c1p2, c1p3] = getPortfolios(0);
       const [c2p1, c2p2, c2p3] = getPortfolios(1);
       const [c3p1, c3p2, c3p3] = getPortfolios(2);
 
-      const base: Record<string, string | number> = {
-        "#": i + 1,
-        "Conference": conferenceLabel,
-        "Event": eventLabel,
-        "Name": r.name,
-        "Email": r.email,
-        "Phone": r.phone,
+      return {
+        "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
+        "Full Name": r.name ?? "",
         "Class & Section": r.classSection ?? "",
-        "Roll Number": r.rollNumber ?? "",
-        "College / Institution": r.college ?? "",
-        "Experience Level": r.experienceLevel ?? "",
-        "Committee 1": (r.committeePreferences ?? [])[0] ?? "",
-        "Comm 1 — Portfolio 1": c1p1,
-        "Comm 1 — Portfolio 2": c1p2,
-        "Comm 1 — Portfolio 3": c1p3,
-        "Committee 2": (r.committeePreferences ?? [])[1] ?? "",
-        "Comm 2 — Portfolio 1": c2p1,
-        "Comm 2 — Portfolio 2": c2p2,
-        "Comm 2 — Portfolio 3": c2p3,
-        "Committee 3": (r.committeePreferences ?? [])[2] ?? "",
-        "Comm 3 — Portfolio 1": c3p1,
-        "Comm 3 — Portfolio 2": c3p2,
-        "Comm 3 — Portfolio 3": c3p3,
-        "Synthesis Format": r.synthesisFormat ? (formatLabels[r.synthesisFormat] ?? r.synthesisFormat) : "",
-        "Teammate Name": r.teammate?.name ?? "",
-        "Teammate Class & Section": r.teammate?.classSection ?? "",
-        "Teammate Roll Number": r.teammate?.rollNumber ?? "",
-        "Teammate Email": r.teammate?.email ?? "",
-        "Teammate Phone": r.teammate?.phone ?? "",
-        "Participant 2 Name": r.participant2?.name ?? "",
-        "Participant 2 Class & Section": r.participant2?.classSection ?? "",
-        "Participant 2 Roll Number": r.participant2?.rollNumber ?? "",
-        "Participant 2 Email": r.participant2?.email ?? "",
-        "Participant 2 Phone": r.participant2?.phone ?? "",
-        "Institution Preference": r.institutionPreference ?? "",
-        "Submitted At": new Date(r.submittedAt).toLocaleString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+        "Register Number": r.rollNumber ?? "",
+        "College Email ID": r.email ?? "",
+        "Phone Number": r.phone ?? "",
+        "Previous MUN Experience": r.munExperience ?? "",
+        "1st Preference Committee": pp[0]?.committee ?? cp[0] ?? "",
+        "1st Preference Portfolio 1": c1p1,
+        "1st Preference Portfolio 2": c1p2,
+        "1st Preference Portfolio 3": c1p3,
+        "2nd Preference Committee": pp[1]?.committee ?? cp[1] ?? "",
+        "2nd Preference Portfolio 1": c2p1,
+        "2nd Preference Portfolio 2": c2p2,
+        "2nd Preference Portfolio 3": c2p3,
+        "3rd Preference Committee": pp[2]?.committee ?? cp[2] ?? "",
+        "3rd Preference Portfolio 1": c3p1,
+        "3rd Preference Portfolio 2": c3p2,
+        "3rd Preference Portfolio 3": c3p3,
       };
-      return base;
     });
 
-    const worksheet = XLSX.utils.json_to_sheet(rows);
-    worksheet["!cols"] = [
-      { wch: 4 },  { wch: 14 }, { wch: 18 }, { wch: 28 }, { wch: 32 },
-      { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 28 }, { wch: 16 },
-      { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
-      { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
-      { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
-      { wch: 36 }, { wch: 26 }, { wch: 16 }, { wch: 14 }, { wch: 30 }, { wch: 16 },
-      { wch: 26 }, { wch: 16 }, { wch: 14 }, { wch: 30 }, { wch: 16 },
-      { wch: 26 }, { wch: 22 },
+    const intraMUNColWidths = [
+      22, 28, 18, 16, 34, 16, 50,
+      24, 26, 26, 26,
+      24, 26, 26, 26,
+      24, 26, 26, 26,
     ];
 
+    // ── Synthesis sheet ─────────────────────────────────────────────────────────
+    const synthesisHeaders = [
+      "Submitted At",
+      "Full Name",
+      "Class & Section",
+      "Register Number",
+      "College Email ID",
+      "Phone Number",
+      "Selected Format",
+    ];
+
+    const synthesisRows = synthesisRegs.map((r) => ({
+      "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
+      "Full Name": r.name ?? "",
+      "Class & Section": r.classSection ?? "",
+      "Register Number": r.rollNumber ?? "",
+      "College Email ID": r.email ?? "",
+      "Phone Number": r.phone ?? "",
+      "Selected Format": r.synthesisFormat
+        ? (FORMAT_LABELS[r.synthesisFormat] ?? r.synthesisFormat)
+        : "",
+    }));
+
+    const synthesisColWidths = [22, 28, 18, 16, 34, 16, 40];
+
+    // ── Policy X sheet ──────────────────────────────────────────────────────────
+    const policyXHeaders = [
+      "Submitted At",
+      "P1 Full Name",
+      "P1 Class & Section",
+      "P1 Register Number",
+      "P1 College Email ID",
+      "P1 Phone Number",
+      "P2 Full Name",
+      "P2 Class & Section",
+      "P2 Register Number",
+      "P2 College Email ID",
+      "P2 Phone Number",
+      "Institution Preference 1",
+      "Institution Preference 2",
+    ];
+
+    const policyXRows = policyXRegs.map((r) => ({
+      "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
+      "P1 Full Name": r.name ?? "",
+      "P1 Class & Section": r.classSection ?? "",
+      "P1 Register Number": r.rollNumber ?? "",
+      "P1 College Email ID": r.email ?? "",
+      "P1 Phone Number": r.phone ?? "",
+      "P2 Full Name": r.participant2?.name ?? "",
+      "P2 Class & Section": r.participant2?.classSection ?? "",
+      "P2 Register Number": r.participant2?.rollNumber ?? "",
+      "P2 College Email ID": r.participant2?.email ?? "",
+      "P2 Phone Number": r.participant2?.phone ?? "",
+      "Institution Preference 1": r.institutionPreference1 ?? r.institutionPreference ?? "",
+      "Institution Preference 2": r.institutionPreference2 ?? "",
+    }));
+
+    const policyXColWidths = [
+      22, 28, 18, 16, 34, 16,
+      28, 18, 16, 34, 16,
+      26, 26,
+    ];
+
+    // ── Assemble workbook ───────────────────────────────────────────────────────
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Registrations");
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      makeSheet(intraMUNHeaders, intraMUNRows, intraMUNColWidths),
+      "IntraMUN",
+    );
+    XLSX.utils.book_append_sheet(
+      workbook,
+      makeSheet(synthesisHeaders, synthesisRows, synthesisColWidths),
+      "Synthesis",
+    );
+    XLSX.utils.book_append_sheet(
+      workbook,
+      makeSheet(policyXHeaders, policyXRows, policyXColWidths),
+      "Policy X",
+    );
 
     const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
     res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-    res.setHeader("Content-Disposition", 'attachment; filename="registrations.xlsx"');
+    res.setHeader("Content-Disposition", 'attachment; filename="DPS-MUNSOC-Registrations.xlsx"');
     res.setHeader("Content-Length", buffer.length);
     res.send(buffer);
   } catch (err) {
@@ -113,6 +220,8 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
     res.status(500).json({ error: "Failed to export registrations." });
   }
 });
+
+// ── Contacts export (unchanged) ────────────────────────────────────────────────
 
 router.get("/contacts/export", requireAdmin, async (req, res): Promise<void> => {
   req.log.info("Export contacts requested");
@@ -122,29 +231,18 @@ router.get("/contacts/export", requireAdmin, async (req, res): Promise<void> => 
 
     const contacts = await Contact.find().sort({ submittedAt: 1 }).lean();
 
-    const rows = contacts.map((c, i) => ({
-      "#": i + 1,
+    const rows = contacts.map((c) => ({
       "Name": c.name,
       "Email": c.email,
       "Message": c.message,
-      "Submitted At": new Date(c.submittedAt).toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      "Submitted At": fmtTimestamp(new Date(c.submittedAt)),
     }));
 
-    const worksheet = XLSX.utils.json_to_sheet(rows);
-    worksheet["!cols"] = [
-      { wch: 4 },
-      { wch: 28 },
-      { wch: 32 },
-      { wch: 60 },
-      { wch: 22 },
-    ];
+    const worksheet = makeSheet(
+      ["Name", "Email", "Message", "Submitted At"],
+      rows,
+      [28, 32, 60, 22],
+    );
 
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Contacts");

@@ -681,28 +681,16 @@ export default function Admin() {
     setExporting(true);
     try {
       const isContacts = activeTab === "contacts";
-      let url: string;
-      if (isContacts) {
-        url = "/api/contacts/export";
-      } else {
-        const eventMap: Record<string, string> = {
-          intramun: "IntraMUN 2026",
-          synthesis: "Synthesis 2026",
-          policyx: "Policy X 2026",
-          futuremun: "Future MUN",
-        };
-        const ev = eventMap[activeTab];
-        url = ev
-          ? `/api/registrations/export?event=${encodeURIComponent(ev)}`
-          : "/api/registrations/export";
-      }
+      const url = isContacts ? "/api/contacts/export" : "/api/registrations/export";
+      const filename = isContacts ? "contacts.xlsx" : "DPS-MUNSOC-Registrations.xlsx";
+
       const res = await fetch(url, { credentials: "include" });
       if (res.status === 401) { navigate("/admin/login"); return; }
       if (!res.ok) throw new Error();
       const blob = await res.blob();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = isContacts ? "contacts.xlsx" : `${activeTab}-registrations.xlsx`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
