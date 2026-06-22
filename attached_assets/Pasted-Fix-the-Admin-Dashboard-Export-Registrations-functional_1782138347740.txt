@@ -1,0 +1,117 @@
+Fix the Admin Dashboard “Export Registrations” functionality.
+
+Current issue:
+The dashboard correctly shows:
+
+* Total registrations: 3
+* IntraMUN: 1
+* Synthesis: 1
+* Policy X: 1
+
+However, no matter which dashboard tab is selected, the “Export Registrations” button exports only IntraMUN data and completely ignores Synthesis and Policy X registrations.
+
+Important:
+
+* Do not change the admin dashboard UI design.
+* Do not change registration forms.
+* Do not change MongoDB collections.
+* Do not change admin authentication.
+* Do not affect the Contacts export.
+* Keep the existing “Export Registrations” button where it is.
+
+Required investigation:
+
+1. Locate the current export function used by the “Export Registrations” button.
+2. Check whether it is:
+
+   * filtering only IntraMUN records,
+   * mapping only IntraMUN fields,
+   * reading only the IntraMUN array,
+   * or ignoring event types while building the Excel workbook.
+3. Confirm the admin dashboard already has access to all 3 registrations because the counters show 1 IntraMUN, 1 Synthesis, and 1 Policy X.
+
+Required fix:
+
+1. The “Export Registrations” button must export ALL registrations from ALL event types, regardless of which tab is currently selected.
+2. The Excel workbook must contain separate sheets:
+
+   * IntraMUN
+   * Synthesis
+   * Policy X
+3. The IntraMUN sheet must contain only IntraMUN registrations.
+4. The Synthesis sheet must contain only Synthesis registrations.
+5. The Policy X sheet must contain only Policy X registrations.
+6. Do not allow the selected dashboard tab to limit the export.
+7. Do not export only the currently visible filtered tab unless a separate future button is added. This button should export all registrations.
+
+Required Excel columns:
+
+IntraMUN sheet:
+
+* Submitted At
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+* Previous MUN Experience
+* 1st Preference Committee
+* 1st Preference Portfolio 1
+* 1st Preference Portfolio 2
+* 1st Preference Portfolio 3
+* 2nd Preference Committee
+* 2nd Preference Portfolio 1
+* 2nd Preference Portfolio 2
+* 2nd Preference Portfolio 3
+* 3rd Preference Committee
+* 3rd Preference Portfolio 1
+* 3rd Preference Portfolio 2
+* 3rd Preference Portfolio 3
+
+Synthesis sheet:
+
+* Submitted At
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+* Selected Format
+
+Policy X sheet:
+
+* Submitted At
+* Participant 1 Full Name
+* Participant 1 Class & Section
+* Participant 1 Register Number
+* Participant 1 College Email ID
+* Participant 1 Phone Number
+* Participant 2 Full Name
+* Participant 2 Class & Section
+* Participant 2 Register Number
+* Participant 2 College Email ID
+* Participant 2 Phone Number
+* Institution Preference 1
+* Institution Preference 2
+
+Handling requirements:
+
+1. If an event has no registrations, still create that sheet with headers only.
+2. Missing fields should export as blank or “Not provided”.
+3. The export should use all registration data already fetched by the admin dashboard or safely fetch all registration records from the backend.
+4. Do not depend on the currently active tab.
+5. Do not hardcode the export to IntraMUN only.
+
+Testing:
+
+1. Use the current test data:
+
+   * 1 IntraMUN registration
+   * 1 Synthesis registration
+   * 1 Policy X registration
+2. Click “Export Registrations”.
+3. Open the Excel file.
+4. Confirm there are 3 sheets: IntraMUN, Synthesis, Policy X.
+5. Confirm each sheet contains exactly 1 matching registration.
+6. Confirm the Synthesis and Policy X data are not missing.
+7. Report the exact root cause of why only IntraMUN was exported before.

@@ -51,14 +51,17 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
   try {
     await connectMongoDB();
 
-    // Always fetch all Forum registrations for the full workbook
-    const allRegs = await Registration.find({
-      event: { $in: ["IntraMUN 2026", "Synthesis 2026", "Policy X 2026"] },
-    }).sort({ submittedAt: 1 }).lean();
+    // Fetch ALL registrations — no event filter so nothing is ever silently excluded.
+    // We split into sheets by normalising the event string so minor case/spacing
+    // differences ("IntraMUN" vs "IntraMUN 2026", "Policy X" vs "Policy X 2026")
+    // are handled gracefully.
+    const allRegs = await Registration.find({}).sort({ submittedAt: 1 }).lean();
 
-    const intraMUNRegs = allRegs.filter((r) => r.event === "IntraMUN 2026");
-    const synthesisRegs = allRegs.filter((r) => r.event === "Synthesis 2026");
-    const policyXRegs  = allRegs.filter((r) => r.event === "Policy X 2026");
+    const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, "").replace(/[^a-z0-9]/g, "");
+
+    const intraMUNRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("intramun"));
+    const synthesisRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("synthesis"));
+    const policyXRegs  = allRegs.filter((r) => normalise(r.event ?? "").includes("policyx"));
 
     // ── IntraMUN sheet ──────────────────────────────────────────────────────────
     const intraMUNHeaders = [
@@ -154,32 +157,32 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
     // ── Policy X sheet ──────────────────────────────────────────────────────────
     const policyXHeaders = [
       "Submitted At",
-      "P1 Full Name",
-      "P1 Class & Section",
-      "P1 Register Number",
-      "P1 College Email ID",
-      "P1 Phone Number",
-      "P2 Full Name",
-      "P2 Class & Section",
-      "P2 Register Number",
-      "P2 College Email ID",
-      "P2 Phone Number",
+      "Participant 1 Full Name",
+      "Participant 1 Class & Section",
+      "Participant 1 Register Number",
+      "Participant 1 College Email ID",
+      "Participant 1 Phone Number",
+      "Participant 2 Full Name",
+      "Participant 2 Class & Section",
+      "Participant 2 Register Number",
+      "Participant 2 College Email ID",
+      "Participant 2 Phone Number",
       "Institution Preference 1",
       "Institution Preference 2",
     ];
 
     const policyXRows = policyXRegs.map((r) => ({
       "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
-      "P1 Full Name": r.name ?? "",
-      "P1 Class & Section": r.classSection ?? "",
-      "P1 Register Number": r.rollNumber ?? "",
-      "P1 College Email ID": r.email ?? "",
-      "P1 Phone Number": r.phone ?? "",
-      "P2 Full Name": r.participant2?.name ?? "",
-      "P2 Class & Section": r.participant2?.classSection ?? "",
-      "P2 Register Number": r.participant2?.rollNumber ?? "",
-      "P2 College Email ID": r.participant2?.email ?? "",
-      "P2 Phone Number": r.participant2?.phone ?? "",
+      "Participant 1 Full Name": r.name ?? "",
+      "Participant 1 Class & Section": r.classSection ?? "",
+      "Participant 1 Register Number": r.rollNumber ?? "",
+      "Participant 1 College Email ID": r.email ?? "",
+      "Participant 1 Phone Number": r.phone ?? "",
+      "Participant 2 Full Name": r.participant2?.name ?? "Not provided",
+      "Participant 2 Class & Section": r.participant2?.classSection ?? "Not provided",
+      "Participant 2 Register Number": r.participant2?.rollNumber ?? "Not provided",
+      "Participant 2 College Email ID": r.participant2?.email ?? "Not provided",
+      "Participant 2 Phone Number": r.participant2?.phone ?? "Not provided",
       "Institution Preference 1": r.institutionPreference1 ?? r.institutionPreference ?? "",
       "Institution Preference 2": r.institutionPreference2 ?? "",
     }));
