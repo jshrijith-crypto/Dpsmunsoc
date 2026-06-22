@@ -3,15 +3,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import logo from "@assets/logo_(3)_1781348283059.png";
 
 export default function LogoIntro() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
+  const [visible, setVisible] = useState(() => {
     if (!sessionStorage.getItem("intro_shown")) {
       sessionStorage.setItem("intro_shown", "1");
-      setVisible(true);
-      const timer = setTimeout(() => setVisible(false), 2400);
-      return () => clearTimeout(timer);
+      return true;
     }
+    return false;
+  });
+
+  useEffect(() => {
+    if (!visible) return;
+    const timer = setTimeout(() => setVisible(false), 2400);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

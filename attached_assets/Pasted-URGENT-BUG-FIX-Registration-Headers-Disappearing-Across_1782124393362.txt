@@ -1,0 +1,140 @@
+URGENT BUG FIX – Registration Headers Disappearing Across Entire Registration Flow
+
+DO NOT REDESIGN ANYTHING.
+
+DO NOT MODIFY:
+
+* Database
+* MongoDB
+* API routes
+* Registration fields
+* Form logic
+* Admin dashboard
+* Styling
+* Typography
+* Layout
+* Backdrop
+* Registration cards
+* Committee guide
+* Validation
+
+Fix the bug only.
+
+==================================================
+PROBLEM
+=======
+
+Every registration page has the same issue.
+
+Pages affected:
+
+1. Registration Hub (/register)
+2. Forum Event Selection page
+3. IntraMUN Registration page
+4. Synthesis Registration page
+5. Policy X Registration page
+
+The page header initially appears and then disappears.
+
+Examples:
+
+Registration Hub:
+
+* DPS MUNSOC 2026
+* Registration Hub
+* Select a conference to begin your registration
+
+Forum Event Selection:
+
+* The Forum 2026
+* Select Your Event
+* Event selection description
+
+IntraMUN:
+
+* Back to Event Selection
+* The Forum 2026
+* IntraMUN 2026
+* Event description
+
+Synthesis:
+
+* Same issue
+
+Policy X:
+
+* Same issue
+
+==================================================
+INVESTIGATE SHARED COMPONENTS
+=============================
+
+Do NOT patch individual pages.
+
+Find the shared root cause.
+
+Inspect:
+
+* Shared registration layout component
+* Shared hero/header component
+* Shared page transition wrapper
+* Shared animation wrapper
+* Framer Motion components
+* AOS animations
+* Intersection Observer logic
+* Visibility state changes
+* Opacity transitions
+* useEffect hooks
+* Conditional rendering
+* Shared CSS affecting registration pages
+* Z-index conflicts
+* Backdrop overlays
+* Global styles applied to registration routes
+
+==================================================
+REQUIRED RESULT
+===============
+
+The headers must remain permanently visible.
+
+Nothing should disappear after:
+
+* page load
+* hydration
+* animation completion
+* scrolling
+* route transitions
+
+==================================================
+DEBUG REQUIREMENT
+=================
+
+Identify the exact element, animation, CSS class, component, or script responsible.
+
+Remove or fix the root cause.
+
+Do not apply temporary workarounds.
+
+Implement the proper fix in the shared registration system so every registration page is fixed at once.
+
+==================================================
+SUCCESS CRITERIA
+================
+
+Open:
+
+/register
+/register/forum
+/register/intramun
+/register/synthesis
+/register/policyx
+
+All header content remains visible permanently.
+
+No flickering.
+
+No disappearing text.
+
+No visual redesign.
+
+Only the bug is fixed.
