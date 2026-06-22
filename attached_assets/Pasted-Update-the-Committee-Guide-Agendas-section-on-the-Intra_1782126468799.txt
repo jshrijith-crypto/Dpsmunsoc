@@ -1,0 +1,47 @@
+Update the Committee Guide & Agendas section on the IntraMUN 2026 registration page.
+
+Use the following content exactly. Do not rewrite, shorten, paraphrase, or change wording.
+
+IntraMUN'26 Committees
+
+1. AIPPM – All India Political Parties Meet
+   Description: Simulates Indian political debates on national issues with party-based perspectives.
+   Agenda: Addressing systemic crises within India's examination frameworks, focusing on the legislative prevention of paper leaks, structural unemployment and protecting student merit.
+
+2. CCC – Crisis Control Committee
+   Description: A fast-paced committee designed to challenge delegates with dynamic situations and real-time decision-making.
+   Agenda: Classified.
+
+3. DISEC – Disarmament and International Security Committee
+   Description: Addresses issues related to international security, disarmament, and emerging global threats.
+   Agenda: Deliberation on the Military Use of Artificial Intelligence and Autonomous Systems in Ongoing Conflicts.
+
+4. ECOSOC – United Nations Economic and Social Council
+   Description: Focuses on global economic, social, and developmental challenges while promoting international cooperation.
+   Agenda: Evaluating the Impact of Rising Geo-economic Fragmentation and Trade Protectionism on Global Economic Cooperation and Sustainable Development.
+
+5. UNHRC – United Nations Human Rights Council
+   Description: Discusses global human rights issues and works to protect freedoms worldwide.
+   Agenda: Addressing the Protection Gap in Guaranteeing Fundamental Rights to Stateless Persons in the Absence of Nationality.
+
+6. UNSC – United Nations Security Council
+   Description: Handles global peace and security, with the authority to address threats to international stability.
+   Agenda:
+
+7. IPC – International Press Corps
+   Description: Covers MUN proceedings through journalism, interviews, reports, and media coverage.
+   Agenda: No Agenda.
+
+Requirements:
+
+1. Keep the existing accordion UI exactly the same.
+2. Keep all styling, colors, spacing, layout, animations, and page structure unchanged.
+3. Only replace the committee text content.
+4. Committee short names must remain:
+   AIPPM, CCC, DISEC, ECOSOC, UNHRC, UNSC, IPC
+5. Committee full names must match exactly.
+6. Descriptions and agendas must match exactly.
+7. For UNSC, leave the agenda empty after “Agenda:” if the UI supports it. If the UI requires text, display only a blank agenda line and do not invent any agenda.
+
+Expected result:
+The IntraMUN Committee Guide & Agendas section displays the exact official content provided above.

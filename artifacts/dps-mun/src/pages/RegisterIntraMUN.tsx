@@ -20,7 +20,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 // ── Committees ─────────────────────────────────────────────────────────────────
 
-const COMMITTEES = ["AIPPM", "CCC", "DISEC", "ECOSOC", "UNHRC", "UNSC", "IPJ", "IPP"];
+const COMMITTEES = ["AIPPM", "CCC", "DISEC", "ECOSOC", "UNHRC", "UNSC", "IPC"];
 
 // ── Committee guide data ───────────────────────────────────────────────────────
 
@@ -29,65 +29,54 @@ const COMMITTEE_GUIDE = [
     abbr: "AIPPM",
     name: "All India Political Parties Meet",
     description:
-      "A simulation of India's parliamentary framework where participants represent diverse political parties and engage in policy debate, coalition negotiations, and domestic legislative processes.",
+      "Simulates Indian political debates on national issues with party-based perspectives.",
     agenda:
-      "Examining the Regulation of Artificial Intelligence and Emerging Technologies in India: Legislative Frameworks and Ethical Governance",
+      "Addressing systemic crises within India's examination frameworks, focusing on the legislative prevention of paper leaks, structural unemployment and protecting student merit.",
   },
   {
     abbr: "CCC",
-    name: "Central Crisis Committee",
+    name: "Crisis Control Committee",
     description:
-      "A high-intensity crisis simulation requiring delegates to respond to rapidly evolving geopolitical, security, and humanitarian crises with decisive action, diplomatic coordination, and strategic communication.",
-    agenda:
-      "Responding to a Multi-Domain Hybrid Warfare Scenario: Cybersecurity Breaches, Disinformation Campaigns, and Territorial Sovereignty",
+      "A fast-paced committee designed to challenge delegates with dynamic situations and real-time decision-making.",
+    agenda: "Classified.",
   },
   {
     abbr: "DISEC",
     name: "Disarmament and International Security Committee",
     description:
-      "The First Committee of the United Nations General Assembly, responsible for addressing global disarmament challenges, threats to international peace, and the regulation of conventional and non-conventional weapons.",
+      "Addresses issues related to international security, disarmament, and emerging global threats.",
     agenda:
-      "Preventing the Militarisation of Outer Space: Establishing an International Legal Framework for Space Arms Control and Dual-Use Technologies",
+      "Deliberation on the Military Use of Artificial Intelligence and Autonomous Systems in Ongoing Conflicts.",
   },
   {
     abbr: "ECOSOC",
-    name: "Economic and Social Council",
+    name: "United Nations Economic and Social Council",
     description:
-      "The principal UN body for coordination, policy review, and implementation of the 2030 Agenda for Sustainable Development, addressing economic, social, and environmental challenges facing member states.",
+      "Focuses on global economic, social, and developmental challenges while promoting international cooperation.",
     agenda:
-      "Advancing Inclusive Economic Recovery: Bridging the Global Digital Divide and Ensuring Equitable Access to Emerging Technologies in Developing Nations",
+      "Evaluating the Impact of Rising Geo-economic Fragmentation and Trade Protectionism on Global Economic Cooperation and Sustainable Development.",
   },
   {
     abbr: "UNHRC",
     name: "United Nations Human Rights Council",
     description:
-      "The intergovernmental body responsible for strengthening the promotion and protection of human rights globally, addressing situations of human rights violations, and making recommendations to the General Assembly.",
+      "Discusses global human rights issues and works to protect freedoms worldwide.",
     agenda:
-      "Addressing Statelessness and the Fundamental Rights of Refugees in the Context of Climate-Induced Displacement and Forced Migration",
+      "Addressing the Protection Gap in Guaranteeing Fundamental Rights to Stateless Persons in the Absence of Nationality.",
   },
   {
     abbr: "UNSC",
     name: "United Nations Security Council",
     description:
-      "The primary UN organ charged with maintaining international peace and security, with authority to establish peacekeeping operations, impose international sanctions, and authorise collective military action.",
-    agenda:
-      "De-escalation of Emerging Regional Conflicts in the Indo-Pacific: Navigating Sovereignty Disputes, Maritime International Law, and Collective Security Obligations",
+      "Handles global peace and security, with the authority to address threats to international stability.",
+    agenda: "",
   },
   {
-    abbr: "IPJ",
-    name: "International Press Corps — Journalism",
+    abbr: "IPC",
+    name: "International Press Corps",
     description:
-      "Delegates serve as accredited journalists covering IntraMUN proceedings, producing written dispatches, investigative reports, op-eds, and diplomatic analysis across committee sessions and negotiations.",
-    agenda:
-      "The Role of the Free Press in International Diplomacy: Investigative Journalism, Media Ethics, and Responsible Reporting in Crisis Contexts",
-  },
-  {
-    abbr: "IPP",
-    name: "International Press Corps — Photography",
-    description:
-      "Delegates serve as photojournalists capturing the visual narrative of IntraMUN, documenting committee sessions, plenary proceedings, and delegate interactions through professional documentary photography.",
-    agenda:
-      "Visual Diplomacy and the Ethics of Photojournalism: Documentary Storytelling, Crisis Photography, and the Boundaries of Visual Advocacy",
+      "Covers MUN proceedings through journalism, interviews, reports, and media coverage.",
+    agenda: "No Agenda.",
   },
 ];
 
