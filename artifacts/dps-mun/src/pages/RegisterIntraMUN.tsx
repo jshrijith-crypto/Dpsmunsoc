@@ -162,9 +162,9 @@ function CommitteeSlot({
           Portfolio Preferences {selected ? `— ${selected}` : ""}
         </div>
         {[
-          { name: p1Name, label: "Portfolio Preference 1", ph: "e.g. USA" },
-          { name: p2Name, label: "Portfolio Preference 2", ph: "e.g. Russia" },
-          { name: p3Name, label: "Portfolio Preference 3", ph: "e.g. China" },
+          { name: p1Name, label: "Portfolio Preference 1", ph: "Enter Portfolio Preference" },
+          { name: p2Name, label: "Portfolio Preference 2", ph: "Enter Portfolio Preference" },
+          { name: p3Name, label: "Portfolio Preference 3", ph: "Enter Portfolio Preference" },
         ].map(({ name, label: lbl, ph }) => (
           <FormField key={name} control={form.control} name={name as keyof FormValues} render={({ field }) => (
             <FormItem>
@@ -428,6 +428,9 @@ export default function RegisterIntraMUN() {
                         </div>
                       </div>
 
+                      {/* Committee Guide & Agendas accordion */}
+                      <CommitteeGuide />
+
                       {/* Committee Preferences */}
                       <div className="border-t border-white/10 pt-8">
                         <h3 className="text-xs uppercase tracking-widest text-primary mb-2">Committee Preferences</h3>
@@ -452,9 +455,6 @@ export default function RegisterIntraMUN() {
                           />
                         </div>
                       </div>
-
-                      {/* Committee Guide & Agendas accordion */}
-                      <CommitteeGuide />
 
                       <Button
                         type="submit"
