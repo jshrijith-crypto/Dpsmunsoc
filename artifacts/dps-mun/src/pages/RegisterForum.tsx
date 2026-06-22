@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import PageBackdrop from "@/components/layout/PageBackdrop";
 import logoIntraMUN from "@assets/Proposal_doc_-_IntraMUN_1781350603417.png";
 import logoPolicyX from "@assets/Proposal_doc_-_PolicyX_1781350603417.png";
 import logoSynthesis from "@assets/Proposal_doc_-_synthesis_1781350603418.png";
@@ -53,7 +54,8 @@ export default function RegisterForum() {
   const [, navigate] = useLocation();
 
   return (
-    <div className="min-h-screen pt-24 pb-32">
+    <div className="relative min-h-screen pt-24 pb-32">
+      <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8">
 
         {/* Header */}

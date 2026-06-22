@@ -1,0 +1,141 @@
+Improve visual consistency across the entire registration flow and fix registration form content visibility issues.
+
+IMPORTANT
+
+Apply these changes to:
+
+* Registration Hub
+* Forum Event Selection page
+* IntraMUN Registration
+* Synthesis Registration
+* Policy X Registration
+
+Do NOT modify:
+
+* Database
+* MongoDB schema
+* API routes
+* Authentication
+* Admin dashboard
+* Registration logic
+* Validation
+* Export functionality
+
+UI/layout updates only.
+
+==================================================
+
+1. CONSISTENT REGISTRATION FLOW BACKDROP
+   ==================================================
+
+Use the same textured backdrop/background treatment currently used on the IntraMUN registration page across the entire registration journey.
+
+Apply to:
+
+* Registration Hub
+* Forum Event Selection page
+* IntraMUN Registration
+* Synthesis Registration
+* Policy X Registration
+
+Requirements:
+
+* Reuse the existing backdrop already present on the IntraMUN page.
+* Do NOT introduce a new background image.
+* Do NOT redesign the pages.
+* Keep the backdrop subtle and professional.
+* Maintain readability of all text and forms.
+* Use the same visual treatment throughout the registration flow so users experience a consistent DPS MUNSOC registration system.
+
+==================================================
+2. FIX DISAPPEARING CONTENT ISSUE
+=================================
+
+On the registration pages, some content appears and then disappears while scrolling or loading.
+
+Investigate and fix the issue.
+
+Check for:
+
+* opacity animations
+* scroll-triggered fade effects
+* transform animations
+* z-index conflicts
+* backdrop layers covering content
+* sticky/fixed elements overlapping content
+* overflow clipping
+* incorrect animation timing
+* visibility state changes
+* backdrop overlays positioned above content
+
+==================================================
+3. CONTENT MUST ALWAYS REMAIN VISIBLE
+=====================================
+
+Ensure that:
+
+* Form labels remain visible.
+* Input fields remain visible.
+* Section headings remain visible.
+* Committee Guide & Agendas remains visible.
+* Registration content never disappears while scrolling.
+* Content is not hidden behind overlays or backdrops.
+
+==================================================
+4. BACKDROP LAYERING
+====================
+
+The backdrop must always remain behind page content.
+
+Ensure:
+
+* Proper z-index hierarchy.
+* Form containers render above the backdrop.
+* Text renders above the backdrop.
+* Accordion content renders above the backdrop.
+* No backdrop layer can cover registration content.
+
+==================================================
+5. PRESERVE EXISTING DESIGN
+===========================
+
+Keep:
+
+* Black and gold DPS MUNSOC styling.
+* Existing typography.
+* Existing registration cards.
+* Existing spacing.
+* Existing form layout.
+* Existing animations (except any causing content visibility issues).
+
+Do NOT redesign the registration pages.
+
+==================================================
+6. RESPONSIVENESS
+=================
+
+Verify on:
+
+* Desktop
+* Tablet
+* Mobile
+
+The backdrop should remain visually consistent and should not interfere with content visibility on any screen size.
+
+==================================================
+EXPECTED RESULT
+===============
+
+Registration Hub
+↓
+Forum Event Selection
+↓
+IntraMUN / Synthesis / Policy X Registration
+
+All pages use the same textured DPS MUNSOC backdrop.
+
+All registration content remains permanently visible.
+
+No text, labels, inputs, committee guides, or registration sections disappear while loading or scrolling.
+
+The registration journey feels visually consistent, professional, and connected from start to finish.

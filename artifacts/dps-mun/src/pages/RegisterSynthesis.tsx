@@ -103,7 +103,7 @@ export default function RegisterSynthesis() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-32">
+    <div className="relative min-h-screen pt-24 pb-32">
       <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>

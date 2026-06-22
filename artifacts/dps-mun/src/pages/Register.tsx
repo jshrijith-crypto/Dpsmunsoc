@@ -3,12 +3,14 @@ import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import PageBackdrop from "@/components/layout/PageBackdrop";
 
 export default function Register() {
   const [, navigate] = useLocation();
 
   return (
-    <div className="min-h-screen pt-24 pb-32">
+    <div className="relative min-h-screen pt-24 pb-32">
+      <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
