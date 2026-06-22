@@ -1,0 +1,127 @@
+Update all registration forms across the DPS MUNSOC website.
+
+IMPORTANT
+
+Apply these changes consistently across:
+
+- IntraMUN Registration
+- Synthesis Registration
+- Policy X Registration
+
+Do NOT modify:
+
+- Database schema
+- MongoDB connection
+- Registration API
+- Admin dashboard
+- Export functionality
+- Existing validation
+- Existing registration flow
+
+These are UI/content updates only.
+
+==================================================
+1. REMOVE PORTFOLIO PLACEHOLDERS
+==================================================
+
+Remove the placeholder text:
+
+"Enter Portfolio Preference"
+
+from all portfolio preference fields.
+
+Keep:
+
+- Portfolio Preference 1
+- Portfolio Preference 2
+- Portfolio Preference 3
+
+as labels.
+
+Input boxes should be empty by default.
+
+Do not add replacement placeholder text.
+
+==================================================
+2. REGISTRATION PAGE BACKDROP
+==================================================
+
+Apply the same subtle textured backdrop/background currently used throughout:
+
+- Events page
+- The Forum pages
+- Other premium DPS MUNSOC sections
+
+to ALL registration pages.
+
+Requirements:
+
+- Use the existing website backdrop style.
+- Do NOT introduce a new background.
+- Do NOT use additional images.
+- Do NOT add gradients.
+- Do NOT add animations.
+
+The registration pages should visually feel like part of the main website while maintaining readability.
+
+Keep the registration card/form clearly visible and easy to read.
+
+==================================================
+3. UPDATE FULL NAME EXAMPLES
+==================================================
+
+Across all registration forms, replace:
+
+"John Doe"
+
+with:
+
+"J Shrijith"
+
+Apply consistently to:
+
+- IntraMUN
+- Synthesis
+- Policy X
+
+==================================================
+4. RENAME ROLL NUMBER FIELD
+==================================================
+
+Across all registration forms, replace:
+
+"ROLL NUMBER"
+
+with:
+
+"REGISTER NUMBER"
+
+This change should apply everywhere the label appears.
+
+Do not change any database field names or API field names unless absolutely necessary.
+
+Prefer keeping existing backend mappings intact while only updating the user-facing label.
+
+==================================================
+5. PRESERVE FUNCTIONALITY
+==================================================
+
+Do not break:
+
+- Existing registrations
+- Portfolio preference saving
+- Committee preference saving
+- Form validation
+- Mobile responsiveness
+
+==================================================
+EXPECTED RESULT
+==================================================
+
+All registration pages should:
+
+- Use the DPS MUNSOC textured backdrop.
+- Show "J Shrijith" as the full name example.
+- Show "Register Number" instead of "Roll Number".
+- Have empty portfolio preference fields with no placeholder text.
+- Maintain existing functionality and styling.

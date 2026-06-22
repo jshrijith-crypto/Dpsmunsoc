@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
+import PageBackdrop from "@/components/layout/PageBackdrop";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -103,6 +104,7 @@ export default function RegisterSynthesis() {
 
   return (
     <div className="min-h-screen pt-24 pb-32">
+      <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <button
@@ -153,7 +155,7 @@ export default function RegisterSynthesis() {
                         <div className="grid md:grid-cols-2 gap-6">
                           <FormField control={form.control} name="name" render={({ field }) => (
                             <FormItem><FormLabel className={labelClass}>Full Name</FormLabel>
-                              <FormControl><Input placeholder="John Doe" className={inputClass} {...field} /></FormControl>
+                              <FormControl><Input placeholder="J Shrijith" className={inputClass} {...field} /></FormControl>
                               <FormMessage /></FormItem>
                           )} />
                           <FormField control={form.control} name="classSection" render={({ field }) => (
@@ -162,7 +164,7 @@ export default function RegisterSynthesis() {
                               <FormMessage /></FormItem>
                           )} />
                           <FormField control={form.control} name="rollNumber" render={({ field }) => (
-                            <FormItem><FormLabel className={labelClass}>Roll Number</FormLabel>
+                            <FormItem><FormLabel className={labelClass}>Register Number</FormLabel>
                               <FormControl><Input placeholder="2412345" className={inputClass} {...field} /></FormControl>
                               <FormMessage /></FormItem>
                           )} />
@@ -213,7 +215,7 @@ export default function RegisterSynthesis() {
                           <div className="grid md:grid-cols-2 gap-6">
                             <FormField control={form.control} name="teammate.name" render={({ field }) => (
                               <FormItem><FormLabel className={labelClass}>Full Name</FormLabel>
-                                <FormControl><Input placeholder="John Doe" className={inputClass} {...field} /></FormControl>
+                                <FormControl><Input placeholder="J Shrijith" className={inputClass} {...field} /></FormControl>
                                 <FormMessage /></FormItem>
                             )} />
                             <FormField control={form.control} name="teammate.classSection" render={({ field }) => (
@@ -222,7 +224,7 @@ export default function RegisterSynthesis() {
                                 <FormMessage /></FormItem>
                             )} />
                             <FormField control={form.control} name="teammate.rollNumber" render={({ field }) => (
-                              <FormItem><FormLabel className={labelClass}>Roll Number</FormLabel>
+                              <FormItem><FormLabel className={labelClass}>Register Number</FormLabel>
                                 <FormControl><Input placeholder="2412346" className={inputClass} {...field} /></FormControl>
                                 <FormMessage /></FormItem>
                             )} />
