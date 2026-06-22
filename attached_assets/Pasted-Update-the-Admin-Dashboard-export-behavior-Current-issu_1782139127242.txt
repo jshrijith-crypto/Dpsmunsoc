@@ -1,0 +1,169 @@
+Update the Admin Dashboard export behavior.
+
+Current issue:
+There is one generic “Export Registrations” button at the top of the dashboard. It does not properly adapt to the selected registration tab and currently causes incorrect export behavior.
+
+Do not change:
+
+* Contact submissions export functionality
+* Public registration forms
+* MongoDB collections
+* Admin authentication
+* Dashboard visual theme, layout, filters, cards, or tabs
+
+Goal:
+Make the registration export button context-aware based on the currently selected dashboard tab.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+OVERVIEW TAB EXPORT
+━━━━━━━━━━━━━━━━━━━━━━━
+
+When the active tab is “Overview”:
+
+1. The button label should remain:
+   Export Registrations
+
+2. Clicking it must download one Excel workbook named exactly:
+
+   DPS-MUNSOC-Registrations.xlsx
+
+3. The workbook should contain one main worksheet named:
+   Registrations
+
+4. Inside that worksheet, show all registration types in this order:
+
+   A. IntraMUN 2026
+   B. Synthesis 2026
+   C. Policy X 2026
+
+5. Each event section must appear below the previous one with clear spacing.
+
+6. For each event section:
+
+   * Add a clear event title row first.
+   * Add that event’s relevant column headings below it.
+   * Add that event’s registration data below its headings.
+   * Leave blank rows before the next event section.
+
+7. Use the correct event-specific fields.
+
+IntraMUN section columns:
+
+* Submitted At
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+* Previous MUN Experience
+* 1st Preference Committee
+* 1st Preference Portfolio 1
+* 1st Preference Portfolio 2
+* 1st Preference Portfolio 3
+* 2nd Preference Committee
+* 2nd Preference Portfolio 1
+* 2nd Preference Portfolio 2
+* 2nd Preference Portfolio 3
+* 3rd Preference Committee
+* 3rd Preference Portfolio 1
+* 3rd Preference Portfolio 2
+* 3rd Preference Portfolio 3
+
+Synthesis section columns:
+
+* Submitted At
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+* Selected Format
+
+Policy X section columns:
+
+* Submitted At
+* Participant 1 Full Name
+* Participant 1 Class & Section
+* Participant 1 Register Number
+* Participant 1 College Email ID
+* Participant 1 Phone Number
+* Participant 2 Full Name
+* Participant 2 Class & Section
+* Participant 2 Register Number
+* Participant 2 College Email ID
+* Participant 2 Phone Number
+* Institution Preference 1
+* Institution Preference 2
+
+If an event has no registrations, still include its event title and headers, followed by:
+“No registrations yet”
+
+━━━━━━━━━━━━━━━━━━━━━━━
+EVENT-SPECIFIC TAB EXPORTS
+━━━━━━━━━━━━━━━━━━━━━━━
+
+When the active tab is IntraMUN:
+
+1. Change button label to:
+   Export IntraMUN Registrations
+
+2. Export only IntraMUN registrations.
+
+3. File name:
+   DPS-MUNSOC-IntraMUN-Registrations.xlsx
+
+When the active tab is Synthesis:
+
+1. Change button label to:
+   Export Synthesis Registrations
+
+2. Export only Synthesis registrations.
+
+3. File name:
+   DPS-MUNSOC-Synthesis-Registrations.xlsx
+
+When the active tab is Policy X:
+
+1. Change button label to:
+   Export Policy-X-Registrations
+
+2. Export only Policy X registrations.
+
+3. File name:
+   DPS-MUNSOC-Policy-X-Registrations.xlsx
+
+For each event-specific export:
+
+* Use a single worksheet named after that event.
+* Include only that event’s relevant headings and data.
+* Do not include any other event’s registrations.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+CONTACTS TAB
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Do not modify the existing Contacts export behavior in any way.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT LOGIC
+━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Export behavior must depend on the active dashboard tab.
+2. Do not hardcode IntraMUN as the default export data source.
+3. Overview must export all three event types.
+4. Event tabs must export only their own event type.
+5. Do not let the current visible registration card list accidentally limit Overview export.
+6. Handle empty registration lists safely.
+7. Preserve all existing dashboard styling.
+
+Testing:
+
+1. With one IntraMUN, one Synthesis, and one Policy X registration:
+
+   * Test Overview export.
+   * Confirm all three event sections appear in the correct order in one worksheet.
+2. Test each event tab export separately.
+3. Confirm each event-specific Excel file contains only the correct event’s data.
+4. Confirm file names are correct.
+5. Confirm Contacts export remains unchanged.
+6. Do not mark complete until all four registration export contexts work correctly.

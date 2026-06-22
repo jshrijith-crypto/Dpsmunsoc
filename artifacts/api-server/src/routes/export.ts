@@ -26,14 +26,17 @@ function fmtTimestamp(date: Date): string {
   });
 }
 
-/** Create a worksheet from rows, always including headers even when rows is empty. */
+/** Normalise event string for fuzzy matching (removes spaces, punctuation, lowercases). */
+const normalise = (s: string) =>
+  s.toLowerCase().replace(/\s+/g, "").replace(/[^a-z0-9]/g, "");
+
+/** Create a single-event worksheet, always including headers. */
 function makeSheet(
   headers: string[],
   rows: Record<string, string>[],
   colWidths: number[],
 ): XLSX.WorkSheet {
   if (rows.length === 0) {
-    // Build an empty sheet with just the header row
     const ws = XLSX.utils.aoa_to_sheet([headers]);
     ws["!cols"] = colWidths.map((wch) => ({ wch }));
     return ws;
@@ -43,179 +46,272 @@ function makeSheet(
   return ws;
 }
 
-// ── Registration export — multi-sheet workbook ─────────────────────────────────
+// ── Column/row builders ────────────────────────────────────────────────────────
 
-router.get("/registrations/export", requireAdmin, async (req, res): Promise<void> => {
-  req.log.info("Export registrations requested (multi-sheet workbook)");
+const INTRAMUN_HEADERS = [
+  "Submitted At",
+  "Full Name",
+  "Class & Section",
+  "Register Number",
+  "College Email ID",
+  "Phone Number",
+  "Previous MUN Experience",
+  "1st Preference Committee",
+  "1st Preference Portfolio 1",
+  "1st Preference Portfolio 2",
+  "1st Preference Portfolio 3",
+  "2nd Preference Committee",
+  "2nd Preference Portfolio 1",
+  "2nd Preference Portfolio 2",
+  "2nd Preference Portfolio 3",
+  "3rd Preference Committee",
+  "3rd Preference Portfolio 1",
+  "3rd Preference Portfolio 2",
+  "3rd Preference Portfolio 3",
+];
 
-  try {
-    await connectMongoDB();
+const INTRAMUN_COL_WIDTHS = [
+  22, 28, 18, 16, 34, 16, 50,
+  24, 26, 26, 26,
+  24, 26, 26, 26,
+  24, 26, 26, 26,
+];
 
-    // Fetch ALL registrations — no event filter so nothing is ever silently excluded.
-    // We split into sheets by normalising the event string so minor case/spacing
-    // differences ("IntraMUN" vs "IntraMUN 2026", "Policy X" vs "Policy X 2026")
-    // are handled gracefully.
-    const allRegs = await Registration.find({}).sort({ submittedAt: 1 }).lean();
+const SYNTHESIS_HEADERS = [
+  "Submitted At",
+  "Full Name",
+  "Class & Section",
+  "Register Number",
+  "College Email ID",
+  "Phone Number",
+  "Selected Format",
+];
 
-    const normalise = (s: string) => s.toLowerCase().replace(/\s+/g, "").replace(/[^a-z0-9]/g, "");
+const SYNTHESIS_COL_WIDTHS = [22, 28, 18, 16, 34, 16, 40];
 
-    const intraMUNRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("intramun"));
-    const synthesisRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("synthesis"));
-    const policyXRegs  = allRegs.filter((r) => normalise(r.event ?? "").includes("policyx"));
+const POLICYX_HEADERS = [
+  "Submitted At",
+  "Participant 1 Full Name",
+  "Participant 1 Class & Section",
+  "Participant 1 Register Number",
+  "Participant 1 College Email ID",
+  "Participant 1 Phone Number",
+  "Participant 2 Full Name",
+  "Participant 2 Class & Section",
+  "Participant 2 Register Number",
+  "Participant 2 College Email ID",
+  "Participant 2 Phone Number",
+  "Institution Preference 1",
+  "Institution Preference 2",
+];
 
-    // ── IntraMUN sheet ──────────────────────────────────────────────────────────
-    const intraMUNHeaders = [
-      "Submitted At",
-      "Full Name",
-      "Class & Section",
-      "Register Number",
-      "College Email ID",
-      "Phone Number",
-      "Previous MUN Experience",
-      "1st Preference Committee",
-      "1st Preference Portfolio 1",
-      "1st Preference Portfolio 2",
-      "1st Preference Portfolio 3",
-      "2nd Preference Committee",
-      "2nd Preference Portfolio 1",
-      "2nd Preference Portfolio 2",
-      "2nd Preference Portfolio 3",
-      "3rd Preference Committee",
-      "3rd Preference Portfolio 1",
-      "3rd Preference Portfolio 2",
-      "3rd Preference Portfolio 3",
-    ];
+const POLICYX_COL_WIDTHS = [
+  22, 28, 18, 16, 34, 16,
+  28, 18, 16, 34, 16,
+  26, 26,
+];
 
-    const intraMUNRows = intraMUNRegs.map((r) => {
-      const pp = r.portfolioPreferences ?? [];
-      const getPortfolios = (idx: number): [string, string, string] => {
-        const entry = pp[idx];
-        if (!entry) return ["", "", ""];
-        const p = entry.portfolios ?? [];
-        return [p[0] ?? "", p[1] ?? "", p[2] ?? ""];
-      };
-      const cp = r.committeePreferences ?? [];
-      const [c1p1, c1p2, c1p3] = getPortfolios(0);
-      const [c2p1, c2p2, c2p3] = getPortfolios(1);
-      const [c3p1, c3p2, c3p3] = getPortfolios(2);
+type Reg = Awaited<ReturnType<typeof Registration.find>>[number] & {
+  portfolioPreferences?: { committee: string; portfolios: string[] }[];
+  committeePreferences?: string[];
+};
 
-      return {
-        "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
-        "Full Name": r.name ?? "",
-        "Class & Section": r.classSection ?? "",
-        "Register Number": r.rollNumber ?? "",
-        "College Email ID": r.email ?? "",
-        "Phone Number": r.phone ?? "",
-        "Previous MUN Experience": r.munExperience ?? "",
-        "1st Preference Committee": pp[0]?.committee ?? cp[0] ?? "",
-        "1st Preference Portfolio 1": c1p1,
-        "1st Preference Portfolio 2": c1p2,
-        "1st Preference Portfolio 3": c1p3,
-        "2nd Preference Committee": pp[1]?.committee ?? cp[1] ?? "",
-        "2nd Preference Portfolio 1": c2p1,
-        "2nd Preference Portfolio 2": c2p2,
-        "2nd Preference Portfolio 3": c2p3,
-        "3rd Preference Committee": pp[2]?.committee ?? cp[2] ?? "",
-        "3rd Preference Portfolio 1": c3p1,
-        "3rd Preference Portfolio 2": c3p2,
-        "3rd Preference Portfolio 3": c3p3,
-      };
-    });
+function buildIntraMUNRows(regs: Reg[]): Record<string, string>[] {
+  return regs.map((r) => {
+    const pp = r.portfolioPreferences ?? [];
+    const getPortfolios = (idx: number): [string, string, string] => {
+      const entry = pp[idx];
+      if (!entry) return ["", "", ""];
+      const p = entry.portfolios ?? [];
+      return [p[0] ?? "", p[1] ?? "", p[2] ?? ""];
+    };
+    const cp = r.committeePreferences ?? [];
+    const [c1p1, c1p2, c1p3] = getPortfolios(0);
+    const [c2p1, c2p2, c2p3] = getPortfolios(1);
+    const [c3p1, c3p2, c3p3] = getPortfolios(2);
 
-    const intraMUNColWidths = [
-      22, 28, 18, 16, 34, 16, 50,
-      24, 26, 26, 26,
-      24, 26, 26, 26,
-      24, 26, 26, 26,
-    ];
-
-    // ── Synthesis sheet ─────────────────────────────────────────────────────────
-    const synthesisHeaders = [
-      "Submitted At",
-      "Full Name",
-      "Class & Section",
-      "Register Number",
-      "College Email ID",
-      "Phone Number",
-      "Selected Format",
-    ];
-
-    const synthesisRows = synthesisRegs.map((r) => ({
+    return {
       "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
       "Full Name": r.name ?? "",
       "Class & Section": r.classSection ?? "",
       "Register Number": r.rollNumber ?? "",
       "College Email ID": r.email ?? "",
       "Phone Number": r.phone ?? "",
-      "Selected Format": r.synthesisFormat
-        ? (FORMAT_LABELS[r.synthesisFormat] ?? r.synthesisFormat)
-        : "",
-    }));
+      "Previous MUN Experience": r.munExperience ?? "",
+      "1st Preference Committee": pp[0]?.committee ?? cp[0] ?? "",
+      "1st Preference Portfolio 1": c1p1,
+      "1st Preference Portfolio 2": c1p2,
+      "1st Preference Portfolio 3": c1p3,
+      "2nd Preference Committee": pp[1]?.committee ?? cp[1] ?? "",
+      "2nd Preference Portfolio 1": c2p1,
+      "2nd Preference Portfolio 2": c2p2,
+      "2nd Preference Portfolio 3": c2p3,
+      "3rd Preference Committee": pp[2]?.committee ?? cp[2] ?? "",
+      "3rd Preference Portfolio 1": c3p1,
+      "3rd Preference Portfolio 2": c3p2,
+      "3rd Preference Portfolio 3": c3p3,
+    };
+  });
+}
 
-    const synthesisColWidths = [22, 28, 18, 16, 34, 16, 40];
+function buildSynthesisRows(regs: Reg[]): Record<string, string>[] {
+  return regs.map((r) => ({
+    "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
+    "Full Name": r.name ?? "",
+    "Class & Section": r.classSection ?? "",
+    "Register Number": r.rollNumber ?? "",
+    "College Email ID": r.email ?? "",
+    "Phone Number": r.phone ?? "",
+    "Selected Format": r.synthesisFormat
+      ? (FORMAT_LABELS[r.synthesisFormat] ?? r.synthesisFormat)
+      : "",
+  }));
+}
 
-    // ── Policy X sheet ──────────────────────────────────────────────────────────
-    const policyXHeaders = [
-      "Submitted At",
-      "Participant 1 Full Name",
-      "Participant 1 Class & Section",
-      "Participant 1 Register Number",
-      "Participant 1 College Email ID",
-      "Participant 1 Phone Number",
-      "Participant 2 Full Name",
-      "Participant 2 Class & Section",
-      "Participant 2 Register Number",
-      "Participant 2 College Email ID",
-      "Participant 2 Phone Number",
-      "Institution Preference 1",
-      "Institution Preference 2",
-    ];
+function buildPolicyXRows(regs: Reg[]): Record<string, string>[] {
+  return regs.map((r) => ({
+    "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
+    "Participant 1 Full Name": r.name ?? "",
+    "Participant 1 Class & Section": r.classSection ?? "",
+    "Participant 1 Register Number": r.rollNumber ?? "",
+    "Participant 1 College Email ID": r.email ?? "",
+    "Participant 1 Phone Number": r.phone ?? "",
+    "Participant 2 Full Name": r.participant2?.name ?? "Not provided",
+    "Participant 2 Class & Section": r.participant2?.classSection ?? "Not provided",
+    "Participant 2 Register Number": r.participant2?.rollNumber ?? "Not provided",
+    "Participant 2 College Email ID": r.participant2?.email ?? "Not provided",
+    "Participant 2 Phone Number": r.participant2?.phone ?? "Not provided",
+    "Institution Preference 1": r.institutionPreference1 ?? r.institutionPreference ?? "",
+    "Institution Preference 2": r.institutionPreference2 ?? "",
+  }));
+}
 
-    const policyXRows = policyXRegs.map((r) => ({
-      "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
-      "Participant 1 Full Name": r.name ?? "",
-      "Participant 1 Class & Section": r.classSection ?? "",
-      "Participant 1 Register Number": r.rollNumber ?? "",
-      "Participant 1 College Email ID": r.email ?? "",
-      "Participant 1 Phone Number": r.phone ?? "",
-      "Participant 2 Full Name": r.participant2?.name ?? "Not provided",
-      "Participant 2 Class & Section": r.participant2?.classSection ?? "Not provided",
-      "Participant 2 Register Number": r.participant2?.rollNumber ?? "Not provided",
-      "Participant 2 College Email ID": r.participant2?.email ?? "Not provided",
-      "Participant 2 Phone Number": r.participant2?.phone ?? "Not provided",
-      "Institution Preference 1": r.institutionPreference1 ?? r.institutionPreference ?? "",
-      "Institution Preference 2": r.institutionPreference2 ?? "",
-    }));
+/**
+ * Build the overview "Registrations" sheet — all three events stacked vertically
+ * in one worksheet with title rows, event-specific headers, data, and blank separators.
+ */
+function buildOverviewSheet(
+  intraMUNRegs: Reg[],
+  synthesisRegs: Reg[],
+  policyXRegs: Reg[],
+): XLSX.WorkSheet {
+  const aoa: (string | null)[][] = [];
 
-    const policyXColWidths = [
-      22, 28, 18, 16, 34, 16,
-      28, 18, 16, 34, 16,
-      26, 26,
-    ];
+  const sections: {
+    title: string;
+    headers: string[];
+    rows: Record<string, string>[];
+  }[] = [
+    {
+      title: "IntraMUN 2026 — Registrations",
+      headers: INTRAMUN_HEADERS,
+      rows: buildIntraMUNRows(intraMUNRegs),
+    },
+    {
+      title: "Synthesis 2026 — Registrations",
+      headers: SYNTHESIS_HEADERS,
+      rows: buildSynthesisRows(synthesisRegs),
+    },
+    {
+      title: "Policy X 2026 — Registrations",
+      headers: POLICYX_HEADERS,
+      rows: buildPolicyXRows(policyXRegs),
+    },
+  ];
 
-    // ── Assemble workbook ───────────────────────────────────────────────────────
+  for (let i = 0; i < sections.length; i++) {
+    const { title, headers, rows } = sections[i];
+
+    // Title row
+    aoa.push([title]);
+    // Header row
+    aoa.push(headers);
+    // Data rows or placeholder
+    if (rows.length === 0) {
+      aoa.push(["No registrations yet"]);
+    } else {
+      for (const row of rows) {
+        aoa.push(headers.map((h) => row[h] ?? ""));
+      }
+    }
+    // Two blank rows between sections (skip after last)
+    if (i < sections.length - 1) {
+      aoa.push([]);
+      aoa.push([]);
+    }
+  }
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  // Column widths based on the widest event (IntraMUN = 19 cols)
+  ws["!cols"] = INTRAMUN_COL_WIDTHS.map((wch) => ({ wch }));
+  return ws;
+}
+
+// ── Registration export ────────────────────────────────────────────────────────
+//
+//  ?event=overview  (or omitted)  → single "Registrations" sheet, all events stacked
+//  ?event=intramun                → single "IntraMUN" sheet
+//  ?event=synthesis               → single "Synthesis" sheet
+//  ?event=policyx                 → single "Policy X" sheet
+//
+router.get("/registrations/export", requireAdmin, async (req, res): Promise<void> => {
+  const eventParam = typeof req.query["event"] === "string"
+    ? req.query["event"].toLowerCase()
+    : "overview";
+
+  req.log.info({ eventParam }, "Export registrations requested");
+
+  try {
+    await connectMongoDB();
+
+    // Fetch ALL registrations — no hard-coded event filter so nothing is silently excluded.
+    const allRegs = (await Registration.find({}).sort({ submittedAt: 1 }).lean()) as Reg[];
+
+    const intraMUNRegs  = allRegs.filter((r) => normalise(r.event ?? "").includes("intramun"));
+    const synthesisRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("synthesis"));
+    const policyXRegs   = allRegs.filter((r) => normalise(r.event ?? "").includes("policyx"));
+
     const workbook = XLSX.utils.book_new();
+    let filename: string;
 
-    XLSX.utils.book_append_sheet(
-      workbook,
-      makeSheet(intraMUNHeaders, intraMUNRows, intraMUNColWidths),
-      "IntraMUN",
-    );
-    XLSX.utils.book_append_sheet(
-      workbook,
-      makeSheet(synthesisHeaders, synthesisRows, synthesisColWidths),
-      "Synthesis",
-    );
-    XLSX.utils.book_append_sheet(
-      workbook,
-      makeSheet(policyXHeaders, policyXRows, policyXColWidths),
-      "Policy X",
-    );
+    if (eventParam === "intramun") {
+      XLSX.utils.book_append_sheet(
+        workbook,
+        makeSheet(INTRAMUN_HEADERS, buildIntraMUNRows(intraMUNRegs), INTRAMUN_COL_WIDTHS),
+        "IntraMUN",
+      );
+      filename = "DPS-MUNSOC-IntraMUN-Registrations.xlsx";
+
+    } else if (eventParam === "synthesis") {
+      XLSX.utils.book_append_sheet(
+        workbook,
+        makeSheet(SYNTHESIS_HEADERS, buildSynthesisRows(synthesisRegs), SYNTHESIS_COL_WIDTHS),
+        "Synthesis",
+      );
+      filename = "DPS-MUNSOC-Synthesis-Registrations.xlsx";
+
+    } else if (eventParam === "policyx") {
+      XLSX.utils.book_append_sheet(
+        workbook,
+        makeSheet(POLICYX_HEADERS, buildPolicyXRows(policyXRegs), POLICYX_COL_WIDTHS),
+        "Policy X",
+      );
+      filename = "DPS-MUNSOC-Policy-X-Registrations.xlsx";
+
+    } else {
+      // overview — single "Registrations" sheet with all three events stacked
+      XLSX.utils.book_append_sheet(
+        workbook,
+        buildOverviewSheet(intraMUNRegs, synthesisRegs, policyXRegs),
+        "Registrations",
+      );
+      filename = "DPS-MUNSOC-Registrations.xlsx";
+    }
 
     const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
     res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-    res.setHeader("Content-Disposition", 'attachment; filename="DPS-MUNSOC-Registrations.xlsx"');
+    res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
     res.setHeader("Content-Length", buffer.length);
     res.send(buffer);
   } catch (err) {

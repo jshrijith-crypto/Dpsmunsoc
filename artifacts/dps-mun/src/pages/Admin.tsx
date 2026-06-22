@@ -677,20 +677,26 @@ export default function Admin() {
     if (authChecked) { void fetchRegistrations(); void fetchContacts(); }
   }, [authChecked]);
 
+  const exportConfig: Record<string, { url: string; filename: string; label: string }> = {
+    overview:  { url: "/api/registrations/export?event=overview",  filename: "DPS-MUNSOC-Registrations.xlsx",         label: "Export Registrations" },
+    intramun:  { url: "/api/registrations/export?event=intramun",  filename: "DPS-MUNSOC-IntraMUN-Registrations.xlsx", label: "Export IntraMUN Registrations" },
+    synthesis: { url: "/api/registrations/export?event=synthesis", filename: "DPS-MUNSOC-Synthesis-Registrations.xlsx",label: "Export Synthesis Registrations" },
+    policyx:   { url: "/api/registrations/export?event=policyx",   filename: "DPS-MUNSOC-Policy-X-Registrations.xlsx", label: "Export Policy X Registrations" },
+    futuremun: { url: "/api/registrations/export?event=overview",  filename: "DPS-MUNSOC-Registrations.xlsx",         label: "Export Registrations" },
+    contacts:  { url: "/api/contacts/export",                      filename: "contacts.xlsx",                          label: "Export Contacts" },
+  };
+
   async function handleExport() {
     setExporting(true);
     try {
-      const isContacts = activeTab === "contacts";
-      const url = isContacts ? "/api/contacts/export" : "/api/registrations/export";
-      const filename = isContacts ? "contacts.xlsx" : "DPS-MUNSOC-Registrations.xlsx";
-
-      const res = await fetch(url, { credentials: "include" });
+      const cfg = exportConfig[activeTab] ?? exportConfig["overview"];
+      const res = await fetch(cfg.url, { credentials: "include" });
       if (res.status === 401) { navigate("/admin/login"); return; }
       if (!res.ok) throw new Error();
       const blob = await res.blob();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = filename;
+      a.download = cfg.filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -767,7 +773,7 @@ export default function Admin() {
                 {exporting
                   ? <Loader2 className="w-4 h-4 animate-spin" />
                   : <Download className="w-4 h-4" />}
-                {activeTab === "contacts" ? "Export Contacts" : "Export Registrations"}
+                {(exportConfig[activeTab] ?? exportConfig["overview"]).label}
               </Button>
               <Button
                 variant="outline"
