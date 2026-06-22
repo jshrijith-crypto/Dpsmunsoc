@@ -9,7 +9,7 @@ export default function Register() {
   const [, navigate] = useLocation();
 
   return (
-    <div className="relative min-h-screen pt-24 pb-32">
+    <div className="relative z-10 min-h-screen pt-24 pb-32">
       <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8">
         <motion.div

@@ -1,0 +1,103 @@
+Fix the disappearing header/navigation issue on all Forum registration pages.
+
+IMPORTANT
+
+Do NOT redesign anything.
+
+Do NOT modify:
+
+* Database
+* MongoDB schema
+* API routes
+* Admin dashboard
+* Registration fields
+* Form layout
+* Registration logic
+* Validation
+* Committee guide
+* Backdrop
+* Styling
+* Typography
+* Spacing
+* Buttons
+
+This is a bug-fix only.
+
+==================================================
+ISSUE
+=====
+
+On all Forum registration pages:
+
+* IntraMUN Registration
+* Synthesis Registration
+* Policy X Registration
+
+the top section initially appears correctly and then disappears.
+
+The disappearing section includes:
+
+* Event title (IntraMUN / Synthesis / Policy X)
+* Event subtitle/description
+* "Back to Event Selection" link/button
+* Any header text associated with the registration page
+
+The content becomes visible briefly and then disappears.
+
+==================================================
+REQUIRED FIX
+============
+
+Identify the root cause and fix it.
+
+Inspect for:
+
+* opacity animations
+* fade-in/fade-out effects
+* scroll-triggered animations
+* visibility state changes
+* z-index conflicts
+* transforms
+* conditional rendering issues
+* hydration/rendering issues
+* backdrop overlays covering content
+* parent containers hiding content
+* animation libraries removing elements after load
+
+==================================================
+EXPECTED BEHAVIOR
+=================
+
+On IntraMUN Registration:
+
+* "Back to Event Selection" remains visible.
+* "The Forum 2026" remains visible.
+* "IntraMUN 2026" remains visible.
+* Event description remains visible.
+
+On Synthesis Registration:
+
+* All equivalent header content remains visible permanently.
+
+On Policy X Registration:
+
+* All equivalent header content remains visible permanently.
+
+==================================================
+IMPORTANT
+=========
+
+Do not replace, redesign, reposition, restyle, or recreate these elements.
+
+Keep them exactly as they currently appear.
+
+Only fix the bug causing them to disappear.
+
+After the fix:
+
+* Content should remain visible at all times.
+* Content should not disappear on load.
+* Content should not disappear while scrolling.
+* Content should not disappear after animations complete.
+
+No visual changes should be introduced.
