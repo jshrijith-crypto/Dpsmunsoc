@@ -30,7 +30,8 @@ const PersonSchema = z.object({
 const formSchema = z.object({
   participant1: PersonSchema,
   participant2: PersonSchema,
-  institutionPreference: z.string().min(1, "Please select an institution"),
+  institutionPreference1: z.string().min(1, "Please select Institution Preference 1"),
+  institutionPreference2: z.string().min(1, "Please select Institution Preference 2"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -93,7 +94,8 @@ export default function RegisterPolicyX() {
     defaultValues: {
       participant1: { name: "", classSection: "", rollNumber: "", email: "", phone: "" },
       participant2: { name: "", classSection: "", rollNumber: "", email: "", phone: "" },
-      institutionPreference: "",
+      institutionPreference1: "",
+      institutionPreference2: "",
     },
   });
 
@@ -172,25 +174,45 @@ export default function RegisterPolicyX() {
                       </div>
 
                       <div className="border-t border-white/10 pt-8">
-                        <h3 className="text-xs uppercase tracking-widest text-primary mb-6">Institution Preference</h3>
-                        <FormField control={form.control} name="institutionPreference" render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className={labelClass}>Select Institution</FormLabel>
-                            <Select onValueChange={field.onChange} value={field.value}>
-                              <FormControl>
-                                <SelectTrigger className={inputClass}>
-                                  <SelectValue placeholder="Choose institution" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {INSTITUTIONS.map(i => (
-                                  <SelectItem key={i} value={i}>{i}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )} />
+                        <h3 className="text-xs uppercase tracking-widest text-primary mb-6">Institution Preferences</h3>
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <FormField control={form.control} name="institutionPreference1" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className={labelClass}>Institution Preference 1</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger className={inputClass}>
+                                    <SelectValue placeholder="Choose institution" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {INSTITUTIONS.map(i => (
+                                    <SelectItem key={i} value={i}>{i}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <FormField control={form.control} name="institutionPreference2" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className={labelClass}>Institution Preference 2</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger className={inputClass}>
+                                    <SelectValue placeholder="Choose institution" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {INSTITUTIONS.map(i => (
+                                    <SelectItem key={i} value={i}>{i}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </div>
                       </div>
 
                       <Button

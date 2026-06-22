@@ -36,6 +36,8 @@ type Registration = {
   teammate: Participant | null;
   participant2: Participant | null;
   institutionPreference: string;
+  institutionPreference1: string;
+  institutionPreference2: string;
   submittedAt: string;
 };
 
@@ -259,7 +261,10 @@ function RegistrationModal({
 
           {isPolicyX && (
             <>
-              <DetailRow label="Institution" value={reg.institutionPreference} />
+              {reg.institutionPreference1
+                ? <><DetailRow label="Institution Preference 1" value={reg.institutionPreference1} /><DetailRow label="Institution Preference 2" value={reg.institutionPreference2} /></>
+                : <DetailRow label="Institution" value={reg.institutionPreference} />
+              }
               {reg.participant2 && <ParticipantBlock title="Participant 2" p={reg.participant2} />}
             </>
           )}
@@ -672,7 +677,7 @@ export default function Admin() {
                           <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
                           <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
                           <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.participant2?.name ?? "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.institutionPreference || "—"}</td>
+                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.institutionPreference1 ? `${r.institutionPreference1} / ${r.institutionPreference2}` : r.institutionPreference || "—"}</td>
                           <td className={`${tdCls} text-muted-foreground`}>{r.email}</td>
                           <td className={`${tdCls} text-muted-foreground tabular-nums whitespace-nowrap`}>{r.phone}</td>
                           <td className={`${tdCls} text-muted-foreground/60 text-xs whitespace-nowrap`}>{fmtDate(r.submittedAt)}</td>

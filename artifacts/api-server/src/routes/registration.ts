@@ -52,7 +52,13 @@ const SynthesisBody = z.object({
 const PolicyXBody = z.object({
   participant1: PersonSchema,
   participant2: PersonSchema,
-  institutionPreference: z.enum([
+  institutionPreference1: z.enum([
+    "DRDO",
+    "NHRC",
+    "Supreme Court of India",
+    "RBI",
+  ]),
+  institutionPreference2: z.enum([
     "DRDO",
     "NHRC",
     "Supreme Court of India",
@@ -145,7 +151,7 @@ router.post("/register/forum/policyx", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Validation failed", details: parsed.error.errors.map((e) => e.message) });
     return;
   }
-  const { participant1, participant2, institutionPreference } = parsed.data;
+  const { participant1, participant2, institutionPreference1, institutionPreference2 } = parsed.data;
   try {
     await connectMongoDB();
     const registration = new Registration({
@@ -157,7 +163,8 @@ router.post("/register/forum/policyx", async (req, res): Promise<void> => {
       classSection: participant1.classSection,
       rollNumber: participant1.rollNumber,
       participant2,
-      institutionPreference,
+      institutionPreference1,
+      institutionPreference2,
     });
     const saved = await registration.save();
     req.log.info({ id: String(saved._id) }, "Policy X registration saved");
@@ -196,6 +203,8 @@ router.get("/registrations", requireAdmin, async (req, res): Promise<void> => {
         teammate: r.teammate ?? null,
         participant2: r.participant2 ?? null,
         institutionPreference: r.institutionPreference ?? "",
+        institutionPreference1: r.institutionPreference1 ?? "",
+        institutionPreference2: r.institutionPreference2 ?? "",
         submittedAt: r.submittedAt.toISOString(),
       })),
       total: registrations.length,

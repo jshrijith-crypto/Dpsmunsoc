@@ -35,6 +35,8 @@ export interface IRegistration extends Document {
 
   participant2?: IParticipant;
   institutionPreference?: string;
+  institutionPreference1?: string;
+  institutionPreference2?: string;
 }
 
 const ParticipantSchema = new Schema<IParticipant>(
@@ -79,6 +81,8 @@ const RegistrationSchema = new Schema<IRegistration>(
 
     participant2: { type: ParticipantSchema },
     institutionPreference: { type: String },
+    institutionPreference1: { type: String },
+    institutionPreference2: { type: String },
   },
   {
     collection: "registrations",

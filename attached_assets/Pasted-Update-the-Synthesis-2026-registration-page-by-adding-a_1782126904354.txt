@@ -1,0 +1,45 @@
+Update the Synthesis 2026 registration page by adding an aesthetic event information section.
+
+Important:
+
+* Do not change the existing form.
+* Do not change database fields.
+* Do not change MongoDB logic.
+* Do not change the admin panel.
+* Do not change submission behavior.
+* Do not redesign the whole page.
+
+Goal:
+Add a visually polished content section to the Synthesis 2026 registration page that explains the two Synthesis formats before the form.
+
+Add this exact content with no wording changes:
+
+Devil’s Advocate: The Heretic’s Defense (Individual Event)
+An individual debate event where participants must defend assigned ideologies and controversial positions irrespective of personal beliefs. Through unpredictable twists and high-pressure challenges, it tests adaptability, composure, and persuasive thinking.
+
+Ethical Gauntlet (2v2 Team Event)
+A 2v2 debate competition that takes teams through real-world issues, ethical dilemmas, and policy-focused debates. The event evaluates teamwork, analytical depth, strategic reasoning, and evidence-based argumentation under pressure.
+
+Design requirements:
+
+1. Place this section between the Synthesis hero/header and the existing registration form.
+2. Keep the existing dark-gold DPS MUNSOC aesthetic.
+3. Use two elegant glassmorphism-style cards or a clean two-card layout.
+4. The section should feel premium, balanced, and consistent with the existing page.
+5. Use subtle gold accents, soft borders, and the existing typography style.
+6. Do not make the page look crowded.
+7. The exact text must be displayed without paraphrasing.
+8. The existing form should remain exactly as it is below this new section.
+9. Make the layout responsive on mobile.
+10. Ensure the new content stays above the backdrop and is not hidden by any z-index or stacking issue.
+
+Testing:
+
+* Open the Synthesis page.
+* Confirm the hero remains visible after 5 seconds.
+* Confirm the new event information section appears clearly.
+* Confirm the existing form still works exactly as before.
+* Confirm no database/admin changes were made.
+
+Expected result:
+The Synthesis 2026 page keeps its current look and functionality, but now includes a polished aesthetic section explaining Devil’s Advocate and Ethical Gauntlet before the registration form.
