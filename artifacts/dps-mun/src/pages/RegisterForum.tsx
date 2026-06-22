@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
-import { ArrowRight, ChevronLeft } from "lucide-react";
+import { ArrowRight, ChevronLeft, Download, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 import logoIntraMUN from "@assets/Proposal_doc_-_IntraMUN_1781350603417.png";
@@ -14,10 +14,9 @@ const events = [
     title: "IntraMUN 2026",
     subtitle: "Flagship MUN Conference",
     description:
-      "IntraMUN 2026 recreates the Model United Nations experience through immersive simulations of international and domestic governance — exploring issues such as global poverty, nuclear policy, gender-based violence, and constitutional law.",
+      "IntraMUN 2026 recreates the Model United Nations experience through immersive simulations of international and domestic governance exploring issues such as global poverty, nuclear policy, gender-based violence, and constitutional law.",
     highlights: [
       { label: "Committees", items: ["UNSC", "AIPPM", "UNHRC", "Crisis Committee", "UNGA-DISEC", "ECOSOC", "+2 more"] },
-      { label: "Key Issues", items: ["Global poverty", "Nuclear policy", "Gender-based violence"] },
     ],
     path: "/register/forum/intramun",
     logo: logoIntraMUN,
@@ -27,10 +26,9 @@ const events = [
     title: "Synthesis 2026",
     subtitle: "Advanced Debate Tournament",
     description:
-      "Synthesis is a high-intensity debate event designed to push participants beyond conventional debating. Defend morally difficult positions, adapt to unexpected interruptions, engage in turncoat rounds, and participate in advanced ethical and geopolitical debates.",
+      "Synthesis is a dynamic debating platform that challenges participants to think critically, adapt quickly, and argue persuasively through formats that blend ethics, policy, strategy, and real-world issues.",
     highlights: [
       { label: "Events", items: ["Devil's Advocate: The Heretic's Defence", "Ethical Gauntlet"] },
-      { label: "Format", items: ["Turncoat rounds", "Mid-round interruptions", "Policy debate"] },
     ],
     path: "/register/forum/synthesis",
     logo: logoSynthesis,
@@ -40,14 +38,18 @@ const events = [
     title: "Policy X 2026",
     subtitle: "Policy-Making Simulation",
     description:
-      "An immersive policymaking simulation involving institutions such as the RBI, DRDO, NHRC, and Supreme Court. Create policy responses, negotiate agreements, manage crises, and build final resolutions under extreme simulated pressure.",
+      "Policy X is an immersive crisis-simulation event where participants represent key national institutions to tackle a contemporary crisis and draft a combined resolution . Four specialized houses, The Reserve Bank of India (RBI), National Human Rights Commission (NHRC), Supreme Court of India, and Defence Research and Development Organization (DRDO), all of these houses analyse the issue through their distinct mandates . The event is beginner friendly, with clear procedures and guidance, and focuses on building analytical thinking, teamwork, and policy focused problem solving skills.",
     highlights: [
       { label: "Institutions", items: ["RBI", "DRDO", "NHRC", "Supreme Court"] },
-      { label: "Rounds", items: ["Blackout Crisis Simulation", "Pitch & Defence", "Deadlock Negotiation", "+4 more"] },
     ],
     path: "/register/forum/policyx",
     logo: logoPolicyX,
   },
+];
+
+const CONTACTS = [
+  { name: "A Pratham Pai", phone: "+91 91086 68097", tel: "+919108668097" },
+  { name: "Laksh M Porwal", phone: "+91 70907 57553", tel: "+917090757553" },
 ];
 
 export default function RegisterForum() {
@@ -85,7 +87,7 @@ export default function RegisterForum() {
         </motion.div>
 
         {/* Cards — full width, 3-col desktop / 2-col tablet / 1-col mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {events.map((event, i) => (
             <motion.div
               key={event.id}
@@ -193,6 +195,70 @@ export default function RegisterForum() {
             </motion.div>
           ))}
         </div>
+
+        {/* ── Contact & Brochure closing section ──────────────────────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div
+            className="rounded-3xl px-8 py-10 md:px-12 md:py-12"
+            style={{
+              background: "rgba(0,0,0,0.22)",
+              backdropFilter: "blur(14px)",
+              WebkitBackdropFilter: "blur(14px)",
+              border: "1px solid rgba(212,175,55,0.22)",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.20)",
+            }}
+          >
+            {/* Gold top divider */}
+            <div className="w-10 h-[2px] mb-8" style={{ background: "rgba(212,175,55,0.55)" }} />
+
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+              {/* Contacts */}
+              <div className="flex-1">
+                <p className="text-xs uppercase tracking-widest text-primary/70 font-medium mb-5">
+                  For any queries, contact the below personnel:
+                </p>
+                <div className="space-y-4">
+                  {CONTACTS.map((c) => (
+                    <div key={c.name} className="flex items-center gap-3">
+                      <div
+                        className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+                        style={{ background: "rgba(212,175,55,0.10)", border: "1px solid rgba(212,175,55,0.20)" }}
+                      >
+                        <Phone className="w-3.5 h-3.5 text-primary" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium leading-tight">{c.name}</p>
+                        <a
+                          href={`tel:${c.tel}`}
+                          className="text-sm text-muted-foreground hover:text-primary transition-colors font-light"
+                        >
+                          {c.phone}
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Brochure button */}
+              <div className="flex-shrink-0 flex items-center md:items-end">
+                <a href="/forum-brochure.pdf" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    variant="outline"
+                    className="gap-2 h-11 px-6 uppercase tracking-widest text-xs font-medium border-white/20 hover:border-primary/50 hover:text-primary transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Download Forum Brochure
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
       </div>
     </div>

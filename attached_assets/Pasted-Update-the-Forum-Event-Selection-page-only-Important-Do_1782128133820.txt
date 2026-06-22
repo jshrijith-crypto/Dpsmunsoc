@@ -1,0 +1,65 @@
+Update the Forum Event Selection page only.
+
+Important:
+
+* Do not change routing, registration forms, database, MongoDB schemas, admin pages, navbar, event logos, card layout, card buttons, or existing functionality.
+* Do not redesign the page.
+* Preserve the existing black, gold, dark marble, premium DPS MUNSOC aesthetic.
+* Make a checkpoint before editing.
+
+PART 1 — Remove only these sections from the event cards:
+
+1. Remove the “KEY ISSUES” section from the IntraMUN card, including its tags.
+2. Remove the “FORMAT” section from the Synthesis card, including its tags.
+3. Remove the “ROUNDS” section from the Policy X card, including its tags.
+
+Keep the remaining card sections such as committees, events, and institutions unchanged.
+
+PART 2 — Replace the event descriptions exactly as follows.
+
+IntraMUN:
+Keep the current IntraMUN paragraph exactly as it currently appears on the card, except remove only the em dash before the words “exploring issues”. Do not change any other wording, punctuation, formatting, or text.
+
+Synthesis:
+Replace the current description with this exact text:
+
+Synthesis is a dynamic debating platform that challenges participants to think critically, adapt quickly, and argue persuasively through formats that blend ethics, policy, strategy, and real-world issues.
+
+Policy X:
+Replace the current description with this exact text:
+
+Policy X is an immersive crisis-simulation event where participants represent key national institutions to tackle a contemporary crisis and draft a combined resolution . Four specialized houses, The Reserve Bank of India (RBI), National Human Rights Commission (NHRC), Supreme Court of India, and Defence Research and Development Organization (DRDO), all of these houses analyse the issue through their distinct mandates . The event is beginner friendly, with clear procedures and guidance, and focuses on building analytical thinking, teamwork, and policy focused problem solving skills.
+
+Do not paraphrase or correct the supplied wording.
+
+PART 3 — Add a final section at the bottom of the Event Selection page.
+
+Add this exact heading:
+For any queries, contact the below personnel:
+
+Add exactly these contacts:
+A Pratham Pai: +91 91086 68097
+Laksh M Porwal: +91 70907 57553
+
+Also add a clear “Download Forum Brochure” button. I will upload the official brochure PDF in this request. The button must open or download that uploaded PDF in a new tab. Do not use an external placeholder link.
+
+Design requirements for the new bottom section:
+
+1. Make it feel like a deliberate closing section, not an afterthought.
+2. Use a refined dark glass panel with a subtle gold border or divider.
+3. Keep text easy to read and balanced.
+4. Present the two contacts neatly, with phone links that work on mobile.
+5. Make the brochure button prominent but not louder than the three registration buttons.
+6. Maintain the exact site typography, spacing rhythm, dark backdrop, gold accents, and responsive behavior.
+7. On mobile, stack the contact information and brochure button cleanly.
+8. Ensure the entire section stays above the backdrop layer with correct z-index.
+
+Testing required:
+
+1. Verify all three cards retain their original structure and registration buttons.
+2. Verify only Key Issues, Format, and Rounds were removed.
+3. Verify all replacement descriptions match exactly.
+4. Verify the brochure button opens the uploaded PDF.
+5. Verify both phone numbers are clickable on mobile.
+6. Check desktop and mobile preview.
+7. Do not mark complete unless the page visually remains stable for 5 seconds after loading.
