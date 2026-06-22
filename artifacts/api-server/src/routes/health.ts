@@ -19,23 +19,23 @@ function mongoStatus(): { state: string; connected: boolean; readyState: number 
   };
 }
 
+// Simple liveness probe — always 200, no DB check
 router.get("/healthz", (_req, res) => {
-  const mongo = mongoStatus();
   res.status(200).json({
-    status: "ok",
-    mongo,
+    server: "ok",
     uptime: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
   });
 });
 
+// Full health check — 200 if healthy, 503 if DB is down
 router.get("/health", (_req, res) => {
   const mongo = mongoStatus();
   const httpStatus = mongo.connected ? 200 : 503;
   res.status(httpStatus).json({
-    status: mongo.connected ? "ok" : "degraded",
-    server: "running",
-    mongo,
+    server: "ok",
+    database: mongo.state,          // human-readable: "connected" | "disconnected" | "connecting" …
+    mongo,                          // full detail for debugging
     uptime: Math.floor(process.uptime()),
     environment: process.env["NODE_ENV"] ?? "development",
     timestamp: new Date().toISOString(),

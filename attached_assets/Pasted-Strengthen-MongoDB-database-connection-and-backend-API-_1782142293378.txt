@@ -1,0 +1,127 @@
+Strengthen MongoDB database connection and backend API reliability.
+
+Context:
+This is the DPS MUNSOC website backend connected to MongoDB. Sometimes MongoDB throws connection errors or fails to connect properly with Replit. I want the backend API and database connection to be much more reliable and production-ready.
+
+Important:
+Do not change the website design.
+Do not switch databases.
+Do not remove existing features.
+Do not hardcode MongoDB URI or secrets.
+Do not break registrations, contacts, admin dashboard, or export features.
+
+Main goal:
+Make the backend connect to MongoDB safely and reliably whenever the server starts, and keep the API stable even if MongoDB temporarily disconnects.
+
+Required changes:
+
+1. MongoDB Connection Initialization
+- Ensure MongoDB connects immediately when the backend/server starts.
+- Do not wait for the first registration/contact submission to trigger the database connection.
+- Create a dedicated database connection file/module if one does not already exist.
+- Reuse one shared MongoDB connection across the whole backend instead of creating new connections repeatedly.
+
+2. Connection Stability
+- Add proper Mongoose/MongoDB connection options:
+  - serverSelectionTimeoutMS
+  - socketTimeoutMS
+  - maxPoolSize
+  - retryWrites=true in the MongoDB URI if supported
+- Add connection event listeners for:
+  - connected
+  - disconnected
+  - error
+  - reconnected
+- Log clear messages for each state.
+
+3. Retry / Reconnect Handling
+- If the initial MongoDB connection fails, retry connection with a safe retry delay.
+- Do not crash the entire server immediately unless required environment variables are missing.
+- If MongoDB disconnects after the server has started, allow Mongoose/MongoDB driver to reconnect safely.
+- Prevent duplicate reconnection loops.
+
+4. Environment Variable Validation
+- Check all required Replit Secrets on startup:
+  - MONGODB_URI
+  - Any admin auth secrets/passwords currently used
+  - Any other required backend variables
+- If a required secret is missing, show a clear server-side error message.
+- Do not expose secret values in logs or frontend responses.
+
+5. API Reliability
+- Add safe error handling to all database routes:
+  - registrations
+  - contacts
+  - admin dashboard
+  - exports
+- If database is temporarily unavailable, return a clean JSON error like:
+  {
+    "success": false,
+    "message": "Database temporarily unavailable. Please try again shortly."
+  }
+- Do not let the frontend load forever.
+
+6. Health Check Route
+- Add a backend health check route:
+  GET /api/health
+- It should return:
+  - server status
+  - MongoDB connection status
+  - timestamp
+- Example:
+  {
+    "server": "ok",
+    "database": "connected",
+    "timestamp": "..."
+  }
+
+7. Empty Database Safety
+- Admin dashboard must work even if there are:
+  - 0 registrations
+  - 0 contact submissions
+- Show:
+  - "No registrations yet"
+  - "No contact submissions yet"
+- Do not crash, freeze, or show infinite loading.
+
+8. Export Safety
+- Export routes should safely handle:
+  - empty registration collections
+  - one event having no registrations
+  - database temporarily unavailable
+- If no data exists, export should either generate an empty Excel file with headers or show a clean message.
+
+9. Server Startup Order
+- Start the backend server only after attempting MongoDB initialization.
+- If MongoDB fails temporarily, the server may still run, but API routes must clearly report database unavailable.
+- Avoid silent failures.
+
+10. Replit Deployment Hardening
+- Ensure the project uses Replit Secrets/environment variables properly.
+- Do not use local-only .env assumptions unless already supported.
+- Add clear comments explaining which secrets must be added in Replit Secrets.
+- Ensure production/deployment mode uses the same secure environment variables.
+
+11. Logging
+- Add helpful backend logs:
+  - server started
+  - MongoDB connecting
+  - MongoDB connected
+  - MongoDB disconnected
+  - MongoDB error
+  - MongoDB reconnected
+- Logs should help debug the issue without exposing passwords or URI values.
+
+Expected result:
+The DPS MUNSOC backend should be much more stable. MongoDB should connect when the server starts, reconnect safely if temporarily disconnected, and all admin/database/API pages should handle errors or empty data cleanly instead of crashing or loading forever.
+
+Final check:
+After implementing, test:
+- Server starts with MongoDB connected
+- Server starts when MongoDB URI is missing and shows clear error
+- Admin dashboard works with 0 registrations
+- Registrations save correctly
+- Contacts save correctly
+- Export works
+- /api/health shows correct database status
+- No MongoDB URI or secrets are exposed anywhere
