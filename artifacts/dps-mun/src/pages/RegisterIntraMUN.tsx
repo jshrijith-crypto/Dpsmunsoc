@@ -444,6 +444,21 @@ export default function RegisterIntraMUN() {
                       {/* Committee Guide & Agendas accordion */}
                       <CommitteeGuide />
 
+                      {/* Matrix resource link */}
+                      <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.025]">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground uppercase shrink-0">
+                          Matrix:
+                        </span>
+                        <a
+                          href="https://docs.google.com/spreadsheets/d/1h5Jg4_hhvu8q-iKqVLbMmsIGLxoS0wvRod7Q7gJaBG0/edit?gid=161958450#gid=161958450"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium text-primary hover:text-primary/80 underline underline-offset-4 decoration-primary/40 hover:decoration-primary/70 transition-colors"
+                        >
+                          Matrix - IntraMUN '26
+                        </a>
+                      </div>
+
                       {/* Committee Preferences */}
                       <div className="border-t border-white/10 pt-8">
                         <h3 className="text-xs uppercase tracking-widest text-primary mb-2">Committee Preferences</h3>
