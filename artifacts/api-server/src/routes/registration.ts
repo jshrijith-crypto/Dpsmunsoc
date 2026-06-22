@@ -30,6 +30,7 @@ const IntraMUNBody = z.object({
   rollNumber: z.string().min(1).max(30),
   email: z.string().email(),
   phone: z.string().min(7).max(20),
+  munExperience: z.string().min(1).max(2000),
   committeePreferences: z.array(z.string()).min(1).max(8),
   portfolioPreferences: z.array(PortfolioPrefSchema).optional(),
 });
@@ -96,13 +97,13 @@ router.post("/register/forum/intramun", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Validation failed", details: parsed.error.errors.map((e) => e.message) });
     return;
   }
-  const { name, classSection, rollNumber, email, phone, committeePreferences, portfolioPreferences } = parsed.data;
+  const { name, classSection, rollNumber, email, phone, munExperience, committeePreferences, portfolioPreferences } = parsed.data;
   try {
     await connectMongoDB();
     const registration = new Registration({
       conference: "The Forum",
       event: "IntraMUN 2026",
-      name, email, phone, classSection, rollNumber, committeePreferences,
+      name, email, phone, classSection, rollNumber, munExperience, committeePreferences,
       ...(portfolioPreferences ? { portfolioPreferences } : {}),
     });
     const saved = await registration.save();

@@ -26,6 +26,7 @@ export interface IRegistration extends Document {
   classSection?: string;
   rollNumber?: string;
 
+  munExperience?: string;
   committeePreferences?: string[];
   portfolioPreferences?: IPortfolioPref[];
 
@@ -69,6 +70,7 @@ const RegistrationSchema = new Schema<IRegistration>(
     classSection: { type: String },
     rollNumber: { type: String },
 
+    munExperience: { type: String },
     committeePreferences: { type: [String] },
     portfolioPreferences: { type: [PortfolioPrefSchema] },
 

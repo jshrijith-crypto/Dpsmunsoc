@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ChevronLeft, CheckCircle2, Loader2, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage,
 } from "@/components/ui/form";
@@ -101,6 +102,7 @@ const formSchema = z.object({
   rollNumber: z.string().min(1, "Roll number is required").max(30),
   email: z.string().email("Invalid email address"),
   phone: z.string().min(7, "Phone must be at least 7 digits").max(20),
+  munExperience: z.string().min(1, "Previous MUN experience is required").max(2000),
   pref1: z.string().min(1, "Please select your 1st committee preference"),
   pref1p1: portReq(1), pref1p2: portReq(2), pref1p3: portReq(3),
   pref2: z.string().min(1, "Please select your 2nd committee preference"),
@@ -294,6 +296,7 @@ export default function RegisterIntraMUN() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "", classSection: "", rollNumber: "", email: "", phone: "",
+      munExperience: "",
       pref1: "", pref1p1: "", pref1p2: "", pref1p3: "",
       pref2: "", pref2p1: "", pref2p2: "", pref2p3: "",
       pref3: "", pref3p1: "", pref3p2: "", pref3p3: "",
@@ -323,6 +326,7 @@ export default function RegisterIntraMUN() {
           rollNumber: data.rollNumber,
           email: data.email,
           phone: data.phone,
+          munExperience: data.munExperience,
           committeePreferences,
           portfolioPreferences,
         }),
@@ -424,6 +428,24 @@ export default function RegisterIntraMUN() {
                             <FormItem>
                               <FormLabel className={labelClass}>Phone Number</FormLabel>
                               <FormControl><Input placeholder="+91 9876543210" className={inputClass} {...field} /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </div>
+
+                        <div className="mt-6">
+                          <FormField control={form.control} name="munExperience" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className={labelClass}>
+                                Previous MUN Experience (If any) <span className="text-destructive">*</span>
+                              </FormLabel>
+                              <FormControl>
+                                <Textarea
+                                  placeholder="Example: DPSMUN 2025 - Delegate, XYZMUN 2024 - Chairperson"
+                                  className="bg-black/20 border-white/10 min-h-[100px] resize-y"
+                                  {...field}
+                                />
+                              </FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />

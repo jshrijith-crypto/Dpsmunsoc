@@ -29,6 +29,7 @@ type Registration = {
   id: string; name: string; email: string; phone: string;
   college: string; classSection: string; rollNumber: string;
   conference: string; event: string; experienceLevel: string;
+  munExperience: string;
   committeePreferences: string[];
   portfolioPreferences: PortfolioPref[];
   synthesisFormat: string;
@@ -213,6 +214,10 @@ function RegistrationModal({
           {reg.rollNumber && <DetailRow label="Roll Number" value={reg.rollNumber} />}
           {!reg.classSection && reg.college && <DetailRow label="College" value={reg.college} />}
           {reg.experienceLevel && <DetailRow label="Experience Level" value={reg.experienceLevel} />}
+
+          {isIntraMUN && reg.munExperience && (
+            <DetailRow label="Previous MUN Experience" value={reg.munExperience} />
+          )}
 
           {isIntraMUN && reg.committeePreferences.length > 0 && (
             <>
