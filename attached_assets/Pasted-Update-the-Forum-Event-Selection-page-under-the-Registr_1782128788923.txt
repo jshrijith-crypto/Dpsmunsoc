@@ -1,0 +1,52 @@
+Update the Forum Event Selection page under the Registration section only.
+
+Do not change the event cards, event descriptions, registration buttons, routing, forms, database, admin page, navbar, backdrop, or any existing functionality.
+
+Current problem:
+The “Download Forum Brochure” button is placed inside the contact section at the bottom of the page, so most users may not notice it before choosing an event.
+
+Required changes:
+
+1. Move the “Download Forum Brochure” button from the bottom contact section to directly below the subtitle:
+   “Three distinct events, each designed to challenge a different discipline.”
+
+2. Place it above the three event cards.
+
+3. Design it as a slim premium information strip, not a large card.
+   Include:
+
+   * Small supporting text: “Explore all event details before registering.”
+   * Button text: “Download Forum Brochure”
+   * Keep the current brochure PDF link/functionality unchanged.
+
+4. Keep the strip visually subtle and elegant:
+
+   * Same black, gold, dark-marble DPS MUNSOC aesthetic
+   * Thin gold border or soft glass effect
+   * Compact vertical spacing
+   * Button should be visible but not louder than the Register Now buttons
+   * Responsive layout: stack neatly on mobile
+
+5. Keep the contact section at the bottom of the page, but remove the brochure button from it.
+
+6. Remove the small decorative gold horizontal dash currently appearing above:
+   “FOR ANY QUERIES, CONTACT THE BELOW PERSONNEL:”
+
+7. Keep the contact section otherwise unchanged:
+
+   * Heading remains exactly the same
+   * A Pratham Pai: +91 91086 68097
+   * Laksh M Porwal: +91 70907 57553
+   * Keep phone links clickable on mobile
+   * Preserve the clean glass panel and current premium styling
+
+8. Do not make the bottom contact section excessively tall. Reduce unnecessary empty vertical space while keeping it elegant and balanced.
+
+Testing:
+
+* Confirm brochure button appears before the event cards.
+* Confirm brochure still opens/downloads correctly.
+* Confirm bottom section has no decorative dash.
+* Confirm contact numbers remain clickable.
+* Check desktop and mobile preview.
+* Do not mark complete unless the page remains visually stable for 5 seconds after loading.

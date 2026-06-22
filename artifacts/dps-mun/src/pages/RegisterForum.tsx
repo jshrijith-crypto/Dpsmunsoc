@@ -86,6 +86,41 @@ export default function RegisterForum() {
           </p>
         </motion.div>
 
+        {/* Brochure strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10"
+        >
+          <div
+            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl px-6 py-4"
+            style={{
+              background: "rgba(0,0,0,0.18)",
+              backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
+              border: "1px solid rgba(212,175,55,0.18)",
+            }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-[3px] h-6 rounded-full flex-shrink-0" style={{ background: "rgba(212,175,55,0.6)" }} />
+              <p className="text-xs text-muted-foreground font-light">
+                Explore all event details before registering.
+              </p>
+            </div>
+            <a href="/forum-brochure.pdf" target="_blank" rel="noopener noreferrer" className="flex-shrink-0">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2 h-9 px-5 uppercase tracking-widest text-[10px] font-medium border-white/20 hover:border-primary/50 hover:text-primary transition-colors"
+              >
+                <Download className="w-3 h-3" />
+                Download Forum Brochure
+              </Button>
+            </a>
+          </div>
+        </motion.div>
+
         {/* Cards — full width, 3-col desktop / 2-col tablet / 1-col mobile */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {events.map((event, i) => (
@@ -196,14 +231,14 @@ export default function RegisterForum() {
           ))}
         </div>
 
-        {/* ── Contact & Brochure closing section ──────────────────────────── */}
+        {/* ── Contact closing section ──────────────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div
-            className="rounded-3xl px-8 py-10 md:px-12 md:py-12"
+            className="rounded-3xl px-8 py-7 md:px-12 md:py-8"
             style={{
               background: "rgba(0,0,0,0.22)",
               backdropFilter: "blur(14px)",
@@ -212,50 +247,29 @@ export default function RegisterForum() {
               boxShadow: "0 4px 24px rgba(0,0,0,0.20)",
             }}
           >
-            {/* Gold top divider */}
-            <div className="w-10 h-[2px] mb-8" style={{ background: "rgba(212,175,55,0.55)" }} />
-
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-              {/* Contacts */}
-              <div className="flex-1">
-                <p className="text-xs uppercase tracking-widest text-primary/70 font-medium mb-5">
-                  For any queries, contact the below personnel:
-                </p>
-                <div className="space-y-4">
-                  {CONTACTS.map((c) => (
-                    <div key={c.name} className="flex items-center gap-3">
-                      <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ background: "rgba(212,175,55,0.10)", border: "1px solid rgba(212,175,55,0.20)" }}
-                      >
-                        <Phone className="w-3.5 h-3.5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium leading-tight">{c.name}</p>
-                        <a
-                          href={`tel:${c.tel}`}
-                          className="text-sm text-muted-foreground hover:text-primary transition-colors font-light"
-                        >
-                          {c.phone}
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Brochure button */}
-              <div className="flex-shrink-0 flex items-center md:items-end">
-                <a href="/forum-brochure.pdf" target="_blank" rel="noopener noreferrer">
-                  <Button
-                    variant="outline"
-                    className="gap-2 h-11 px-6 uppercase tracking-widest text-xs font-medium border-white/20 hover:border-primary/50 hover:text-primary transition-colors"
+            <p className="text-xs uppercase tracking-widest text-primary/70 font-medium mb-5">
+              For any queries, contact the below personnel:
+            </p>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-10 gap-y-4">
+              {CONTACTS.map((c) => (
+                <div key={c.name} className="flex items-center gap-3">
+                  <div
+                    className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+                    style={{ background: "rgba(212,175,55,0.10)", border: "1px solid rgba(212,175,55,0.20)" }}
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    Download Forum Brochure
-                  </Button>
-                </a>
-              </div>
+                    <Phone className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium leading-tight">{c.name}</p>
+                    <a
+                      href={`tel:${c.tel}`}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors font-light"
+                    >
+                      {c.phone}
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </motion.div>
