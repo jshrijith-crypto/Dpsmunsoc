@@ -724,7 +724,6 @@ export default function Admin() {
     r.event === "Future MUN" || r.event === "future-mun"
   );
 
-  const showExport = activeTab !== "overview";
   const isLoadingAny = loading || loadingContacts;
 
   const tabDef: [string, string, number | null][] = [
@@ -760,18 +759,16 @@ export default function Admin() {
                 <RefreshCw className={`w-4 h-4 ${isLoadingAny ? "animate-spin" : ""}`} />
                 Refresh
               </Button>
-              {showExport && (
-                <Button
-                  className="gap-2 uppercase tracking-wide font-medium h-9"
-                  onClick={() => void handleExport()}
-                  disabled={exporting}
-                >
-                  {exporting
-                    ? <Loader2 className="w-4 h-4 animate-spin" />
-                    : <Download className="w-4 h-4" />}
-                  Export
-                </Button>
-              )}
+              <Button
+                className="gap-2 uppercase tracking-wide font-medium h-9"
+                onClick={() => void handleExport()}
+                disabled={exporting}
+              >
+                {exporting
+                  ? <Loader2 className="w-4 h-4 animate-spin" />
+                  : <Download className="w-4 h-4" />}
+                {activeTab === "contacts" ? "Export Contacts" : "Export Registrations"}
+              </Button>
               <Button
                 variant="outline"
                 className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300 gap-2 h-9"
