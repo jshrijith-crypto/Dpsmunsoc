@@ -1,0 +1,212 @@
+Upgrade the Admin Dashboard registration management experience.
+
+Important:
+
+* Do not change the public website.
+* Do not change registration forms.
+* Do not change MongoDB connection logic.
+* Do not change admin authentication.
+* Do not remove existing data.
+* Maintain backward compatibility with existing records.
+* Preserve the current DPS MUNSOC dark theme, premium styling, and gold accents.
+
+Goal:
+Transform the registrations section into a structured event-specific management dashboard that is easy to review during delegate allocations.
+
+ADMIN DASHBOARD OVERVIEW
+
+At the top of the dashboard, add summary statistics cards:
+
+* Total Registrations
+* IntraMUN Registrations
+* Synthesis Registrations
+* Policy X Registrations
+* Contact Form Submissions
+
+Use the existing dashboard aesthetic.
+
+REGISTRATION MANAGEMENT SECTION
+
+Replace any raw JSON view, cluttered layout, or generic table view with clean expandable registration cards.
+
+Add filter tabs:
+
+* All Registrations
+* IntraMUN
+* Synthesis
+* Policy X
+
+Optional:
+Add a search box to search by:
+
+* Name
+* Register Number
+* Email ID
+
+REGISTRATION CARD STRUCTURE
+
+Each registration should appear as a compact summary card.
+
+Card header should display:
+
+Event Name
+Registrant Name (or both names for Policy X)
+Submission Date/Time (if stored)
+
+Clicking the card expands full details.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+INTRAMUN REGISTRATIONS
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Display:
+
+Personal Information
+
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+* Previous MUN Experience (If any)
+
+Committee Preferences
+
+1st Preference
+
+* Committee
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+2nd Preference
+
+* Committee
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+3rd Preference
+
+* Committee
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+Display preferences in a structured readable layout.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+SYNTHESIS REGISTRATIONS
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Display:
+
+Personal Information
+
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+
+Format Selection
+
+* Selected Format
+
+Display format clearly:
+
+* Devil's Advocate: The Heretic's Defense
+  or
+* Ethical Gauntlet
+
+━━━━━━━━━━━━━━━━━━━━━━━
+POLICY X REGISTRATIONS
+━━━━━━━━━━━━━━━━━━━━━━━
+
+Display:
+
+Participant 1
+
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+
+Participant 2
+
+* Full Name
+* Class & Section
+* Register Number
+* College Email ID
+* Phone Number
+
+Institution Preferences
+
+* Institution Preference 1
+* Institution Preference 2
+
+Display both participants side-by-side on desktop if space permits.
+Stack vertically on mobile.
+
+EMPTY STATE HANDLING
+
+If there are no registrations:
+
+Display:
+"No registrations yet"
+
+Do not crash.
+Do not show loading forever.
+Do not show database errors.
+
+If there are no contact submissions:
+
+Display:
+"No contact submissions yet"
+
+DATABASE VALIDATION
+
+Verify that all registration fields are currently being saved correctly.
+
+IntraMUN:
+
+* Personal Information
+* Previous MUN Experience
+* All 3 committee preferences
+* All 9 portfolio preferences
+
+Synthesis:
+
+* Personal Information
+* Format Selection
+
+Policy X:
+
+* Participant 1 details
+* Participant 2 details
+* Institution Preference 1
+* Institution Preference 2
+
+If any field is not currently being stored, update the backend and schema to save it.
+
+Do not break existing records.
+
+TESTING REQUIREMENTS
+
+Create one test registration for:
+
+* IntraMUN
+* Synthesis
+* Policy X
+
+Verify:
+
+1. Each registration appears under the correct event.
+2. IntraMUN displays all committee and portfolio preferences.
+3. Synthesis displays selected format.
+4. Policy X displays both participants and both institution preferences.
+5. Empty-state messages still work.
+6. Dashboard remains responsive on mobile and desktop.
+
+Do not mark complete unless all three registration types display cleanly and are easy to review for allocation purposes.

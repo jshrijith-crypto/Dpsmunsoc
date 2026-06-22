@@ -1,8 +1,8 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Download, Users, RefreshCw, Loader2, LogOut,
-  MessageSquare, Search, ArrowUpDown,
+  MessageSquare, Search, ArrowUpDown, ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,7 +50,7 @@ type SortOrder = "asc" | "desc";
 // ── Constants & helpers ────────────────────────────────────────────────────────
 
 const FORMAT_LABELS: Record<string, string> = {
-  "devils-advocate": "Devil's Advocate",
+  "devils-advocate": "Devil's Advocate: The Heretic's Defense",
   "ethical-gauntlet": "Ethical Gauntlet",
   "both": "Both",
 };
@@ -67,8 +67,10 @@ function filterRegs(regs: Registration[], search: string, sort: SortOrder) {
   const filtered = q
     ? regs.filter(r =>
         r.name.toLowerCase().includes(q) ||
+        (r.rollNumber ?? "").toLowerCase().includes(q) ||
         r.email.toLowerCase().includes(q) ||
-        r.phone.includes(q)
+        (r.participant2?.name ?? "").toLowerCase().includes(q) ||
+        (r.participant2?.rollNumber ?? "").toLowerCase().includes(q)
       )
     : regs;
   return sort === "desc" ? [...filtered].reverse() : filtered;
@@ -117,7 +119,7 @@ function SearchSortBar({
       <div className="relative flex-1">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
         <Input
-          placeholder="Search by name, email, or phone…"
+          placeholder="Search by name, register number, or email…"
           value={search}
           onChange={(e) => onSearch(e.target.value)}
           className="pl-9 bg-black/20 border-white/10 h-10"
@@ -137,7 +139,7 @@ function SearchSortBar({
   );
 }
 
-// ── Table scaffold ─────────────────────────────────────────────────────────────
+// ── Table scaffold (used for Overview and Contacts) ────────────────────────────
 
 const thCls = "px-4 py-3.5 text-left text-xs font-medium uppercase tracking-widest text-muted-foreground whitespace-nowrap";
 const tdCls = "px-4 py-3.5 text-sm";
@@ -160,17 +162,313 @@ function TableShell({ headers, children }: { headers: string[]; children: React.
   );
 }
 
-// ── Detail modal helpers ───────────────────────────────────────────────────────
+// ── Detail row (used inside expanded cards) ────────────────────────────────────
 
 function DetailRow({ label, value }: { label: string; value?: string | null }) {
   if (!value) return null;
   return (
-    <div className="grid grid-cols-[130px_1fr] gap-3 py-2.5 border-b border-white/[0.06] last:border-0">
-      <span className="text-xs uppercase tracking-widest text-muted-foreground leading-5 pt-px">{label}</span>
+    <div className="grid grid-cols-[140px_1fr] gap-3 py-2 border-b border-white/[0.05] last:border-0">
+      <span className="text-[11px] uppercase tracking-widest text-muted-foreground leading-5 pt-px">{label}</span>
       <span className="text-sm text-foreground break-words">{value}</span>
     </div>
   );
 }
+
+function SectionHeader({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="text-[10px] uppercase tracking-widest text-primary font-medium mb-3 mt-1">{children}</div>
+  );
+}
+
+// ── Inline expanded content for each event type ────────────────────────────────
+
+function IntraMUNDetails({ reg }: { reg: Registration }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <SectionHeader>Personal Information</SectionHeader>
+        <DetailRow label="Full Name" value={reg.name} />
+        <DetailRow label="Class & Section" value={reg.classSection} />
+        <DetailRow label="Register Number" value={reg.rollNumber} />
+        <DetailRow label="College Email" value={reg.email} />
+        <DetailRow label="Phone" value={reg.phone} />
+        {reg.munExperience && (
+          <div className="py-2 border-b border-white/[0.05]">
+            <div className="grid grid-cols-[140px_1fr] gap-3">
+              <span className="text-[11px] uppercase tracking-widest text-muted-foreground leading-5 pt-px">MUN Experience</span>
+              <span className="text-sm text-foreground/85 leading-relaxed whitespace-pre-wrap">{reg.munExperience}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {reg.portfolioPreferences && reg.portfolioPreferences.length > 0 ? (
+        <div>
+          <SectionHeader>Committee Preferences</SectionHeader>
+          <div className="space-y-3">
+            {reg.portfolioPreferences.map((pp, i) => (
+              <div key={i} className="rounded-xl p-4" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                <div className="text-[10px] uppercase tracking-widest font-medium mb-3" style={{ color: "rgb(212,175,55)" }}>
+                  {["1st", "2nd", "3rd"][i] ?? `#${i + 1}`} Preference — {pp.committee}
+                </div>
+                <div className="space-y-1.5">
+                  {(pp.portfolios ?? []).map((p, j) => (
+                    <div key={j} className="flex items-center gap-2.5 text-sm">
+                      <span className="text-primary/40 text-xs font-mono tabular-nums w-4 shrink-0">{j + 1}.</span>
+                      <span className="text-foreground/80">{p || "—"}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : reg.committeePreferences && reg.committeePreferences.length > 0 ? (
+        <div>
+          <SectionHeader>Committee Preferences</SectionHeader>
+          {reg.committeePreferences.map((c, i) => (
+            <DetailRow key={i} label={`${["1st", "2nd", "3rd"][i] ?? `#${i + 1}`} Preference`} value={c} />
+          ))}
+        </div>
+      ) : null}
+
+      <div className="pt-1 border-t border-white/[0.05]">
+        <DetailRow label="Reference ID" value={reg.id} />
+        <DetailRow label="Submitted" value={fmtDate(reg.submittedAt)} />
+      </div>
+    </div>
+  );
+}
+
+function SynthesisDetails({ reg }: { reg: Registration }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <SectionHeader>Personal Information</SectionHeader>
+        <DetailRow label="Full Name" value={reg.name} />
+        <DetailRow label="Class & Section" value={reg.classSection} />
+        <DetailRow label="Register Number" value={reg.rollNumber} />
+        <DetailRow label="College Email" value={reg.email} />
+        <DetailRow label="Phone" value={reg.phone} />
+      </div>
+
+      <div>
+        <SectionHeader>Format Selection</SectionHeader>
+        <div className="px-4 py-3 rounded-xl text-sm font-medium"
+          style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.14)", color: "rgb(212,175,55)" }}>
+          {FORMAT_LABELS[reg.synthesisFormat] ?? reg.synthesisFormat ?? "—"}
+        </div>
+      </div>
+
+      {reg.teammate && (
+        <div>
+          <SectionHeader>Teammate</SectionHeader>
+          <div className="rounded-xl p-4" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
+            <DetailRow label="Full Name" value={reg.teammate.name} />
+            <DetailRow label="Class & Section" value={reg.teammate.classSection} />
+            <DetailRow label="Register Number" value={reg.teammate.rollNumber} />
+            <DetailRow label="College Email" value={reg.teammate.email} />
+            <DetailRow label="Phone" value={reg.teammate.phone} />
+          </div>
+        </div>
+      )}
+
+      <div className="pt-1 border-t border-white/[0.05]">
+        <DetailRow label="Reference ID" value={reg.id} />
+        <DetailRow label="Submitted" value={fmtDate(reg.submittedAt)} />
+      </div>
+    </div>
+  );
+}
+
+function PolicyXDetails({ reg }: { reg: Registration }) {
+  const p2 = reg.participant2;
+  const inst1 = reg.institutionPreference1 || reg.institutionPreference || "";
+  const inst2 = reg.institutionPreference2 || "";
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <SectionHeader>Participants</SectionHeader>
+        <div className="grid md:grid-cols-2 gap-4">
+          {/* Participant 1 */}
+          <div className="rounded-xl p-4" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
+            <div className="text-[10px] uppercase tracking-widest font-medium mb-3" style={{ color: "rgb(212,175,55)" }}>Participant 1</div>
+            <DetailRow label="Full Name" value={reg.name} />
+            <DetailRow label="Class & Section" value={reg.classSection} />
+            <DetailRow label="Register Number" value={reg.rollNumber} />
+            <DetailRow label="College Email" value={reg.email} />
+            <DetailRow label="Phone" value={reg.phone} />
+          </div>
+          {/* Participant 2 */}
+          {p2 && (
+            <div className="rounded-xl p-4" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="text-[10px] uppercase tracking-widest font-medium mb-3" style={{ color: "rgb(212,175,55)" }}>Participant 2</div>
+              <DetailRow label="Full Name" value={p2.name} />
+              <DetailRow label="Class & Section" value={p2.classSection} />
+              <DetailRow label="Register Number" value={p2.rollNumber} />
+              <DetailRow label="College Email" value={p2.email} />
+              <DetailRow label="Phone" value={p2.phone} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {(inst1 || inst2) && (
+        <div>
+          <SectionHeader>Institution Preferences</SectionHeader>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {inst1 && (
+              <div className="rounded-xl px-4 py-3" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">1st Preference</div>
+                <div className="text-sm font-medium">{inst1}</div>
+              </div>
+            )}
+            {inst2 && (
+              <div className="rounded-xl px-4 py-3" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">2nd Preference</div>
+                <div className="text-sm font-medium">{inst2}</div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="pt-1 border-t border-white/[0.05]">
+        <DetailRow label="Reference ID" value={reg.id} />
+        <DetailRow label="Submitted" value={fmtDate(reg.submittedAt)} />
+      </div>
+    </div>
+  );
+}
+
+// ── Expandable Registration Card ───────────────────────────────────────────────
+
+function RegCard({
+  reg,
+  index,
+  expanded,
+  onToggle,
+}: {
+  reg: Registration;
+  index: number;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const isPolicyX = reg.event === "Policy X 2026";
+  const isSynthesis = reg.event === "Synthesis 2026";
+  const isIntraMUN = reg.event === "IntraMUN 2026";
+
+  const subtitle = isPolicyX && reg.participant2
+    ? `${reg.name}  ·  ${reg.participant2.name}`
+    : reg.name;
+
+  return (
+    <div
+      className="rounded-2xl overflow-hidden transition-all"
+      style={{
+        background: expanded ? "rgba(212,175,55,0.03)" : "rgba(255,255,255,0.015)",
+        border: expanded
+          ? "1px solid rgba(212,175,55,0.18)"
+          : "1px solid rgba(255,255,255,0.07)",
+      }}
+    >
+      {/* Card header — always visible, click to toggle */}
+      <button
+        type="button"
+        onClick={onToggle}
+        className="w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-white/[0.02] transition-colors"
+      >
+        <span className="text-muted-foreground/40 text-xs font-mono tabular-nums w-6 shrink-0 text-right">
+          {index + 1}
+        </span>
+
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span
+              className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium shrink-0"
+              style={{ background: "rgba(212,175,55,0.08)", color: "rgb(212,175,55)", border: "1px solid rgba(212,175,55,0.16)" }}
+            >
+              {reg.event}
+            </span>
+          </div>
+          <div className="text-sm font-medium text-foreground truncate">{subtitle}</div>
+          {reg.rollNumber && (
+            <div className="text-xs text-muted-foreground/60 mt-0.5 font-mono">{reg.rollNumber}</div>
+          )}
+        </div>
+
+        <div className="text-xs text-muted-foreground/50 whitespace-nowrap shrink-0 hidden sm:block">
+          {fmtDate(reg.submittedAt)}
+        </div>
+
+        <ChevronDown
+          className={`w-4 h-4 text-muted-foreground/50 shrink-0 transition-transform duration-250 ${expanded ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {/* Expandable body */}
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            key="body"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            style={{ overflow: "hidden" }}
+          >
+            <div className="px-5 pb-6 pt-2 border-t border-white/[0.06]">
+              {/* Mobile date */}
+              <div className="text-xs text-muted-foreground/50 mb-4 sm:hidden">
+                {fmtDate(reg.submittedAt)}
+              </div>
+              {isIntraMUN && <IntraMUNDetails reg={reg} />}
+              {isSynthesis && <SynthesisDetails reg={reg} />}
+              {isPolicyX && <PolicyXDetails reg={reg} />}
+              {!isIntraMUN && !isSynthesis && !isPolicyX && (
+                <div className="space-y-1">
+                  <DetailRow label="Name" value={reg.name} />
+                  <DetailRow label="Email" value={reg.email} />
+                  <DetailRow label="Phone" value={reg.phone} />
+                  <DetailRow label="Class & Section" value={reg.classSection} />
+                  <DetailRow label="College" value={reg.college} />
+                  <DetailRow label="Submitted" value={fmtDate(reg.submittedAt)} />
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ── Expandable card list ───────────────────────────────────────────────────────
+
+function RegCardList({ regs, emptyMessage }: { regs: Registration[]; emptyMessage: string }) {
+  const [expandedId, setExpandedId] = React.useState<string | null>(null);
+
+  if (regs.length === 0) {
+    return <EmptyState icon={Users} message={emptyMessage} />;
+  }
+
+  return (
+    <div className="space-y-2">
+      {regs.map((reg, i) => (
+        <RegCard
+          key={reg.id}
+          reg={reg}
+          index={i}
+          expanded={expandedId === reg.id}
+          onToggle={() => setExpandedId(expandedId === reg.id ? null : reg.id)}
+        />
+      ))}
+    </div>
+  );
+}
+
+// ── Detail modal (for Overview tab quick-view) ─────────────────────────────────
 
 function ParticipantBlock({ title, p }: { title: string; p: Participant }) {
   return (
@@ -213,58 +511,49 @@ function RegistrationModal({
           <DetailRow label="Email" value={reg.email} />
           <DetailRow label="Phone" value={reg.phone} />
           {reg.classSection && <DetailRow label="Class & Section" value={reg.classSection} />}
-          {reg.rollNumber && <DetailRow label="Roll Number" value={reg.rollNumber} />}
+          {reg.rollNumber && <DetailRow label="Register Number" value={reg.rollNumber} />}
           {!reg.classSection && reg.college && <DetailRow label="College" value={reg.college} />}
-          {reg.experienceLevel && <DetailRow label="Experience Level" value={reg.experienceLevel} />}
 
           {isIntraMUN && reg.munExperience && (
-            <DetailRow label="Previous MUN Experience" value={reg.munExperience} />
+            <div className="py-2.5 border-b border-white/[0.06]">
+              <div className="grid grid-cols-[140px_1fr] gap-3">
+                <span className="text-[11px] uppercase tracking-widest text-muted-foreground leading-5 pt-px">MUN Experience</span>
+                <span className="text-sm">{reg.munExperience}</span>
+              </div>
+            </div>
           )}
 
-          {isIntraMUN && reg.committeePreferences.length > 0 && (
+          {isIntraMUN && reg.portfolioPreferences && reg.portfolioPreferences.length > 0 && (
             <>
-              {reg.portfolioPreferences && reg.portfolioPreferences.length > 0
-                ? reg.portfolioPreferences.map((pp, i) => (
-                  <div key={i} className="py-2.5 border-b border-white/[0.06] last:border-0">
-                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
-                      {["1st", "2nd", "3rd"][i] ?? `#${i + 1}`} Preference — {pp.committee}
-                    </div>
-                    <div className="space-y-1 pl-1">
-                      {(pp.portfolios ?? []).map((p, j) => (
-                        <div key={j} className="flex items-center gap-2 text-sm">
-                          <span className="text-primary/50 text-xs font-mono">{j + 1}.</span>
-                          <span className="text-foreground/80">{p || "—"}</span>
-                        </div>
-                      ))}
-                    </div>
+              {reg.portfolioPreferences.map((pp, i) => (
+                <div key={i} className="py-2.5 border-b border-white/[0.06] last:border-0">
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                    {["1st", "2nd", "3rd"][i] ?? `#${i + 1}`} Preference — {pp.committee}
                   </div>
-                ))
-                : (
-                  <>
-                    <DetailRow label="1st Preference" value={reg.committeePreferences[0]} />
-                    <DetailRow label="2nd Preference" value={reg.committeePreferences[1] ?? null} />
-                    <DetailRow label="3rd Preference" value={reg.committeePreferences[2] ?? null} />
-                  </>
-                )}
+                  <div className="space-y-1 pl-1">
+                    {(pp.portfolios ?? []).map((p, j) => (
+                      <div key={j} className="flex items-center gap-2 text-sm">
+                        <span className="text-primary/50 text-xs font-mono">{j + 1}.</span>
+                        <span className="text-foreground/80">{p || "—"}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </>
           )}
 
           {isSynthesis && (
             <>
-              <DetailRow
-                label="Format"
-                value={FORMAT_LABELS[reg.synthesisFormat] ?? reg.synthesisFormat}
-              />
+              <DetailRow label="Format" value={FORMAT_LABELS[reg.synthesisFormat] ?? reg.synthesisFormat} />
               {reg.teammate && <ParticipantBlock title="Teammate" p={reg.teammate} />}
             </>
           )}
 
           {isPolicyX && (
             <>
-              {reg.institutionPreference1
-                ? <><DetailRow label="Institution Preference 1" value={reg.institutionPreference1} /><DetailRow label="Institution Preference 2" value={reg.institutionPreference2} /></>
-                : <DetailRow label="Institution" value={reg.institutionPreference} />
-              }
+              <DetailRow label="Institution Pref 1" value={reg.institutionPreference1 || reg.institutionPreference} />
+              <DetailRow label="Institution Pref 2" value={reg.institutionPreference2} />
               {reg.participant2 && <ParticipantBlock title="Participant 2" p={reg.participant2} />}
             </>
           )}
@@ -515,14 +804,13 @@ export default function Admin() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-10"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10"
         >
           <StatCard label="Total Registrations" value={registrations.length} />
-          <StatCard label="IntraMUN 2026" value={intraMUN.length} />
-          <StatCard label="Synthesis 2026" value={synthesis.length} />
-          <StatCard label="Policy X 2026" value={policyX.length} />
-          <StatCard label="Future MUN" value={futureMUN.length} />
-          <StatCard label="Contact Messages" value={contacts.length} />
+          <StatCard label="IntraMUN" value={intraMUN.length} />
+          <StatCard label="Synthesis" value={synthesis.length} />
+          <StatCard label="Policy X" value={policyX.length} />
+          <StatCard label="Contact Submissions" value={contacts.length} />
         </motion.div>
 
         {/* Tabs */}
@@ -604,125 +892,80 @@ export default function Admin() {
 
             {/* ── INTRAMUN ── */}
             <TabsContent value="intramun">
-              <SearchSortBar search={intraMUNSearch} onSearch={setIntraMUNSearch} sort={intraMUNSort} onSort={setIntraMUNSort} />
+              <SearchSortBar
+                search={intraMUNSearch} onSearch={setIntraMUNSearch}
+                sort={intraMUNSort} onSort={setIntraMUNSort}
+              />
               {loading ? (
                 <div className="flex justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
-              ) : (() => {
-                const rows = filterRegs(intraMUN, intraMUNSearch, intraMUNSort);
-                return rows.length === 0
-                  ? <EmptyState icon={Users} message="No IntraMUN registrations yet." />
-                  : (
-                    <TableShell headers={["#", "Name", "Class & Section", "Roll No.", "Email", "Phone", "Committees", "Submitted"]}>
-                      {rows.map((r, i) => (
-                        <tr key={r.id} className={trCls} onClick={() => setSelectedReg(r)}>
-                          <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
-                          <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.classSection || "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground tabular-nums`}>{r.rollNumber || "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground`}>{r.email}</td>
-                          <td className={`${tdCls} text-muted-foreground tabular-nums whitespace-nowrap`}>{r.phone}</td>
-                          <td className={`${tdCls} text-muted-foreground text-xs whitespace-nowrap`}>
-                            {r.committeePreferences.slice(0, 3).join(" › ") || "—"}
-                          </td>
-                          <td className={`${tdCls} text-muted-foreground/60 text-xs whitespace-nowrap`}>{fmtDate(r.submittedAt)}</td>
-                        </tr>
-                      ))}
-                    </TableShell>
-                  );
-              })()}
+              ) : (
+                <RegCardList
+                  regs={filterRegs(intraMUN, intraMUNSearch, intraMUNSort)}
+                  emptyMessage={intraMUNSearch ? "No registrations match your search." : "No IntraMUN registrations yet."}
+                />
+              )}
             </TabsContent>
 
             {/* ── SYNTHESIS ── */}
             <TabsContent value="synthesis">
-              <SearchSortBar search={synthesisSearch} onSearch={setSynthesisSearch} sort={synthesisSort} onSort={setSynthesisSort} />
+              <SearchSortBar
+                search={synthesisSearch} onSearch={setSynthesisSearch}
+                sort={synthesisSort} onSort={setSynthesisSort}
+              />
               {loading ? (
                 <div className="flex justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
-              ) : (() => {
-                const rows = filterRegs(synthesis, synthesisSearch, synthesisSort);
-                return rows.length === 0
-                  ? <EmptyState icon={Users} message="No Synthesis registrations yet." />
-                  : (
-                    <TableShell headers={["#", "Name", "Format", "Teammate", "Email", "Phone", "Submitted"]}>
-                      {rows.map((r, i) => (
-                        <tr key={r.id} className={trCls} onClick={() => setSelectedReg(r)}>
-                          <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
-                          <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>
-                            {FORMAT_LABELS[r.synthesisFormat] ?? r.synthesisFormat ?? "—"}
-                          </td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.teammate?.name ?? "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground`}>{r.email}</td>
-                          <td className={`${tdCls} text-muted-foreground tabular-nums whitespace-nowrap`}>{r.phone}</td>
-                          <td className={`${tdCls} text-muted-foreground/60 text-xs whitespace-nowrap`}>{fmtDate(r.submittedAt)}</td>
-                        </tr>
-                      ))}
-                    </TableShell>
-                  );
-              })()}
+              ) : (
+                <RegCardList
+                  regs={filterRegs(synthesis, synthesisSearch, synthesisSort)}
+                  emptyMessage={synthesisSearch ? "No registrations match your search." : "No Synthesis registrations yet."}
+                />
+              )}
             </TabsContent>
 
             {/* ── POLICY X ── */}
             <TabsContent value="policyx">
-              <SearchSortBar search={policyXSearch} onSearch={setPolicyXSearch} sort={policyXSort} onSort={setPolicyXSort} />
+              <SearchSortBar
+                search={policyXSearch} onSearch={setPolicyXSearch}
+                sort={policyXSort} onSort={setPolicyXSort}
+              />
               {loading ? (
                 <div className="flex justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
-              ) : (() => {
-                const rows = filterRegs(policyX, policyXSearch, policyXSort);
-                return rows.length === 0
-                  ? <EmptyState icon={Users} message="No Policy X registrations yet." />
-                  : (
-                    <TableShell headers={["#", "Participant 1", "Participant 2", "Institution", "Email", "Phone", "Submitted"]}>
-                      {rows.map((r, i) => (
-                        <tr key={r.id} className={trCls} onClick={() => setSelectedReg(r)}>
-                          <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
-                          <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.participant2?.name ?? "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.institutionPreference1 ? `${r.institutionPreference1} / ${r.institutionPreference2}` : r.institutionPreference || "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground`}>{r.email}</td>
-                          <td className={`${tdCls} text-muted-foreground tabular-nums whitespace-nowrap`}>{r.phone}</td>
-                          <td className={`${tdCls} text-muted-foreground/60 text-xs whitespace-nowrap`}>{fmtDate(r.submittedAt)}</td>
-                        </tr>
-                      ))}
-                    </TableShell>
-                  );
-              })()}
+              ) : (
+                <RegCardList
+                  regs={filterRegs(policyX, policyXSearch, policyXSort)}
+                  emptyMessage={policyXSearch ? "No registrations match your search." : "No Policy X registrations yet."}
+                />
+              )}
             </TabsContent>
 
             {/* ── FUTURE MUN ── */}
             <TabsContent value="futuremun">
-              <SearchSortBar search={futureMUNSearch} onSearch={setFutureMUNSearch} sort={futureMUNSort} onSort={setFutureMUNSort} />
+              <SearchSortBar
+                search={futureMUNSearch} onSearch={setFutureMUNSearch}
+                sort={futureMUNSort} onSort={setFutureMUNSort}
+              />
               {loading ? (
                 <div className="flex justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
-              ) : (() => {
-                const rows = filterRegs(futureMUN, futureMUNSearch, futureMUNSort);
-                return rows.length === 0
-                  ? <EmptyState icon={Users} message="No Future MUN registrations yet." />
-                  : (
-                    <TableShell headers={["#", "Name", "Email", "Phone", "Class & Section", "Submitted"]}>
-                      {rows.map((r, i) => (
-                        <tr key={r.id} className={trCls} onClick={() => setSelectedReg(r)}>
-                          <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
-                          <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
-                          <td className={`${tdCls} text-muted-foreground`}>{r.email}</td>
-                          <td className={`${tdCls} text-muted-foreground tabular-nums whitespace-nowrap`}>{r.phone}</td>
-                          <td className={`${tdCls} text-muted-foreground whitespace-nowrap`}>{r.classSection || r.college || "—"}</td>
-                          <td className={`${tdCls} text-muted-foreground/60 text-xs whitespace-nowrap`}>{fmtDate(r.submittedAt)}</td>
-                        </tr>
-                      ))}
-                    </TableShell>
-                  );
-              })()}
+              ) : (
+                <RegCardList
+                  regs={filterRegs(futureMUN, futureMUNSearch, futureMUNSort)}
+                  emptyMessage={futureMUNSearch ? "No registrations match your search." : "No Future MUN registrations yet."}
+                />
+              )}
             </TabsContent>
 
             {/* ── CONTACTS ── */}
             <TabsContent value="contacts">
-              <SearchSortBar search={contactSearch} onSearch={setContactSearch} sort={contactSort} onSort={setContactSort} />
+              <SearchSortBar
+                search={contactSearch} onSearch={setContactSearch}
+                sort={contactSort} onSort={setContactSort}
+              />
               {loadingContacts ? (
                 <div className="flex justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
               ) : (() => {
                 const rows = filterContacts(contacts, contactSearch, contactSort);
                 return rows.length === 0
-                  ? <EmptyState icon={MessageSquare} message="No contact submissions yet." />
+                  ? <EmptyState icon={MessageSquare} message={contactSearch ? "No submissions match your search." : "No contact submissions yet."} />
                   : (
                     <TableShell headers={["#", "Name", "Email", "Message", "Submitted"]}>
                       {rows.map((c, i) => (
@@ -743,7 +986,7 @@ export default function Admin() {
         </motion.div>
       </div>
 
-      {/* Modals */}
+      {/* Modals (Overview tab only) */}
       <RegistrationModal
         reg={selectedReg}
         open={selectedReg !== null}
