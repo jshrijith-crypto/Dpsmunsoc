@@ -527,7 +527,7 @@ export default function Admin() {
                   <EmptyState icon={Users} message="No registrations yet." />
                 ) : (
                   <TableShell headers={["#", "Name", "Email", "Event", "Submitted"]}>
-                    {[...registrations].reverse().slice(0, 10).map((r, i) => (
+                    {registrations.slice(0, 10).map((r, i) => (
                       <tr key={r.id} className={trCls} onClick={() => setSelectedReg(r)}>
                         <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
                         <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
