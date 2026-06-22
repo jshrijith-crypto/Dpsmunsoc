@@ -214,7 +214,7 @@ export default function RegisterSynthesis() {
                           )} />
                           <FormField control={form.control} name="rollNumber" render={({ field }) => (
                             <FormItem><FormLabel className={labelClass}>Register Number</FormLabel>
-                              <FormControl><Input placeholder="2412345" className={inputClass} {...field} /></FormControl>
+                              <FormControl><Input placeholder="2412467" className={inputClass} {...field} /></FormControl>
                               <FormMessage /></FormItem>
                           )} />
                           <FormField control={form.control} name="email" render={({ field }) => (
@@ -274,7 +274,7 @@ export default function RegisterSynthesis() {
                             )} />
                             <FormField control={form.control} name="teammate.rollNumber" render={({ field }) => (
                               <FormItem><FormLabel className={labelClass}>Register Number</FormLabel>
-                                <FormControl><Input placeholder="2412346" className={inputClass} {...field} /></FormControl>
+                                <FormControl><Input placeholder="2412467" className={inputClass} {...field} /></FormControl>
                                 <FormMessage /></FormItem>
                             )} />
                             <FormField control={form.control} name="teammate.email" render={({ field }) => (

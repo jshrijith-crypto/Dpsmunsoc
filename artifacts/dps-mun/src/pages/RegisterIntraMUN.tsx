@@ -402,7 +402,7 @@ export default function RegisterIntraMUN() {
                           <FormField control={form.control} name="rollNumber" render={({ field }) => (
                             <FormItem>
                               <FormLabel className={labelClass}>Register Number</FormLabel>
-                              <FormControl><Input placeholder="2412345" className={inputClass} {...field} /></FormControl>
+                              <FormControl><Input placeholder="2412467" className={inputClass} {...field} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
