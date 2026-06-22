@@ -176,7 +176,7 @@ export default function Home() {
             >
               {[
                 { value: "1969", label: "Year Founded" },
-                { value: "#90", label: "NIRF Ranking 2024" },
+                { value: "#96", label: "NIRF Ranking 2025" },
                 { value: "UGC · AICTE · MHRD", label: "Recognised By" }
               ].map((stat, i) => (
                 <motion.div 
