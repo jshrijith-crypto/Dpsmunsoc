@@ -1,0 +1,57 @@
+Fix the disappearing hero/header content on all registration pages.
+
+Problem:
+On all registration-related pages, the hero/header content appears briefly and then disappears. The page is not scrolling down. The hero section/title area itself is being hidden, removed, collapsed, faded out, or covered after the page finishes loading.
+
+Affected pages:
+
+1. Main Registration Hub page
+2. The Forum event selection page
+3. IntraMUN registration page
+4. Synthesis registration page
+5. Policy X registration page
+
+Disappearing content includes:
+
+* Back button text
+* Small section label like "THE FORUM 2026"
+* Main page headings like "Registration Hub", "Select Your Event", "IntraMUN 2026"
+* Subtitle/description text
+
+Do not redesign anything.
+Do not change layout, fonts, colors, navbar, cards, forms, backdrop, or animations unless the animation is causing the disappearing issue.
+Only fix the header/hero content visibility.
+
+Required investigation and fix:
+
+1. Inspect all registration page components and find what is hiding or removing the hero/header content after initial render.
+2. Check conditional rendering logic such as loading states, selected event states, registration states, or route-based conditions.
+3. Check CSS classes that may be applied after load, especially:
+   opacity-0
+   hidden
+   invisible
+   display: none
+   visibility: hidden
+   height: 0
+   overflow: hidden
+   translate-y
+   -z-index
+   pointer-events-none
+4. Check animation libraries such as Framer Motion. Make sure the final animation state is visible, not opacity 0.
+5. Check whether AnimatePresence, page transition wrappers, or route transition effects are unmounting the hero section.
+6. Check whether the backdrop/overlay layer is covering the hero text after load. Hero content must have a higher z-index than background overlays.
+7. Check whether any useEffect is updating state and accidentally hiding the hero section.
+8. Make the hero/header section permanently rendered on each registration page.
+9. Ensure the hero content has stable CSS:
+   opacity: 1;
+   visibility: visible;
+   display: block;
+   position: relative;
+   z-index: above the backdrop/overlay;
+10. Do not remove the existing backdrop. Only make sure it stays behind the text and content.
+
+Expected result:
+The hero/header content must remain visible permanently on all 5 registration pages.
+It should not flash and disappear.
+The cards and forms should remain exactly as they currently are.
+The page should visually look the same as the first moment when it loads, except the text should stay visible.

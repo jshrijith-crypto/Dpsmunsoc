@@ -106,7 +106,7 @@ export default function RegisterSynthesis() {
     <div className="relative z-10 min-h-screen pt-24 pb-32">
       <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.5 }}>
           <button
             onClick={() => navigate("/register/forum")}
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -118,8 +118,8 @@ export default function RegisterSynthesis() {
 
         <div className="max-w-3xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
             className="text-center mb-12"
           >
