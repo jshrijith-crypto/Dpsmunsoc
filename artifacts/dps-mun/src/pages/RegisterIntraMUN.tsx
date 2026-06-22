@@ -469,17 +469,17 @@ export default function RegisterIntraMUN() {
                           <CommitteeSlot
                             form={form} label="1st Preference"
                             prefName="pref1" p1Name="pref1p1" p2Name="pref1p2" p3Name="pref1p3"
-                            exclude={[watchPref2, watchPref3].filter(Boolean)}
+                            exclude={[]}
                           />
                           <CommitteeSlot
                             form={form} label="2nd Preference"
                             prefName="pref2" p1Name="pref2p1" p2Name="pref2p2" p3Name="pref2p3"
-                            exclude={[watchPref1, watchPref3].filter(Boolean)}
+                            exclude={[]}
                           />
                           <CommitteeSlot
                             form={form} label="3rd Preference"
                             prefName="pref3" p1Name="pref3p1" p2Name="pref3p2" p3Name="pref3p3"
-                            exclude={[watchPref1, watchPref2].filter(Boolean)}
+                            exclude={[]}
                           />
                         </div>
                       </div>
