@@ -23,11 +23,14 @@ type Participant = {
   email: string; phone: string;
 };
 
+type PortfolioPref = { committee: string; portfolios: string[] };
+
 type Registration = {
   id: string; name: string; email: string; phone: string;
   college: string; classSection: string; rollNumber: string;
   conference: string; event: string; experienceLevel: string;
   committeePreferences: string[];
+  portfolioPreferences: PortfolioPref[];
   synthesisFormat: string;
   teammate: Participant | null;
   participant2: Participant | null;
@@ -213,9 +216,29 @@ function RegistrationModal({
 
           {isIntraMUN && reg.committeePreferences.length > 0 && (
             <>
-              <DetailRow label="1st Preference" value={reg.committeePreferences[0]} />
-              <DetailRow label="2nd Preference" value={reg.committeePreferences[1] ?? null} />
-              <DetailRow label="3rd Preference" value={reg.committeePreferences[2] ?? null} />
+              {reg.portfolioPreferences && reg.portfolioPreferences.length > 0
+                ? reg.portfolioPreferences.map((pp, i) => (
+                  <div key={i} className="py-2.5 border-b border-white/[0.06] last:border-0">
+                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                      {["1st", "2nd", "3rd"][i] ?? `#${i + 1}`} Preference — {pp.committee}
+                    </div>
+                    <div className="space-y-1 pl-1">
+                      {(pp.portfolios ?? []).map((p, j) => (
+                        <div key={j} className="flex items-center gap-2 text-sm">
+                          <span className="text-primary/50 text-xs font-mono">{j + 1}.</span>
+                          <span className="text-foreground/80">{p || "—"}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))
+                : (
+                  <>
+                    <DetailRow label="1st Preference" value={reg.committeePreferences[0]} />
+                    <DetailRow label="2nd Preference" value={reg.committeePreferences[1] ?? null} />
+                    <DetailRow label="3rd Preference" value={reg.committeePreferences[2] ?? null} />
+                  </>
+                )}
             </>
           )}
 

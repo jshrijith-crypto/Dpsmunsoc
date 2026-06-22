@@ -15,6 +15,15 @@ const PersonSchema = z.object({
   phone: z.string().min(7).max(20),
 });
 
+const PortfolioPrefSchema = z.object({
+  committee: z.string().min(1),
+  portfolios: z.tuple([
+    z.string().min(1, "Portfolio preference 1 is required"),
+    z.string().min(1, "Portfolio preference 2 is required"),
+    z.string().min(1, "Portfolio preference 3 is required"),
+  ]),
+});
+
 const IntraMUNBody = z.object({
   name: z.string().min(2).max(100),
   classSection: z.string().min(1).max(50),
@@ -22,6 +31,7 @@ const IntraMUNBody = z.object({
   email: z.string().email(),
   phone: z.string().min(7).max(20),
   committeePreferences: z.array(z.string()).min(1).max(8),
+  portfolioPreferences: z.array(PortfolioPrefSchema).optional(),
 });
 
 const SynthesisBody = z.object({
@@ -86,13 +96,14 @@ router.post("/register/forum/intramun", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Validation failed", details: parsed.error.errors.map((e) => e.message) });
     return;
   }
-  const { name, classSection, rollNumber, email, phone, committeePreferences } = parsed.data;
+  const { name, classSection, rollNumber, email, phone, committeePreferences, portfolioPreferences } = parsed.data;
   try {
     await connectMongoDB();
     const registration = new Registration({
       conference: "The Forum",
       event: "IntraMUN 2026",
       name, email, phone, classSection, rollNumber, committeePreferences,
+      ...(portfolioPreferences ? { portfolioPreferences } : {}),
     });
     const saved = await registration.save();
     req.log.info({ id: String(saved._id) }, "IntraMUN registration saved");
@@ -179,6 +190,7 @@ router.get("/registrations", requireAdmin, async (req, res): Promise<void> => {
         event: r.event,
         experienceLevel: r.experienceLevel ?? "",
         committeePreferences: r.committeePreferences ?? [],
+        portfolioPreferences: r.portfolioPreferences ?? [],
         synthesisFormat: r.synthesisFormat ?? "",
         teammate: r.teammate ?? null,
         participant2: r.participant2 ?? null,

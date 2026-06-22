@@ -8,6 +8,11 @@ export interface IParticipant {
   phone: string;
 }
 
+export interface IPortfolioPref {
+  committee: string;
+  portfolios: string[];
+}
+
 export interface IRegistration extends Document {
   name: string;
   email: string;
@@ -22,6 +27,7 @@ export interface IRegistration extends Document {
   rollNumber?: string;
 
   committeePreferences?: string[];
+  portfolioPreferences?: IPortfolioPref[];
 
   synthesisFormat?: string;
   teammate?: IParticipant;
@@ -41,6 +47,14 @@ const ParticipantSchema = new Schema<IParticipant>(
   { _id: false }
 );
 
+const PortfolioPrefSchema = new Schema<IPortfolioPref>(
+  {
+    committee: { type: String },
+    portfolios: { type: [String] },
+  },
+  { _id: false }
+);
+
 const RegistrationSchema = new Schema<IRegistration>(
   {
     name: { type: String, required: true },
@@ -56,6 +70,7 @@ const RegistrationSchema = new Schema<IRegistration>(
     rollNumber: { type: String },
 
     committeePreferences: { type: [String] },
+    portfolioPreferences: { type: [PortfolioPrefSchema] },
 
     synthesisFormat: { type: String },
     teammate: { type: ParticipantSchema },

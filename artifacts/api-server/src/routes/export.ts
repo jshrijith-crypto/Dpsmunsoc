@@ -28,6 +28,18 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
         "both": "Both",
       };
 
+      // Portfolio prefs per committee slot (up to 3 committees)
+      const pp = r.portfolioPreferences ?? [];
+      const getPortfolios = (idx: number) => {
+        const entry = pp[idx];
+        if (!entry) return ["", "", ""];
+        const p = entry.portfolios ?? [];
+        return [p[0] ?? "", p[1] ?? "", p[2] ?? ""];
+      };
+      const [c1p1, c1p2, c1p3] = getPortfolios(0);
+      const [c2p1, c2p2, c2p3] = getPortfolios(1);
+      const [c3p1, c3p2, c3p3] = getPortfolios(2);
+
       const base: Record<string, string | number> = {
         "#": i + 1,
         "Conference": conferenceLabel,
@@ -39,7 +51,18 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
         "Roll Number": r.rollNumber ?? "",
         "College / Institution": r.college ?? "",
         "Experience Level": r.experienceLevel ?? "",
-        "Committee Preferences": (r.committeePreferences ?? []).join(", "),
+        "Committee 1": (r.committeePreferences ?? [])[0] ?? "",
+        "Comm 1 — Portfolio 1": c1p1,
+        "Comm 1 — Portfolio 2": c1p2,
+        "Comm 1 — Portfolio 3": c1p3,
+        "Committee 2": (r.committeePreferences ?? [])[1] ?? "",
+        "Comm 2 — Portfolio 1": c2p1,
+        "Comm 2 — Portfolio 2": c2p2,
+        "Comm 2 — Portfolio 3": c2p3,
+        "Committee 3": (r.committeePreferences ?? [])[2] ?? "",
+        "Comm 3 — Portfolio 1": c3p1,
+        "Comm 3 — Portfolio 2": c3p2,
+        "Comm 3 — Portfolio 3": c3p3,
         "Synthesis Format": r.synthesisFormat ? (formatLabels[r.synthesisFormat] ?? r.synthesisFormat) : "",
         "Teammate Name": r.teammate?.name ?? "",
         "Teammate Class & Section": r.teammate?.classSection ?? "",
@@ -66,11 +89,14 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
 
     const worksheet = XLSX.utils.json_to_sheet(rows);
     worksheet["!cols"] = [
-      { wch: 4 }, { wch: 14 }, { wch: 18 }, { wch: 28 }, { wch: 32 },
+      { wch: 4 },  { wch: 14 }, { wch: 18 }, { wch: 28 }, { wch: 32 },
       { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 28 }, { wch: 16 },
-      { wch: 30 }, { wch: 36 }, { wch: 26 }, { wch: 16 }, { wch: 14 },
-      { wch: 30 }, { wch: 16 }, { wch: 26 }, { wch: 16 }, { wch: 14 },
-      { wch: 30 }, { wch: 16 }, { wch: 26 }, { wch: 22 },
+      { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
+      { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
+      { wch: 14 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
+      { wch: 36 }, { wch: 26 }, { wch: 16 }, { wch: 14 }, { wch: 30 }, { wch: 16 },
+      { wch: 26 }, { wch: 16 }, { wch: 14 }, { wch: 30 }, { wch: 16 },
+      { wch: 26 }, { wch: 22 },
     ];
 
     const workbook = XLSX.utils.book_new();

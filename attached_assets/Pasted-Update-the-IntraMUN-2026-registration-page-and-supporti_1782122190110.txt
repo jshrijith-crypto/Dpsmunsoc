@@ -1,0 +1,285 @@
+Update the IntraMUN 2026 registration page and supporting systems.
+
+IMPORTANT
+
+Before making changes, analyze:
+
+* Current IntraMUN registration form
+* Existing MongoDB schema
+* Existing registration API
+* Existing admin dashboard
+* Existing export functionality
+
+Extend the current implementation.
+
+Do NOT:
+
+* Create a new database
+* Create new collections
+* Change MongoDB connection logic
+* Change authentication
+* Change existing API routes
+* Break existing registrations
+* Change existing registration flow
+* Change DPS MUNSOC branding or styling
+
+Preserve backward compatibility with all existing registrations.
+
+==================================================
+PORTFOLIO PREFERENCES
+=====================
+
+For each committee preference, add three portfolio preference fields.
+
+Structure:
+
+1st Committee Preference *
+
+* Portfolio Preference 1 *
+* Portfolio Preference 2 *
+* Portfolio Preference 3 *
+
+2nd Committee Preference *
+
+* Portfolio Preference 1 *
+* Portfolio Preference 2 *
+* Portfolio Preference 3 *
+
+3rd Committee Preference *
+
+* Portfolio Preference 1 *
+* Portfolio Preference 2 *
+* Portfolio Preference 3 *
+
+Requirements:
+
+* Portfolio preferences must be free-text inputs.
+* All portfolio preference fields are required.
+* Do NOT use dropdowns.
+* Do NOT validate portfolio names.
+* Do NOT check for duplicate portfolio names.
+* Accept whatever the user types.
+* Keep existing committee uniqueness validation intact.
+
+Example:
+
+Committee:
+UNSC
+
+Portfolio Preference 1:
+USA
+
+Portfolio Preference 2:
+Russia
+
+Portfolio Preference 3:
+China
+
+==================================================
+DATABASE INTEGRATION
+====================
+
+Store portfolio preferences inside the existing registration document.
+
+Do NOT create a new collection.
+
+Do NOT migrate old registrations.
+
+Preserve backward compatibility.
+
+Existing registrations that do not contain portfolio preferences must continue working normally.
+
+Suggested structure:
+
+committeePreferences: [
+{
+committee: "UNSC",
+portfolioPreferences: [
+"USA",
+"Russia",
+"China"
+]
+},
+{
+committee: "DISEC",
+portfolioPreferences: [
+"India",
+"France",
+"Germany"
+]
+},
+{
+committee: "UNHRC",
+portfolioPreferences: [
+"Brazil",
+"Japan",
+"Canada"
+]
+}
+]
+
+==================================================
+ADMIN DASHBOARD INTEGRATION
+===========================
+
+Update the admin dashboard to support portfolio preferences.
+
+Requirements:
+
+* Preserve all existing admin functionality.
+* Preserve existing filters.
+* Preserve existing exports.
+* Preserve existing sorting.
+
+Portfolio preferences should be visible inside the expandable registration details view.
+
+Display:
+
+Committee Preference 1
+
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+Committee Preference 2
+
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+Committee Preference 3
+
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+Do NOT clutter the main table.
+
+Keep portfolio information inside the detailed registration view.
+
+==================================================
+EXPORT FUNCTIONALITY
+====================
+
+Update exports to include:
+
+* Committee Preferences
+* Portfolio Preferences
+
+Exports must work correctly for:
+
+* Existing registrations
+* New registrations
+
+Do not break current export functionality.
+
+==================================================
+COMMITTEE GUIDE & AGENDAS
+=========================
+
+Add a collapsible accordion section to the IntraMUN registration page.
+
+Placement:
+
+Below Committee Preferences
+
+Above Submit Application
+
+Title:
+
+Committee Guide & Agendas
+
+Default State:
+
+Collapsed
+
+==================================================
+ACCORDION CONTENT
+=================
+
+Accordion should contain:
+
+* AIPPM
+* CCC
+* DISEC
+* ECOSOC
+* UNHRC
+* UNSC
+* IPC
+
+Each committee should expand independently.
+
+When expanded, display:
+
+* Full committee name
+* Committee description
+* Agenda
+
+Use the exact official IntraMUN 2026 committee information already provided.
+
+Do NOT generate placeholder content.
+
+Do NOT invent committee descriptions or agendas.
+
+==================================================
+UI REQUIREMENTS
+===============
+
+Maintain DPS MUNSOC styling:
+
+* Black background
+* Gold accents
+* Existing typography
+* Existing spacing
+* Existing animations
+
+Accordion should:
+
+* Expand smoothly
+* Collapse smoothly
+* Look premium and professional
+* Avoid creating a large wall of text
+
+==================================================
+RESPONSIVENESS
+==============
+
+Ensure:
+
+* Desktop support
+* Tablet support
+* Mobile support
+
+Portfolio preference fields and accordion content must remain clean and readable on all screen sizes.
+
+==================================================
+EXPECTED RESULT
+===============
+
+Personal Information
+
+Committee Preferences
+
+1st Committee Preference
+
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+2nd Committee Preference
+
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+3rd Committee Preference
+
+* Portfolio Preference 1
+* Portfolio Preference 2
+* Portfolio Preference 3
+
+Committee Guide & Agendas ▼
+
+Submit Application
+
+All portfolio preferences are stored in MongoDB, visible in the admin dashboard, included in exports, compatible with existing registrations, and supported by a clean expandable committee guide.
