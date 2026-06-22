@@ -1,0 +1,57 @@
+Update the Admin Dashboard sorting behavior.
+
+Current situation:
+
+* IntraMUN, Synthesis, Policy X, and Contacts tabs already have an “Oldest First / Newest First” sort control.
+* The Overview tab does not currently have this control.
+* Exported registration files should follow the same selected sort order as the dashboard.
+
+Requirements:
+
+1. Add the same sort dropdown/control to the Overview tab.
+2. Use the same options:
+
+   * Oldest First
+   * Newest First
+3. Keep the styling, position, spacing, icon, and behavior consistent with the sort control used on the event-specific tabs.
+4. In Overview, this sorting must order the combined Recent Registrations list by submission timestamp across all events.
+5. The sorting must work for:
+
+   * IntraMUN registrations
+   * Synthesis registrations
+   * Policy X registrations
+6. Do not affect Contacts sorting/export behavior.
+
+Export requirements:
+
+1. The selected sort order must also be applied to registration exports.
+2. If “Oldest First” is selected:
+
+   * Overview export must list registrations in chronological order from oldest to newest inside each event section.
+   * IntraMUN export must list IntraMUN registrations oldest to newest.
+   * Synthesis export must list Synthesis registrations oldest to newest.
+   * Policy X export must list Policy X registrations oldest to newest.
+3. If “Newest First” is selected:
+
+   * Overview export must list registrations newest to oldest inside each event section.
+   * IntraMUN export must list IntraMUN registrations newest to oldest.
+   * Synthesis export must list Synthesis registrations newest to oldest.
+   * Policy X export must list Policy X registrations newest to oldest.
+4. Export must use the active selected sort order at the exact moment the export button is clicked.
+5. Do not hardcode export order separately from dashboard sorting logic. Reuse the same sort state/logic where possible.
+
+Important:
+
+* Do not change MongoDB data.
+* Do not change registration forms.
+* Do not change the dashboard layout apart from adding the Overview sort control.
+* Do not break the context-aware export behavior already implemented.
+
+Testing:
+
+1. Add multiple test registrations with different timestamps across events.
+2. Test Overview with Oldest First and Newest First.
+3. Export from Overview in both sort modes.
+4. Test each event tab export in both sort modes.
+5. Confirm exported rows match the order currently selected in the dashboard.
+6. Confirm Contacts remains unchanged.

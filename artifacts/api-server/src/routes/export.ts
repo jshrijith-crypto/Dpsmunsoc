@@ -259,13 +259,15 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
     ? req.query["event"].toLowerCase()
     : "overview";
 
-  req.log.info({ eventParam }, "Export registrations requested");
+  const order = req.query["order"] === "desc" ? -1 : 1;
+
+  req.log.info({ eventParam, order }, "Export registrations requested");
 
   try {
     await connectMongoDB();
 
     // Fetch ALL registrations — no hard-coded event filter so nothing is silently excluded.
-    const allRegs = (await Registration.find({}).sort({ submittedAt: 1 }).lean()) as Reg[];
+    const allRegs = (await Registration.find({}).sort({ submittedAt: order }).lean()) as Reg[];
 
     const intraMUNRegs  = allRegs.filter((r) => normalise(r.event ?? "").includes("intramun"));
     const synthesisRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("synthesis"));

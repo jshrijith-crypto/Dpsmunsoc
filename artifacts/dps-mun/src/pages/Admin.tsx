@@ -635,6 +635,7 @@ export default function Admin() {
   const [futureMUNSort, setFutureMUNSort] = React.useState<SortOrder>("asc");
   const [contactSearch, setContactSearch] = React.useState("");
   const [contactSort, setContactSort] = React.useState<SortOrder>("asc");
+  const [overviewSort, setOverviewSort] = React.useState<SortOrder>("asc");
 
   // Auth guard
   React.useEffect(() => {
@@ -690,7 +691,11 @@ export default function Admin() {
     setExporting(true);
     try {
       const cfg = exportConfig[activeTab] ?? exportConfig["overview"];
-      const res = await fetch(cfg.url, { credentials: "include" });
+      const order = tabSortOrder[activeTab] ?? "asc";
+      const url = activeTab === "contacts"
+        ? cfg.url
+        : `${cfg.url}&order=${order}`;
+      const res = await fetch(url, { credentials: "include" });
       if (res.status === 401) { navigate("/admin/login"); return; }
       if (!res.ok) throw new Error();
       const blob = await res.blob();
@@ -729,6 +734,21 @@ export default function Admin() {
   const futureMUN = registrations.filter(r =>
     r.event === "Future MUN" || r.event === "future-mun"
   );
+
+  // Overview sorted registrations (all events, ordered by submission time)
+  const overviewSortedRegs = [...registrations].sort((a, b) => {
+    const diff = new Date(a.submittedAt).getTime() - new Date(b.submittedAt).getTime();
+    return overviewSort === "asc" ? diff : -diff;
+  });
+
+  // Map each tab to its current sort order (used for export URL)
+  const tabSortOrder: Record<string, SortOrder> = {
+    overview: overviewSort,
+    intramun: intraMUNSort,
+    synthesis: synthesisSort,
+    policyx: policyXSort,
+    futuremun: futureMUNSort,
+  };
 
   const isLoadingAny = loading || loadingContacts;
 
@@ -830,16 +850,28 @@ export default function Admin() {
             {/* ── OVERVIEW ── */}
             <TabsContent value="overview" className="space-y-10">
               <section>
-                <h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4">
-                  Recent Registrations
-                </h2>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <h2 className="text-xs uppercase tracking-widest text-muted-foreground">
+                    Recent Registrations
+                  </h2>
+                  <Select value={overviewSort} onValueChange={(v) => setOverviewSort(v as SortOrder)}>
+                    <SelectTrigger className="w-44 h-10 bg-black/20 border-white/10 text-sm shrink-0">
+                      <ArrowUpDown className="w-3.5 h-3.5 mr-1.5 text-muted-foreground shrink-0" />
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="asc">Oldest First</SelectItem>
+                      <SelectItem value="desc">Newest First</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
                 {loading ? (
                   <div className="flex justify-center py-16"><Loader2 className="w-5 h-5 animate-spin text-primary" /></div>
-                ) : registrations.length === 0 ? (
+                ) : overviewSortedRegs.length === 0 ? (
                   <EmptyState icon={Users} message="No registrations yet." />
                 ) : (
                   <TableShell headers={["#", "Name", "Email", "Event", "Submitted"]}>
-                    {registrations.slice(0, 10).map((r, i) => (
+                    {overviewSortedRegs.slice(0, 10).map((r, i) => (
                       <tr key={r.id} className={trCls} onClick={() => setSelectedReg(r)}>
                         <td className={`${tdCls} text-muted-foreground/50 tabular-nums w-12`}>{i + 1}</td>
                         <td className={`${tdCls} font-medium whitespace-nowrap`}>{r.name}</td>
