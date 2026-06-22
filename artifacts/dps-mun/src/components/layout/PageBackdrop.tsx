@@ -2,7 +2,7 @@ import backdropImg from "@assets/1000_F_504683400_zT9EKqg5bVOPTOk500a710SKaSKvyO
 
 export default function PageBackdrop() {
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <div className="fixed inset-0 z-[-1] pointer-events-none" aria-hidden="true">
       <img
         src={backdropImg}
         alt=""
