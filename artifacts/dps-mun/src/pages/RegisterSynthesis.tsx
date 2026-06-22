@@ -128,6 +128,55 @@ export default function RegisterSynthesis() {
             <p className="text-muted-foreground font-light">Debate and Ethics Competition.</p>
           </motion.div>
 
+          {/* Event formats info */}
+          <motion.div initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="grid md:grid-cols-2 gap-5 mb-10">
+            {/* Devil's Advocate */}
+            <div
+              className="rounded-2xl p-7 flex flex-col gap-3"
+              style={{
+                background: "rgba(0,0,0,0.22)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                border: "1px solid rgba(212,175,55,0.20)",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.20), 0 0 0 1px rgba(212,175,55,0.04)",
+              }}
+            >
+              <div className="flex items-center gap-3 mb-1">
+                <div className="w-1 h-8 rounded-full" style={{ background: "rgb(212,175,55)", opacity: 0.7 }} />
+                <div>
+                  <div className="text-[10px] uppercase tracking-widest text-primary/70 font-medium mb-0.5">Individual Event</div>
+                  <h2 className="font-serif font-bold text-lg leading-tight">Devil's Advocate: The Heretic's Defense</h2>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                An individual debate event where participants must defend assigned ideologies and controversial positions irrespective of personal beliefs. Through unpredictable twists and high-pressure challenges, it tests adaptability, composure, and persuasive thinking.
+              </p>
+            </div>
+
+            {/* Ethical Gauntlet */}
+            <div
+              className="rounded-2xl p-7 flex flex-col gap-3"
+              style={{
+                background: "rgba(0,0,0,0.22)",
+                backdropFilter: "blur(14px)",
+                WebkitBackdropFilter: "blur(14px)",
+                border: "1px solid rgba(212,175,55,0.20)",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.20), 0 0 0 1px rgba(212,175,55,0.04)",
+              }}
+            >
+              <div className="flex items-center gap-3 mb-1">
+                <div className="w-1 h-8 rounded-full" style={{ background: "rgb(212,175,55)", opacity: 0.7 }} />
+                <div>
+                  <div className="text-[10px] uppercase tracking-widest text-primary/70 font-medium mb-0.5">2v2 Team Event</div>
+                  <h2 className="font-serif font-bold text-lg leading-tight">Ethical Gauntlet</h2>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                A 2v2 debate competition that takes teams through real-world issues, ethical dilemmas, and policy-focused debates. The event evaluates teamwork, analytical depth, strategic reasoning, and evidence-based argumentation under pressure.
+              </p>
+            </div>
+          </motion.div>
+
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.12 }}>
             <Card className="bg-white/[0.02] border-white/10 backdrop-blur-sm">
               <CardContent className="p-8 md:p-12">
