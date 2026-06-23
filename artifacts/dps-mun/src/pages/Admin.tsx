@@ -682,7 +682,7 @@ export default function Admin() {
     overview:  { url: "/api/registrations/export?event=overview",  filename: "DPS-MUNSOC-Registrations.xlsx",         label: "Export Registrations" },
     intramun:  { url: "/api/registrations/export?event=intramun",  filename: "DPS-MUNSOC-IntraMUN-Registrations.xlsx", label: "Export IntraMUN Registrations" },
     synthesis: { url: "/api/registrations/export?event=synthesis", filename: "DPS-MUNSOC-Synthesis-Registrations.xlsx",label: "Export Synthesis Registrations" },
-    policyx:   { url: "/api/registrations/export?event=policyx",   filename: "DPS-MUNSOC-Policy-X-Registrations.xlsx", label: "Export Policy X Registrations" },
+    policyx:   { url: "/api/registrations/export?event=policyx",   filename: "DPS-MUNSOC-PolicyX-Registrations.xlsx", label: "Export PolicyX Registrations" },
     futuremun: { url: "/api/registrations/export?event=overview",  filename: "DPS-MUNSOC-Registrations.xlsx",         label: "Export Registrations" },
     contacts:  { url: "/api/contacts/export",                      filename: "contacts.xlsx",                          label: "Export Contacts" },
   };
@@ -756,7 +756,7 @@ export default function Admin() {
     ["overview", "Overview", null],
     ["intramun", "IntraMUN", intraMUN.length],
     ["synthesis", "Synthesis", synthesis.length],
-    ["policyx", "Policy X", policyX.length],
+    ["policyx", "PolicyX", policyX.length],
     ["futuremun", "Future MUN", futureMUN.length],
     ["contacts", "Contacts", contacts.length],
   ];
@@ -820,7 +820,7 @@ export default function Admin() {
           <StatCard label="Total Registrations" value={registrations.length} />
           <StatCard label="IntraMUN" value={intraMUN.length} />
           <StatCard label="Synthesis" value={synthesis.length} />
-          <StatCard label="Policy X" value={policyX.length} />
+          <StatCard label="PolicyX" value={policyX.length} />
           <StatCard label="Contact Submissions" value={contacts.length} />
         </motion.div>
 
@@ -956,7 +956,7 @@ export default function Admin() {
               ) : (
                 <RegCardList
                   regs={filterRegs(policyX, policyXSearch, policyXSort)}
-                  emptyMessage={policyXSearch ? "No registrations match your search." : "No Policy X registrations yet."}
+                  emptyMessage={policyXSearch ? "No registrations match your search." : "No PolicyX registrations yet."}
                 />
               )}
             </TabsContent>

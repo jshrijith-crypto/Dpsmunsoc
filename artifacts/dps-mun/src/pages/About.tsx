@@ -23,7 +23,7 @@ const staggerContainer = {
 
 const EVENT_NAV = [
   { label: "IntraMUN", anchor: "the-forum" },
-  { label: "Policy X", anchor: "the-forum" },
+  { label: "PolicyX", anchor: "the-forum" },
   { label: "Synthesis", anchor: "the-forum" },
   { label: "Future MUN", anchor: "future-mun" },
 ];

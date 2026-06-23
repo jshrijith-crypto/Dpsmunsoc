@@ -141,7 +141,7 @@ export default function RegisterPolicyX() {
             className="text-center mb-12"
           >
             <div className="text-xs font-medium tracking-widest text-primary uppercase mb-3">The Forum 2026</div>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Policy X 2026</h1>
+            <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">PolicyX 2026</h1>
             <p className="text-muted-foreground font-light">Public Policy and Institutional Simulation — duo registration.</p>
           </motion.div>
 
@@ -155,7 +155,7 @@ export default function RegisterPolicyX() {
                     </div>
                     <h2 className="text-3xl font-serif mb-4">Application Received</h2>
                     <p className="text-muted-foreground mb-2 max-w-md mx-auto">
-                      Your Policy X 2026 registration has been submitted. Our team will contact you via email shortly.
+                      Your PolicyX 2026 registration has been submitted. Our team will contact you via email shortly.
                     </p>
                     {submittedId && (
                       <p className="text-xs text-muted-foreground/60 mb-8 font-mono">Reference ID: {submittedId}</p>

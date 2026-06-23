@@ -12,8 +12,8 @@ const primaryEvents = [
     eyebrow: "Flagship Conference Platform",
     title: "The Forum",
     description:
-      "The Forum is the flagship conference platform of the DPS MUN Society, hosting three distinct competitive events: IntraMUN, Synthesis, and Policy X. Each event is designed to challenge delegates through rigorous simulation, debate, and policy formulation.",
-    tags: ["IntraMUN 2026", "Synthesis 2026", "Policy X 2026"],
+      "The Forum is the flagship conference platform of the DPS MUN Society, hosting three distinct competitive events: IntraMUN, Synthesis, and PolicyX. Each event is designed to challenge delegates through rigorous simulation, debate, and policy formulation.",
+    tags: ["IntraMUN 2026", "Synthesis 2026", "PolicyX 2026"],
     cta: "Explore The Forum",
   },
   {

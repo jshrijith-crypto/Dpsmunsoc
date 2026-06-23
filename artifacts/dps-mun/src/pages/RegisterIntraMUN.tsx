@@ -20,7 +20,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 // ── Committees ─────────────────────────────────────────────────────────────────
 
-const COMMITTEES = ["AIPPM", "CCC", "DISEC", "ECOSOC", "UNHRC", "UNSC", "IPC"];
+const COMMITTEES = ["AIPPM", "CCC", "DISEC", "ECOSOC", "UNHRC", "UNSC", "IPJ", "IPP"];
 
 // ── Committee guide data ───────────────────────────────────────────────────────
 
@@ -72,10 +72,17 @@ const COMMITTEE_GUIDE = [
     agenda: "",
   },
   {
-    abbr: "IPC",
-    name: "International Press Corps",
+    abbr: "IPJ",
+    name: "International Press Corps — Journalism",
     description:
-      "Covers MUN proceedings through journalism, interviews, reports, and media coverage.",
+      "Covers MUN proceedings through journalism, written reports, and in-depth media analysis.",
+    agenda: "No Agenda.",
+  },
+  {
+    abbr: "IPP",
+    name: "International Press Corps — Photography",
+    description:
+      "Documents MUN proceedings through visual storytelling, photography, and multimedia coverage.",
     agenda: "No Agenda.",
   },
 ];

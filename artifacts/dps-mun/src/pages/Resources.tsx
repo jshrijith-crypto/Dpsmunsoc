@@ -11,7 +11,7 @@ const categories = [
     files: [
       { name: "IntraMUN 2026 Official Brochure", size: "2.4 MB" },
       { name: "Synthesis 2026 Overview", size: "1.1 MB" },
-      { name: "Policy X Guidebook", size: "3.2 MB" },
+      { name: "PolicyX Guidebook", size: "3.2 MB" },
     ]
   },
   {
@@ -28,7 +28,7 @@ const categories = [
     icon: Archive,
     files: [
       { name: "IntraMUN Rulebook", size: "6.9 MB", href: "/intramun-rulebook.pdf", download: "IntraMUN Rulebook.pdf" },
-      { name: "Policy X Rulebook", size: "7.3 MB", href: "/policyX-rulebook.pdf", download: "Policy X Rulebook.pdf" },
+      { name: "PolicyX Rulebook", size: "7.3 MB", href: "/policyX-rulebook.pdf", download: "PolicyX Rulebook.pdf" },
       { name: "Synthesis Rulebook", size: "8.9 MB", href: "/synthesis-rulebook.pdf", download: "Synthesis Rulebook.pdf" },
     ]
   }

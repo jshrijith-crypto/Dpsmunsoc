@@ -85,14 +85,14 @@ const subEvents: EventDetail[] = [
   },
   {
     id: "policy-x",
-    title: "Policy X",
+    title: "PolicyX",
     subtitle: "Policy-Making Simulation",
     desc: "A rigorous simulation of domestic policy formulation. Draft, defend, and amend policies under extreme simulated pressure.",
     institutions: ["RBI", "DRDO", "NHRC", "Supreme Court"],
     rounds: ["Blackout Crisis Simulation", "Pitch and Defence", "Deadlock Negotiation", "Reso X", "Press Meets", "Fault Lines", "General Assembly"],
     location: "Central Campus, CHRIST University",
     fullDescription:
-      "Policy X is an immersive policymaking simulation involving institutions such as the RBI, DRDO, NHRC, and Supreme Court. Participants create policy responses, negotiate agreements, manage crises, answer press questions, and build final resolutions. Policy X emphasises strategic thinking, institutional negotiation, real-world governance, and actionable policymaking.",
+      "PolicyX is an immersive policymaking simulation involving institutions such as the RBI, DRDO, NHRC, and Supreme Court. Participants create policy responses, negotiate agreements, manage crises, answer press questions, and build final resolutions. PolicyX emphasises strategic thinking, institutional negotiation, real-world governance, and actionable policymaking.",
     highlights: [
       {
         label: "Institutions",

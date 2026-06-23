@@ -35,10 +35,10 @@ const events = [
   },
   {
     id: "policyx",
-    title: "Policy X 2026",
+    title: "PolicyX 2026",
     subtitle: "Policy-Making Simulation",
     description:
-      "Policy X is an immersive crisis-simulation event where participants represent key national institutions to tackle a contemporary crisis and draft a combined resolution . Four specialized houses, The Reserve Bank of India (RBI), National Human Rights Commission (NHRC), Supreme Court of India, and Defence Research and Development Organization (DRDO), all of these houses analyse the issue through their distinct mandates . The event is beginner friendly, with clear procedures and guidance, and focuses on building analytical thinking, teamwork, and policy focused problem solving skills.",
+      "PolicyX is an immersive crisis-simulation event where participants represent key national institutions to tackle a contemporary crisis and draft a combined resolution . Four specialized houses, The Reserve Bank of India (RBI), National Human Rights Commission (NHRC), Supreme Court of India, and Defence Research and Development Organization (DRDO), all of these houses analyse the issue through their distinct mandates . The event is beginner friendly, with clear procedures and guidance, and focuses on building analytical thinking, teamwork, and policy focused problem solving skills.",
     highlights: [
       { label: "Institutions", items: ["RBI", "DRDO", "NHRC", "Supreme Court"] },
     ],

@@ -59,7 +59,7 @@ export default function Register() {
               The Forum consists of three flagship events:
             </p>
             <ul className="space-y-2 mb-10">
-              {["IntraMUN 2026", "Synthesis 2026", "Policy X 2026"].map((e) => (
+              {["IntraMUN 2026", "Synthesis 2026", "PolicyX 2026"].map((e) => (
                 <li key={e} className="flex items-center gap-3 text-sm">
                   <span className="w-1 h-1 rounded-full bg-primary flex-shrink-0" />
                   <span className="text-foreground/80">{e}</span>
