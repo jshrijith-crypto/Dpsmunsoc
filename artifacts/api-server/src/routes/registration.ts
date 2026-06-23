@@ -67,11 +67,11 @@ const PolicyXBody = z.object({
 });
 
 router.post("/register", async (req, res): Promise<void> => {
-  req.log.info({ body: req.body }, "Registration request received");
+  req.log.info("Registration submission received");
 
   const parsed = SubmitRegistrationBody.safeParse(req.body);
   if (!parsed.success) {
-    req.log.warn({ errors: parsed.error.errors }, "Registration validation failed");
+    req.log.warn("Registration validation failed");
     res.status(400).json({
       error: "Validation failed",
       details: parsed.error.errors.map((e) => e.message),
