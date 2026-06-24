@@ -460,7 +460,7 @@ export default function RegisterIntraMUN() {
                           href="https://docs.google.com/spreadsheets/d/1h5Jg4_hhvu8q-iKqVLbMmsIGLxoS0wvRod7Q7gJaBG0/edit?gid=161958450#gid=161958450"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[15px] font-bold text-white hover:text-primary underline underline-offset-4 decoration-primary/60 hover:decoration-primary transition-colors"
+                          className="text-sm font-semibold text-primary/80 hover:text-primary underline underline-offset-4 decoration-primary/60 hover:decoration-primary transition-colors"
                         >
                           Matrix - IntraMUN '26
                         </a>
