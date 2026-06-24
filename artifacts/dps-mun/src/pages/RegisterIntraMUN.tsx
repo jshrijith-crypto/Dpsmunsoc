@@ -35,7 +35,7 @@ const COMMITTEE_GUIDE = [
   },
   {
     abbr: "CCC",
-    name: "Crisis Control Committee",
+    name: "Continuous Crisis Committee",
     description:
       "A fast-paced committee designed to challenge delegates with dynamic situations and real-time decision-making.",
     agenda: "Classified.",
@@ -452,7 +452,7 @@ export default function RegisterIntraMUN() {
                       <CommitteeGuide />
 
                       {/* Matrix resource link */}
-                      <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.025]">
+                      <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.025] hover:border-primary/25 hover:bg-primary/[0.04] hover:shadow-[0_0_20px_rgba(212,175,55,0.06)] transition-all duration-300">
                         <span className="text-xs font-medium tracking-widest text-muted-foreground uppercase shrink-0">
                           Matrix:
                         </span>
@@ -460,7 +460,7 @@ export default function RegisterIntraMUN() {
                           href="https://docs.google.com/spreadsheets/d/1h5Jg4_hhvu8q-iKqVLbMmsIGLxoS0wvRod7Q7gJaBG0/edit?gid=161958450#gid=161958450"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm font-medium text-primary hover:text-primary/80 underline underline-offset-4 decoration-primary/40 hover:decoration-primary/70 transition-colors"
+                          className="text-sm font-medium text-white hover:text-primary underline underline-offset-4 decoration-primary/60 hover:decoration-primary transition-colors"
                         >
                           Matrix - IntraMUN '26
                         </a>
