@@ -10,7 +10,7 @@ const router: IRouter = Router();
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 const FORMAT_LABELS: Record<string, string> = {
-  "devils-advocate": "Devil's Advocate: The Heretic's Defense (2V2)",
+  "devils-advocate": "Devil's Advocate: The Heretic's Defense",
   "ethical-gauntlet": "Ethical Gauntlet (2V2)",
   "both": "Both",
 };
