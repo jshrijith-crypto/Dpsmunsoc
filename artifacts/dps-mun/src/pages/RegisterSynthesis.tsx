@@ -19,7 +19,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const FORMATS = [
   { value: "devils-advocate", label: "Devil's Advocate: The Heretic's Defense (2V2)" },
-  { value: "ethical-gauntlet", label: "Ethical Gauntlet" },
+  { value: "ethical-gauntlet", label: "Ethical Gauntlet (2V2)" },
   { value: "both", label: "Both" },
 ];
 
@@ -168,7 +168,7 @@ export default function RegisterSynthesis() {
                 <div className="w-1 h-8 rounded-full" style={{ background: "rgb(212,175,55)", opacity: 0.7 }} />
                 <div>
                   <div className="text-[10px] uppercase tracking-widest text-primary/70 font-medium mb-0.5">2v2 Team Event</div>
-                  <h2 className="font-serif font-bold text-lg leading-tight">Ethical Gauntlet</h2>
+                  <h2 className="font-serif font-bold text-lg leading-tight">Ethical Gauntlet (2V2)</h2>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground font-light leading-relaxed">
