@@ -70,7 +70,9 @@ function filterRegs(regs: Registration[], search: string, sort: SortOrder) {
         (r.rollNumber ?? "").toLowerCase().includes(q) ||
         r.email.toLowerCase().includes(q) ||
         (r.participant2?.name ?? "").toLowerCase().includes(q) ||
-        (r.participant2?.rollNumber ?? "").toLowerCase().includes(q)
+        (r.participant2?.rollNumber ?? "").toLowerCase().includes(q) ||
+        (r.teammate?.name ?? "").toLowerCase().includes(q) ||
+        (r.teammate?.rollNumber ?? "").toLowerCase().includes(q)
       )
     : regs;
   return sort === "desc" ? [...filtered].reverse() : filtered;
@@ -260,16 +262,10 @@ function SynthesisDetails({ reg }: { reg: Registration }) {
         </div>
       </div>
 
-      {reg.teammate && (
+      {(reg.synthesisFormat === "ethical-gauntlet" || reg.synthesisFormat === "both") && reg.teammate && (
         <div>
-          <SectionHeader>Teammate</SectionHeader>
-          <div className="rounded-xl p-4" style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)" }}>
-            <DetailRow label="Full Name" value={reg.teammate.name} />
-            <DetailRow label="Class & Section" value={reg.teammate.classSection} />
-            <DetailRow label="Register Number" value={reg.teammate.rollNumber} />
-            <DetailRow label="College Email" value={reg.teammate.email} />
-            <DetailRow label="Phone" value={reg.teammate.phone} />
-          </div>
+          <SectionHeader>Participant 2</SectionHeader>
+          <ParticipantBlock title="Teammate" p={reg.teammate} />
         </div>
       )}
 
@@ -359,9 +355,11 @@ function RegCard({
   const isSynthesis = reg.event === "Synthesis 2026";
   const isIntraMUN = reg.event === "IntraMUN 2026";
 
-  const subtitle = isPolicyX && reg.participant2
+  const subtitle = (isPolicyX && reg.participant2)
     ? `${reg.name}  ·  ${reg.participant2.name}`
-    : reg.name;
+    : (isSynthesis && reg.teammate)
+      ? `${reg.name}  ·  ${reg.teammate.name}`
+      : reg.name;
 
   return (
     <div

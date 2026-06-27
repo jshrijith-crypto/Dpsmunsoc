@@ -79,15 +79,20 @@ const INTRAMUN_COL_WIDTHS = [
 
 const SYNTHESIS_HEADERS = [
   "Submitted At",
-  "Full Name",
-  "Class & Section",
-  "Register Number",
-  "College Email ID",
-  "Phone Number",
+  "Participant 1 Full Name",
+  "Participant 1 Class & Section",
+  "Participant 1 Register Number",
+  "Participant 1 College Email ID",
+  "Participant 1 Phone Number",
   "Selected Format",
+  "Participant 2 Full Name",
+  "Participant 2 Class & Section",
+  "Participant 2 Register Number",
+  "Participant 2 College Email ID",
+  "Participant 2 Phone Number",
 ];
 
-const SYNTHESIS_COL_WIDTHS = [22, 28, 18, 16, 34, 16, 40];
+const SYNTHESIS_COL_WIDTHS = [22, 28, 18, 16, 34, 16, 40, 28, 18, 16, 34, 16];
 
 const POLICYX_HEADERS = [
   "Submitted At",
@@ -155,17 +160,25 @@ function buildIntraMUNRows(regs: Reg[]): Record<string, string>[] {
 }
 
 function buildSynthesisRows(regs: Reg[]): Record<string, string>[] {
-  return regs.map((r) => ({
-    "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
-    "Full Name": r.name ?? "",
-    "Class & Section": r.classSection ?? "",
-    "Register Number": r.rollNumber ?? "",
-    "College Email ID": r.email ?? "",
-    "Phone Number": r.phone ?? "",
-    "Selected Format": r.synthesisFormat
-      ? (FORMAT_LABELS[r.synthesisFormat] ?? r.synthesisFormat)
-      : "",
-  }));
+  return regs.map((r) => {
+    const t = r.teammate;
+    return {
+      "Submitted At": fmtTimestamp(new Date(r.submittedAt)),
+      "Participant 1 Full Name": r.name ?? "",
+      "Participant 1 Class & Section": r.classSection ?? "",
+      "Participant 1 Register Number": r.rollNumber ?? "",
+      "Participant 1 College Email ID": r.email ?? "",
+      "Participant 1 Phone Number": r.phone ?? "",
+      "Selected Format": r.synthesisFormat
+        ? (FORMAT_LABELS[r.synthesisFormat] ?? r.synthesisFormat)
+        : "",
+      "Participant 2 Full Name": t?.name ?? "",
+      "Participant 2 Class & Section": t?.classSection ?? "",
+      "Participant 2 Register Number": t?.rollNumber ?? "",
+      "Participant 2 College Email ID": t?.email ?? "",
+      "Participant 2 Phone Number": t?.phone ?? "",
+    };
+  });
 }
 
 function buildPolicyXRows(regs: Reg[]): Record<string, string>[] {
