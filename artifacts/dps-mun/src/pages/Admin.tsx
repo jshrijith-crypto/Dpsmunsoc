@@ -50,7 +50,7 @@ type SortOrder = "asc" | "desc";
 // ── Constants & helpers ────────────────────────────────────────────────────────
 
 const FORMAT_LABELS: Record<string, string> = {
-  "devils-advocate": "Devil's Advocate: The Heretic's Defense",
+  "devils-advocate": "Devil's Advocate: The Heretic's Defense (2V2)",
   "ethical-gauntlet": "Ethical Gauntlet",
   "both": "Both",
 };
