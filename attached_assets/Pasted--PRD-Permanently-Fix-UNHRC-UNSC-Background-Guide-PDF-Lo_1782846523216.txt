@@ -1,0 +1,228 @@
+# PRD: Permanently Fix UNHRC & UNSC Background Guide PDF Loading Issues
+
+## Context
+
+The DPS MUN Society website's Resources page contains five Background Guide PDFs.
+
+Working:
+- AIPPM Background Guide
+- DISEC Background Guide
+- IPP Background Guide
+
+Broken:
+- UNHRC Background Guide
+- UNSC Background Guide
+
+Symptoms:
+- On Replit Preview these two PDFs either take an unusually long time to load or never finish loading.
+- On the published website (dpsmunsoc.online) they sometimes return HTTP 500 instead of opening.
+- The files already exist inside the project's public directory.
+- Multiple versions of these files currently exist (original, new, img variants).
+
+Do NOT assume the issue is simply the file size. The objective is to identify the real cause and permanently fix it.
+
+---
+
+## Objective
+
+Diagnose the root cause and ensure the UNHRC and UNSC Background Guides behave exactly like the other working PDFs.
+
+Both must:
+- open in a new browser tab,
+- work in Replit Preview,
+- work on the published website,
+- never return HTTP 500,
+- never hang indefinitely.
+
+---
+
+## Phase 1 — Diagnose Before Changing Anything
+
+Inspect the project and determine the actual cause.
+
+Check:
+
+### 1. Resources Page
+
+Find where the Resources page references:
+
+- UNHRC Background Guide
+- UNSC Background Guide
+
+Confirm which filenames are actually being used.
+
+There should only be ONE production filename for each guide.
+
+---
+
+### 2. Static Files
+
+Inspect the public directory.
+
+Verify:
+
+- files physically exist
+- filenames match exactly
+- correct extension (.pdf)
+- no duplicate/conflicting filenames
+- no case-sensitive mismatches
+
+---
+
+### 3. Static File Serving
+
+Inspect the Express configuration.
+
+Verify that:
+
+- express.static() correctly serves the public folder
+- PDF requests are never intercepted by API routes
+- wildcard routes (*) are placed AFTER express.static()
+- no middleware blocks PDF requests
+
+If middleware order is incorrect, fix it.
+
+---
+
+### 4. Production Build
+
+Verify that:
+
+- the build includes these PDFs
+- deployment copies them correctly
+- no build configuration excludes PDFs
+- published deployment contains the files
+
+---
+
+### 5. Server Logs
+
+Attempt to access:
+
+/bg-guide-unhrc.pdf
+
+and
+
+/bg-guide-unsc.pdf
+
+If HTTP 500 occurs:
+
+Identify the exact server error.
+
+Fix the underlying cause instead of masking it.
+
+---
+
+### 6. Compare Against Working Files
+
+Compare the broken PDFs with a working one (e.g. AIPPM).
+
+Verify that they use identical:
+
+- folder structure
+- routing
+- MIME type
+- deployment behaviour
+- serving configuration
+
+The only difference should be the file itself.
+
+---
+
+## Phase 2 — Clean Up
+
+If multiple versions exist, simplify them.
+
+Keep only one production version for each guide.
+
+Example:
+
+bg-guide-unhrc.pdf
+
+bg-guide-unsc.pdf
+
+Remove or archive duplicate variants:
+
+- bg-guide-unhrc-new.pdf
+- bg-guide-unhrc-img.pdf
+- bg-guide-unsc-new.pdf
+- bg-guide-unsc-img.pdf
+
+Update all references accordingly.
+
+---
+
+## Phase 3 — Performance
+
+ONLY after confirming functionality:
+
+If the PDFs are unnecessarily large:
+
+Compress them offline.
+
+Do NOT:
+
+- compress during runtime
+- use Python to serve or compress PDFs
+- create API endpoints
+- stream PDFs dynamically
+
+Serve only static PDF files.
+
+---
+
+## Phase 4 — Verification
+
+Verify:
+
+✓ Replit Preview
+
+/bg-guide-unhrc.pdf
+
+/bg-guide-unsc.pdf
+
+both open successfully.
+
+✓ Published Website
+
+The same URLs open successfully.
+
+✓ Resources Page
+
+Clicking Download/Open opens the PDFs in a new browser tab.
+
+No:
+
+- HTTP 500
+- endless loading
+- broken links
+
+---
+
+## Constraints
+
+DO NOT modify:
+
+- UI
+- layout
+- card styling
+- button styling
+- typography
+- spacing
+- section order
+- Resources page design
+
+Only repair the PDF serving.
+
+---
+
+## Final Deliverable
+
+After completing the fix, provide a concise report containing:
+
+1. Root cause identified.
+2. Files modified.
+3. Why the issue occurred.
+4. Why the implemented solution resolves it.
+5. Confirmation that both Replit Preview and the published website have been tested successfully.
+6. Confirmation that all five Background Guides now behave consistently.

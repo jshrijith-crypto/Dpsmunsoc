@@ -43,8 +43,8 @@ const categories: { title: string; icon: React.ElementType; files: ResourceFile[
       { name: "AIPPM Background Guide", size: "PDF", href: "/bg-guide-aippm.pdf" },
       { name: "DISEC Background Guide", size: "PDF", href: "/bg-guide-disec.pdf" },
       { name: "IPP Background Guide", size: "PDF", href: "/bg-guide-ipp.pdf" },
-      { name: "UNHRC Background Guide", size: "PDF", href: "/bg-guide-unhrc.pdf" },
-      { name: "UNSC Background Guide", size: "PDF", href: "/bg-guide-unsc.pdf" },
+      { name: "UNHRC Background Guide", size: "PDF", href: "/api/pdfs/bg-guide-unhrc.pdf" },
+      { name: "UNSC Background Guide", size: "PDF", href: "/api/pdfs/bg-guide-unsc.pdf" },
     ],
   },
   {
