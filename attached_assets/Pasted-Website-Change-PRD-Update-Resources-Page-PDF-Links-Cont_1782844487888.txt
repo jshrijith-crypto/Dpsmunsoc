@@ -1,0 +1,83 @@
+Website Change PRD: Update Resources Page PDF Links
+
+Context:
+This is the DPS MUN Society website. The Resources page currently has sections for Brochures, Background Guides, and Rulebooks. The design, layout, card style, spacing, icons, colors, and overall aesthetic are already correct and must not be changed.
+
+Goal:
+Replace dummy resource buttons with real PDF links and make all resource downloads open in a new browser tab instead of directly downloading.
+
+Scope of Changes:
+
+1. Brochures Section
+- Remove all three existing dummy brochure cards:
+  - IntraMUN 2026 Official Brochure
+  - Synthesis 2026 Overview
+  - PolicyX Guidebook
+- Add only one brochure card:
+  - Display title: The Forum Brochure
+  - File: use the uploaded Forum brochure PDF
+- Keep the same card design and button format.
+- The button text can remain “Download”, but clicking it must open the PDF in a new tab.
+
+2. Background Guides Section
+- The current Background Guide cards are dummy links.
+- Replace them with the five uploaded Background Guide PDFs.
+- Use each PDF’s actual file name as the displayed title on the card.
+- Do not manually rename the five background guide titles unless necessary.
+- Keep the file size and “PDF” metadata format if the existing page already shows it.
+- Each button must open the respective PDF in a new tab.
+
+3. Rulebooks Section
+- The Rulebooks section already has:
+  - IntraMUN Rulebook
+  - PolicyX Rulebook
+  - Synthesis Rulebook
+- Currently, clicking Download directly downloads the file.
+- Change this behavior so that each Rulebook PDF opens in a new browser tab instead.
+- Do not change the rulebook card titles, layout, design, or order.
+
+File Handling Requirements:
+- Use the existing project convention for static assets.
+- First inspect the current Resources page code and identify how existing PDFs/assets are referenced.
+- Place the new uploaded PDFs in the same static/public resource folder pattern already used by the project.
+- Suggested folder only if no existing convention is found:
+  - public/resources/
+  - or client/public/resources/
+- Do not store these files in the database.
+- Do not create backend routes unless the project already uses backend routes for static resource files.
+
+Technical Requirements:
+- PDF links should use:
+  target="_blank"
+  rel="noopener noreferrer"
+- Avoid the HTML download attribute.
+- Ensure links work after deployment on Replit.
+- Make sure filenames with spaces are handled safely by either:
+  - using URL-safe filenames, or
+  - correctly encoding the href path.
+- Prefer simple lowercase hyphenated file names internally, while displaying the original readable file name on the card.
+
+Design Requirements:
+- No changes to:
+  - background image
+  - navbar
+  - spacing
+  - card styling
+  - icons
+  - fonts
+  - colors
+  - hover effects
+  - section headings
+- Only replace resource data and link behavior.
+
+Acceptance Criteria:
+- Brochures section shows only one card: “The Forum Brochure”.
+- The three dummy brochure cards are fully removed.
+- Background Guides section shows exactly five cards, one for each uploaded BG PDF.
+- Each BG card displays the file name as its title.
+- Rulebooks still show the same three cards.
+- Clicking Download on Brochure, Background Guides, and Rulebooks opens the PDF in a new tab.
+- No PDF link triggers forced direct download.
+- No visual/aesthetic changes are made to the Resources page.
+- Page works on desktop and mobile.
+- No database or admin dashboard changes are made.

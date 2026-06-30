@@ -1,40 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FileText, Download, File, Archive, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { FileText, Download, File, Archive } from "lucide-react";
 import PageBackdrop from "@/components/layout/PageBackdrop";
 
-const categories = [
-  {
-    title: "Brochures",
-    icon: FileText,
-    files: [
-      { name: "IntraMUN 2026 Official Brochure", size: "2.4 MB" },
-      { name: "Synthesis 2026 Overview", size: "1.1 MB" },
-      { name: "PolicyX Guidebook", size: "3.2 MB" },
-    ]
-  },
-  {
-    title: "Background Guides",
-    icon: Book,
-    files: [
-      { name: "UNSC: Nuclear Non-Proliferation", size: "5.6 MB" },
-      { name: "UNHRC: Refugee Rights Framework", size: "4.2 MB" },
-      { name: "AIPPM: Constitutional Reforms", size: "3.8 MB" },
-    ]
-  },
-  {
-    title: "Rulebooks",
-    icon: Archive,
-    files: [
-      { name: "IntraMUN Rulebook", size: "6.9 MB", href: "/intramun-rulebook.pdf", download: "IntraMUN Rulebook.pdf" },
-      { name: "PolicyX Rulebook", size: "7.3 MB", href: "/policyX-rulebook.pdf", download: "PolicyX Rulebook.pdf" },
-      { name: "Synthesis Rulebook", size: "8.9 MB", href: "/synthesis-rulebook.pdf", download: "Synthesis Rulebook.pdf" },
-    ]
-  }
-];
-
-function Book(props: any) {
+function Book(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
@@ -53,12 +22,48 @@ function Book(props: any) {
   );
 }
 
+type ResourceFile = {
+  name: string;
+  size: string;
+  href: string;
+};
+
+const categories: { title: string; icon: React.ElementType; files: ResourceFile[] }[] = [
+  {
+    title: "Brochures",
+    icon: FileText,
+    files: [
+      { name: "The Forum Brochure", size: "PDF", href: "/forum-brochure.pdf" },
+    ],
+  },
+  {
+    title: "Background Guides",
+    icon: Book,
+    files: [
+      { name: "AIPPM Background Guide", size: "PDF", href: "/bg-guide-aippm.pdf" },
+      { name: "DISEC Background Guide", size: "PDF", href: "/bg-guide-disec.pdf" },
+      { name: "IPP Background Guide", size: "PDF", href: "/bg-guide-ipp.pdf" },
+      { name: "UNHRC Background Guide", size: "PDF", href: "/bg-guide-unhrc.pdf" },
+      { name: "UNSC Background Guide", size: "PDF", href: "/bg-guide-unsc.pdf" },
+    ],
+  },
+  {
+    title: "Rulebooks",
+    icon: Archive,
+    files: [
+      { name: "IntraMUN Rulebook", size: "PDF", href: "/intramun-rulebook.pdf" },
+      { name: "PolicyX Rulebook", size: "PDF", href: "/policyX-rulebook.pdf" },
+      { name: "Synthesis Rulebook", size: "PDF", href: "/synthesis-rulebook.pdf" },
+    ],
+  },
+];
+
 export default function Resources() {
   return (
     <div className="min-h-screen pt-24 pb-32 relative">
       <PageBackdrop />
       <div className="container mx-auto px-4 md:px-8 relative z-10">
-        
+
         {/* Header */}
         <div className="max-w-4xl mb-24">
           <motion.div
@@ -77,7 +82,7 @@ export default function Resources() {
         {/* Grids */}
         <div className="space-y-16">
           {categories.map((category, idx) => (
-            <motion.div 
+            <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -90,7 +95,7 @@ export default function Resources() {
                 </div>
                 <h2 className="text-2xl font-serif">{category.title}</h2>
               </div>
-              
+
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {category.files.map((file, i) => (
                   <div key={i} className="group p-6 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition-colors flex flex-col justify-between">
@@ -98,24 +103,18 @@ export default function Resources() {
                       <File className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
                       <div>
                         <h3 className="font-medium text-foreground leading-tight mb-2 group-hover:text-primary transition-colors">{file.name}</h3>
-                        <span className="text-xs text-muted-foreground uppercase tracking-wider">{file.size} • PDF</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">{file.size}</span>
                       </div>
                     </div>
-                    {(file as any).href ? (
-                      <a
-                        href={(file as any).href}
-                        download={(file as any).download}
-                        className="w-full inline-flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 group-hover:border-primary/50 transition-colors rounded-md px-4 py-2 text-sm font-medium text-foreground"
-                      >
-                        <Download className="w-4 h-4 mr-2" />
-                        Download
-                      </a>
-                    ) : (
-                      <Button variant="secondary" className="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-foreground group-hover:border-primary/50 transition-colors">
-                        <Download className="w-4 h-4 mr-2" />
-                        Download
-                      </Button>
-                    )}
+                    <a
+                      href={file.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 group-hover:border-primary/50 transition-colors rounded-md px-4 py-2 text-sm font-medium text-foreground"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Download
+                    </a>
                   </div>
                 ))}
               </div>
