@@ -1,0 +1,99 @@
+PRD: Fix UNHRC and UNSC Background Guide PDF Loading Error
+
+Issue:
+On the published website, these two PDF links are not working:
+- UNHRC Background Guide
+- UNSC Background Guide
+
+They either take too long to load in Replit preview or show HTTP ERROR 500 on the live domain.
+
+Goal:
+Fix only these two PDF links so they open properly in a new tab like the other working Background Guide PDFs.
+
+Scope:
+- Do not change the Resources page design.
+- Do not change card layout, text style, background, buttons, icons, or spacing.
+- Only fix the file path/loading issue for UNHRC and UNSC Background Guides.
+
+Tasks:
+
+1. Inspect current Resources page code
+- Find where Background Guide PDF links are defined.
+- Compare working files like:
+  - AIPPM Background Guide
+  - DISEC Background Guide
+  - IPP Background Guide
+with the broken ones:
+  - UNHRC Background Guide
+  - UNSC Background Guide
+
+2. Verify PDF file location
+- Check whether the actual PDF files exist in the deployed/public static folder.
+- Confirm the exact filenames.
+- Make sure the href path exactly matches the file names.
+- Check for case sensitivity issues:
+  - unhcr vs UNHRC
+  - unsc vs UNSC
+- Check for spelling mistakes.
+- Check for spaces/special characters in filenames.
+
+3. Rename files safely if needed
+Rename the files internally to simple URL-safe names:
+
+- bg-guide-unhrc.pdf
+- bg-guide-unsc.pdf
+
+Then update the Resources page links to:
+
+- /bg-guide-unhrc.pdf
+- /bg-guide-unsc.pdf
+
+or, if the project uses a resources folder:
+
+- /resources/bg-guide-unhrc.pdf
+- /resources/bg-guide-unsc.pdf
+
+Use the same folder pattern as the other working PDFs.
+
+4. Fix PDF serving behavior
+- These PDFs must be served as static files.
+- Do not route them through Express manually unless the project already does that.
+- Do not use API routes for these PDFs.
+- Do not store PDFs in MongoDB.
+- They should be inside the public/static assets folder used by the frontend.
+
+5. Link behavior
+Each PDF link must open in a new tab:
+
+Use:
+target="_blank"
+rel="noopener noreferrer"
+
+Do not use:
+download
+
+6. File size/performance check
+- If UNHRC or UNSC PDFs are much larger than the other guides, compress or optimize the PDFs before uploading.
+- Large PDFs should still open in the browser and must not cause a server 500 error.
+- Ensure Replit is not timing out because the app is trying to process the PDF dynamically.
+
+7. Deployment check
+After changes:
+- Test locally/Replit preview:
+  - /bg-guide-unhrc.pdf
+  - /bg-guide-unsc.pdf
+or the correct folder-based paths.
+- Test from the Resources page buttons.
+- Test on live domain:
+  - dpsmunsoc.online/bg-guide-unhrc.pdf
+  - dpsmunsoc.online/bg-guide-unsc.pdf
+or the correct deployed paths.
+
+Acceptance Criteria:
+- UNHRC Background Guide opens in a new browser tab.
+- UNSC Background Guide opens in a new browser tab.
+- No HTTP 500 error appears.
+- The two files do not hang indefinitely in Replit preview.
+- Other Background Guides still work.
+- Rulebooks and Brochure links remain unaffected.
+- No design or layout changes are made.
