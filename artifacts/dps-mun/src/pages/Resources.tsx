@@ -40,11 +40,11 @@ const categories: { title: string; icon: React.ElementType; files: ResourceFile[
     title: "Background Guides",
     icon: Book,
     files: [
-      { name: "AIPPM Background Guide", size: "PDF", href: "/bg-guide-aippm.pdf" },
-      { name: "DISEC Background Guide", size: "PDF", href: "/bg-guide-disec.pdf" },
-      { name: "IPP Background Guide", size: "PDF", href: "/bg-guide-ipp.pdf" },
-      { name: "UNHRC Background Guide", size: "PDF", href: "/api/pdfs/bg-guide-unhrc.pdf" },
-      { name: "UNSC Background Guide", size: "PDF", href: "/api/pdfs/bg-guide-unsc.pdf" },
+      { name: "AIPPM Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1BODetDzqZTQXH4Guv9NJFAjjrxE5SR6r/preview" },
+      { name: "DISEC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1pWycEDJtk7p0V6ErnueyjHk1dq3qbhww/preview" },
+      { name: "IPP Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1euiEhlfJzhI-tEL3sn_gDG5c48kg0IWy/preview" },
+      { name: "UNHRC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1quwn5JQnXD_dc1TLi-CYt5aDHXiZTJ6v/preview" },
+      { name: "UNSC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1WQ7WWjIPJjeWHhPNSJ-SWb0xlki4AS1W/preview" },
     ],
   },
   {

@@ -1,0 +1,180 @@
+# PRD: Migrate All Background Guides to Google Drive & Remove Legacy PDF Infrastructure
+
+## Context
+
+The Resources page of the DPS Debate & MUN Society website currently contains five Background Guide cards.
+
+Previously, these PDFs were hosted within the Replit project. Due to deployment limitations with large static PDFs, all Background Guides are now being migrated to Google Drive.
+
+This migration should be completed cleanly by removing every piece of unused PDF infrastructure from the project.
+
+No changes should be made to the website's appearance.
+
+---
+
+## Objective
+
+Replace every Background Guide link with its corresponding Google Drive Preview link.
+
+After doing so, completely remove every unused Background Guide PDF, backend route, and server configuration that was previously created for serving these files.
+
+The end result should be a cleaner codebase with no unused files or dead code.
+
+---
+
+## Google Drive Links
+
+Replace the existing links with these Google Drive Preview URLs.
+
+AIPPM
+https://drive.google.com/file/d/1BODetDzqZTQXH4Guv9NJFAjjrxE5SR6r/preview
+
+DISEC
+https://drive.google.com/file/d/1pWycEDJtk7p0V6ErnueyjHk1dq3qbhww/preview
+
+IPP
+https://drive.google.com/file/d/1euiEhlfJzhI-tEL3sn_gDG5c48kg0IWy/preview
+
+UNHRC
+https://drive.google.com/file/d/1quwn5JQnXD_dc1TLi-CYt5aDHXiZTJ6v/preview
+
+UNSC
+https://drive.google.com/file/d/1WQ7WWjIPJjeWHhPNSJ-SWb0xlki4AS1W/preview
+
+---
+
+## Frontend Changes
+
+Update only the Background Guides section.
+
+Do NOT modify:
+
+- Card layout
+- Card design
+- Icons
+- Typography
+- Colors
+- Button styling
+- Spacing
+- Animations
+- Resources page layout
+
+The page should look visually identical.
+
+Each Background Guide button must:
+
+- Open in a new browser tab.
+- Use:
+  target="_blank"
+  rel="noopener noreferrer"
+
+Remove any download attribute if present.
+
+Keep all card titles exactly the same.
+
+---
+
+## Backend Cleanup
+
+Since Background Guides will no longer be hosted inside the project:
+
+Remove every piece of code that was added exclusively for serving these PDFs.
+
+This includes (if present):
+
+- express.static() middleware created specifically for /api/pdfs
+- /api/pdfs routes
+- Any PDF-serving middleware
+- Any helper functions created only for Background Guide serving
+- Any imports that become unused after removal
+
+Ensure no unused code remains.
+
+---
+
+## File Cleanup
+
+Delete every Background Guide PDF stored inside the project.
+
+This includes every version such as:
+
+- bg-guide-aippm.pdf
+- bg-guide-disec.pdf
+- bg-guide-ipp.pdf
+- bg-guide-unhrc.pdf
+- bg-guide-unsc.pdf
+
+as well as any duplicate variants including:
+
+- *-new.pdf
+- *-img.pdf
+
+Delete only Background Guide PDFs.
+
+Do NOT delete:
+
+- Rulebooks
+- Forum Brochure
+- Any other resources
+- Images
+- Logos
+- Assets unrelated to Background Guides
+
+---
+
+## Preserve Existing Features
+
+Do NOT modify:
+
+- Brochures section
+- Rulebooks section
+- Admin dashboard
+- Database
+- MongoDB
+- Registration system
+- Contacts
+- API routes unrelated to PDFs
+- Website styling
+- Routing
+- Navigation
+
+Everything else must continue working exactly as before.
+
+---
+
+## Verification
+
+Verify the following after implementation:
+
+✓ All five Background Guide buttons open the correct Google Drive Preview link.
+
+✓ Every Background Guide opens in a new browser tab.
+
+✓ No Background Guide references any local Replit PDF.
+
+✓ No /api/pdfs routes remain.
+
+✓ No unused Background Guide PDFs remain inside the repository.
+
+✓ Rulebooks still work.
+
+✓ Forum Brochure still works.
+
+✓ Resources page appearance is unchanged.
+
+✓ No console errors.
+
+✓ No broken links.
+
+---
+
+## Deliverables
+
+After completing the work, provide a concise report containing:
+
+1. Files modified.
+2. Files deleted.
+3. Backend code removed.
+4. Confirmation that all five Background Guides now use Google Drive Preview links.
+5. Confirmation that all obsolete Background Guide infrastructure has been completely removed.
+6. Confirmation that Rulebooks and the Forum Brochure remain unaffected.

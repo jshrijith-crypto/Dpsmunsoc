@@ -3,7 +3,6 @@ import cors from "cors";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import pinoHttp from "pino-http";
-import path from "path";
 import router from "./routes";
 import { logger } from "./lib/logger";
 
@@ -69,10 +68,6 @@ app.use(
     },
   }),
 );
-
-// Serve large PDFs that exceed Replit's static CDN size limit via Express streaming
-const pdfsDir = path.resolve(__dirname, "..", "pdfs");
-app.use("/api/pdfs", express.static(pdfsDir, { maxAge: "1d" }));
 
 app.use("/api", router);
 
