@@ -73,7 +73,7 @@ export default function Home() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
             className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight leading-tight mb-8 max-w-5xl"
           >
-            DPS MUN <span className="text-primary italic">Society</span>
+            DPS Debate and MUN <span className="text-primary italic">Society</span>
           </motion.h1>
 
           <motion.p
