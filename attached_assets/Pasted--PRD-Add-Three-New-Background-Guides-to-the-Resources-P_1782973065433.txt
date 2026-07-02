@@ -1,0 +1,162 @@
+# PRD: Add Three New Background Guides to the Resources Page
+
+## Context
+
+The Resources page currently contains five Background Guide cards:
+
+- AIPPM Background Guide
+- DISEC Background Guide
+- IPP Background Guide
+- UNHRC Background Guide
+- UNSC Background Guide
+
+All five Background Guides are now hosted on Google Drive using Preview links and are functioning correctly.
+
+The page layout, styling, spacing, icons, typography, animations, and responsiveness are exactly how they should be.
+
+No existing functionality should be modified.
+
+---
+
+## Objective
+
+Add three additional Background Guide cards while maintaining the exact same design and behaviour as the existing cards.
+
+The new guides are:
+
+1. CCC Background Guide
+2. ECOSOC Background Guide
+3. IPC Background Guide
+
+---
+
+## Google Drive Preview Links
+
+Convert the supplied Google Drive links into Preview URLs.
+
+CCC Background Guide
+https://drive.google.com/file/d/1k5PpdVviBeJPrvtDv7Gvp08EVpN_OCgi/preview
+
+ECOSOC Background Guide
+https://drive.google.com/file/d/1FPl66bWS4RXDmbPsnAkLZNngtDcvjxV_/preview
+
+IPC Background Guide
+https://drive.google.com/file/d/1fEAg9i7H4Ox5ads5BM5oSKFBw0ZCucle/preview
+
+---
+
+## Card Requirements
+
+Create three new cards identical to the existing Background Guide cards.
+
+Card titles:
+
+- CCC Background Guide
+- ECOSOC Background Guide
+- IPC Background Guide
+
+Each card should display:
+
+- Existing PDF icon
+- "PDF" subtitle
+- Existing "Download" button
+
+Do not alter the styling in any way.
+
+---
+
+## Link Behaviour
+
+Each Download button must:
+
+- Open the respective Google Drive Preview link
+- Open in a new browser tab
+- Use:
+
+target="_blank"
+
+rel="noopener noreferrer"
+
+Do not use the HTML download attribute.
+
+---
+
+## Layout Requirements
+
+Maintain the existing responsive grid.
+
+Do not hard-code rows.
+
+Allow the grid to automatically accommodate the three additional cards.
+
+The final order should be:
+
+Row 1
+- AIPPM
+- DISEC
+- IPP
+
+Row 2
+- UNHRC
+- UNSC
+- CCC
+
+Row 3
+- ECOSOC
+- IPC
+
+The final row will naturally contain two cards.
+
+Do not modify spacing or grid styling.
+
+---
+
+## Preserve Everything Else
+
+Do NOT modify:
+
+- Brochures
+- Rulebooks
+- Articles
+- Navbar
+- Footer
+- Backend
+- Database
+- Admin dashboard
+- Registration system
+- Styling
+- Animations
+- Responsive behaviour
+
+Only add the three new Background Guide cards.
+
+---
+
+## Verification
+
+Verify that:
+
+✓ Eight Background Guide cards are displayed.
+
+✓ All eight cards have identical styling.
+
+✓ All eight buttons open the correct Google Drive Preview links.
+
+✓ Every guide opens in a new browser tab.
+
+✓ Resources page layout remains clean and responsive.
+
+✓ No visual regressions occur.
+
+✓ Existing five Background Guides continue functioning exactly as before.
+
+---
+
+## Deliverables
+
+After implementation, provide a short summary containing:
+
+1. Files modified.
+2. Confirmation that all eight Background Guides are present.
+3. Confirmation that all Google Drive Preview links are working.
+4. Confirmation that no other part of the website was modified.

@@ -45,6 +45,9 @@ const categories: { title: string; icon: React.ElementType; files: ResourceFile[
       { name: "IPP Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1euiEhlfJzhI-tEL3sn_gDG5c48kg0IWy/preview" },
       { name: "UNHRC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1quwn5JQnXD_dc1TLi-CYt5aDHXiZTJ6v/preview" },
       { name: "UNSC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1WQ7WWjIPJjeWHhPNSJ-SWb0xlki4AS1W/preview" },
+      { name: "CCC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1k5PpdVviBeJPrvtDv7Gvp08EVpN_OCgi/preview" },
+      { name: "ECOSOC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1FPl66bWS4RXDmbPsnAkLZNngtDcvjxV_/preview" },
+      { name: "IPC Background Guide", size: "PDF", href: "https://drive.google.com/file/d/1fEAg9i7H4Ox5ads5BM5oSKFBw0ZCucle/preview" },
     ],
   },
   {
