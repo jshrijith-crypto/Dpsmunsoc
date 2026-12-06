@@ -4,7 +4,7 @@ The official website for the DPS MUN (Model United Nations) Society at CHRIST (D
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/dps-mun run dev` — run the frontend (port 25265, preview at `/`)
+- `PORT=3000 BASE_PATH=/ pnpm --filter @workspace/dps-mun run dev` — run the frontend (port 3000, preview at `/`)
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080, preview at `/api`)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
