@@ -20,6 +20,10 @@ export interface IRegistration extends Document {
   college?: string;
   event: string;
   experienceLevel?: string;
+  emailId?: string;
+  age?: number;
+  institutionCategory?: string;
+  accommodation?: "Yes" | "No";
   submittedAt: Date;
 
   conference?: string;
@@ -66,6 +70,10 @@ const RegistrationSchema = new Schema<IRegistration>(
     college: { type: String },
     event: { type: String, required: true },
     experienceLevel: { type: String },
+    emailId: { type: String },
+    age: { type: Number },
+    institutionCategory: { type: String },
+    accommodation: { type: String, enum: ["Yes", "No"] },
     submittedAt: { type: Date, default: () => new Date() },
 
     conference: { type: String },

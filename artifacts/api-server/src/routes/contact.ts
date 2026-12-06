@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { SubmitContactBody } from "@workspace/api-zod";
 import { connectMongoDB } from "../lib/mongodb";
+import { enqueueSheetSubmission } from "../lib/google-sheets-sync/runtime";
 import Contact from "../models/Contact";
 import { requireAdmin } from "../middleware/requireAdmin";
 
@@ -44,6 +45,7 @@ router.post("/contact", async (req, res): Promise<void> => {
 
     const contact = new Contact(parsed.data);
     const saved = await contact.save();
+    await enqueueSheetSubmission(req, "contacts", saved);
 
     req.log.info({ id: String(saved._id) }, "Contact form saved successfully");
 
@@ -52,7 +54,7 @@ router.post("/contact", async (req, res): Promise<void> => {
       message: "Your message has been received. We will get back to you soon!",
     });
   } catch (err) {
-    req.log.error({ err }, "Failed to save contact to MongoDB");
+    req.log.error({ errorType: err instanceof Error ? err.name : "unknown" }, "Failed to save contact to MongoDB");
     res.status(500).json({
       error: "Failed to send message. Please try again.",
     });

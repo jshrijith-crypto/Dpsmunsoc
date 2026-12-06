@@ -11,6 +11,15 @@ out-tsc
 # dependencies
 node_modules
 
+# Local environment variables and secrets
+.env
+.env.*
+.envrc
+.secret
+.secrets
+*.secret
+*.secrets
+
 # IDEs and editors
 /.idea
 .project

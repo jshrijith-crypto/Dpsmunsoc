@@ -4,6 +4,7 @@ import session from "express-session";
 import MongoStore from "connect-mongo";
 import pinoHttp from "pino-http";
 import router from "./routes";
+import { databaseConfig } from "./lib/database-config";
 import { logger } from "./lib/logger";
 
 const app: Express = express();
@@ -42,19 +43,14 @@ if (!sessionSecret) {
   throw new Error("SESSION_SECRET environment variable is required.");
 }
 
-const mongoUri = process.env["MONGODB_URI"];
-if (!mongoUri) {
-  throw new Error("MONGODB_URI environment variable is required.");
-}
-
 app.use(
   session({
     secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
-      mongoUrl: mongoUri,
-      dbName: "dpsmunsocWebsite",
+      mongoUrl: databaseConfig.uri,
+      dbName: databaseConfig.dbName,
       collectionName: "sessions",
       ttl: 8 * 60 * 60,
       autoRemove: "native",

@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
+import { FUTURE_MUN_EVENT_IDS } from "@workspace/api-zod";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -29,6 +30,7 @@ type Registration = {
   id: string; name: string; email: string; phone: string;
   college: string; classSection: string; rollNumber: string;
   conference: string; event: string; experienceLevel: string;
+  emailId?: string; age?: number | null; institutionCategory?: string; accommodation?: string;
   munExperience: string;
   committeePreferences: string[];
   portfolioPreferences: PortfolioPref[];
@@ -46,6 +48,8 @@ type ContactSubmission = {
 };
 
 type SortOrder = "asc" | "desc";
+
+const isFutureMun = (event: string) => FUTURE_MUN_EVENT_IDS.some((id) => id === event);
 
 // ── Constants & helpers ────────────────────────────────────────────────────────
 
@@ -69,6 +73,7 @@ function filterRegs(regs: Registration[], search: string, sort: SortOrder) {
         r.name.toLowerCase().includes(q) ||
         (r.rollNumber ?? "").toLowerCase().includes(q) ||
         r.email.toLowerCase().includes(q) ||
+        (isFutureMun(r.event) && ((r.emailId ?? "").toLowerCase().includes(q) || r.college.toLowerCase().includes(q))) ||
         (r.participant2?.name ?? "").toLowerCase().includes(q) ||
         (r.participant2?.rollNumber ?? "").toLowerCase().includes(q) ||
         (r.teammate?.name ?? "").toLowerCase().includes(q) ||
@@ -179,6 +184,36 @@ function DetailRow({ label, value }: { label: string; value?: string | null }) {
 function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
     <div className="text-[10px] uppercase tracking-widest text-primary font-medium mb-3 mt-1">{children}</div>
+  );
+}
+
+function FutureMunDetails({ reg }: { reg: Registration }) {
+  return (
+    <div className="space-y-1">
+      <DetailRow label="Full Name" value={reg.name} />
+      <DetailRow label="Email" value={reg.email} />
+      <DetailRow label="Email ID" value={reg.emailId} />
+      <DetailRow label="Contact Number (WhatsApp Enabled)" value={reg.phone} />
+      <DetailRow label="Age" value={reg.age != null ? String(reg.age) : undefined} />
+      <DetailRow label="MUN Experience (EB + Delegate)" value={reg.munExperience} />
+      <DetailRow label="School/University/Institute" value={reg.institutionCategory} />
+      <DetailRow label="Name of the Institution" value={reg.college} />
+      <DetailRow label="Legacy Experience Level" value={reg.experienceLevel} />
+      <DetailRow label="Accommodation (2 nights, 3 days)" value={reg.accommodation} />
+      {[0, 1, 2].map((index) => {
+        const preference = reg.portfolioPreferences[index];
+        const committee = reg.committeePreferences[index] ?? preference?.committee;
+        if (!committee && !preference) return null;
+        return (
+          <section key={index} className="border-t border-white/[0.06] pt-3">
+            <DetailRow label={`Committee Preference ${index + 1}`} value={committee} />
+            {preference?.portfolios.map((portfolio, i) => (
+              <DetailRow key={i} label={`Portfolio Preference ${i + 1}`} value={portfolio} />
+            ))}
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
@@ -354,6 +389,7 @@ function RegCard({
   const isPolicyX = reg.event === "Policy X 2026";
   const isSynthesis = reg.event === "Synthesis 2026";
   const isIntraMUN = reg.event === "IntraMUN 2026";
+  const isFutureMUN = isFutureMun(reg.event);
 
   const subtitle = (isPolicyX && reg.participant2)
     ? `${reg.name}  ·  ${reg.participant2.name}`
@@ -424,7 +460,13 @@ function RegCard({
               {isIntraMUN && <IntraMUNDetails reg={reg} />}
               {isSynthesis && <SynthesisDetails reg={reg} />}
               {isPolicyX && <PolicyXDetails reg={reg} />}
-              {!isIntraMUN && !isSynthesis && !isPolicyX && (
+              {isFutureMUN && (
+                <>
+                  <FutureMunDetails reg={reg} />
+                  <DetailRow label="Submitted At" value={fmtDate(reg.submittedAt)} />
+                </>
+              )}
+              {!isIntraMUN && !isSynthesis && !isPolicyX && !isFutureMUN && (
                 <div className="space-y-1">
                   <DetailRow label="Name" value={reg.name} />
                   <DetailRow label="Email" value={reg.email} />
@@ -488,6 +530,7 @@ function RegistrationModal({
   const isIntraMUN = reg.event === "IntraMUN 2026";
   const isSynthesis = reg.event === "Synthesis 2026";
   const isPolicyX = reg.event === "Policy X 2026";
+  const isFutureMUN = isFutureMun(reg.event);
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) onClose(); }}>
@@ -505,12 +548,16 @@ function RegistrationModal({
         </DialogHeader>
 
         <div>
-          <DetailRow label="Name" value={reg.name} />
-          <DetailRow label="Email" value={reg.email} />
-          <DetailRow label="Phone" value={reg.phone} />
-          {reg.classSection && <DetailRow label="Class & Section" value={reg.classSection} />}
-          {reg.rollNumber && <DetailRow label="Register Number" value={reg.rollNumber} />}
-          {!reg.classSection && reg.college && <DetailRow label="College" value={reg.college} />}
+          {isFutureMUN ? <FutureMunDetails reg={reg} /> : (
+            <>
+              <DetailRow label="Name" value={reg.name} />
+              <DetailRow label="Email" value={reg.email} />
+              <DetailRow label="Phone" value={reg.phone} />
+              {reg.classSection && <DetailRow label="Class & Section" value={reg.classSection} />}
+              {reg.rollNumber && <DetailRow label="Register Number" value={reg.rollNumber} />}
+              {!reg.classSection && reg.college && <DetailRow label="College" value={reg.college} />}
+            </>
+          )}
 
           {isIntraMUN && reg.munExperience && (
             <div className="py-2.5 border-b border-white/[0.06]">
@@ -681,7 +728,7 @@ export default function Admin() {
     intramun:  { url: "/api/registrations/export?event=intramun",  filename: "DPS-MUNSOC-IntraMUN-Registrations.xlsx", label: "Export IntraMUN Registrations" },
     synthesis: { url: "/api/registrations/export?event=synthesis", filename: "DPS-MUNSOC-Synthesis-Registrations.xlsx",label: "Export Synthesis Registrations" },
     policyx:   { url: "/api/registrations/export?event=policyx",   filename: "DPS-MUNSOC-PolicyX-Registrations.xlsx", label: "Export PolicyX Registrations" },
-    futuremun: { url: "/api/registrations/export?event=overview",  filename: "DPS-MUNSOC-Registrations.xlsx",         label: "Export Registrations" },
+    futuremun: { url: "/api/registrations/export?event=futuremun",  filename: "DPS-MUNSOC-Future-MUN-2027-Registrations.xlsx", label: "Export Future MUN Registrations" },
     contacts:  { url: "/api/contacts/export",                      filename: "contacts.xlsx",                          label: "Export Contacts" },
   };
 
@@ -729,9 +776,7 @@ export default function Admin() {
   const intraMUN = registrations.filter(r => r.event === "IntraMUN 2026");
   const synthesis = registrations.filter(r => r.event === "Synthesis 2026");
   const policyX = registrations.filter(r => r.event === "Policy X 2026");
-  const futureMUN = registrations.filter(r =>
-    r.event === "Future MUN" || r.event === "future-mun"
-  );
+  const futureMUN = registrations.filter(r => isFutureMun(r.event));
 
   // Overview sorted registrations (all events, ordered by submission time)
   const overviewSortedRegs = [...registrations].sort((a, b) => {
@@ -813,12 +858,13 @@ export default function Admin() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10"
+          className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4 mb-10"
         >
           <StatCard label="Total Registrations" value={registrations.length} />
           <StatCard label="IntraMUN" value={intraMUN.length} />
           <StatCard label="Synthesis" value={synthesis.length} />
           <StatCard label="PolicyX" value={policyX.length} />
+          <StatCard label="Future MUN" value={futureMUN.length} />
           <StatCard label="Contact Submissions" value={contacts.length} />
         </motion.div>
 
