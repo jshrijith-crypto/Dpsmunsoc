@@ -1,14 +1,7 @@
 import mongoose from "mongoose";
 import { type Request, type Response, type NextFunction } from "express";
+import { databaseConfig } from "./database-config";
 import { logger } from "./logger";
-
-if (!process.env["MONGODB_URI"]) {
-  logger.error(
-    "MONGODB_URI is not set — database routes will return 503. Add it to Replit Secrets.",
-  );
-}
-
-const MONGODB_URI = process.env["MONGODB_URI"] ?? "";
 
 // ── Connection event listeners ─────────────────────────────────────────────────
 
@@ -46,12 +39,8 @@ export async function connectMongoDB(): Promise<void> {
     return;
   }
 
-  if (!MONGODB_URI) {
-    throw new Error("MONGODB_URI is not configured. Add it to Replit Secrets.");
-  }
-
-  await mongoose.connect(MONGODB_URI, {
-    dbName: "dpsmunsocWebsite",
+  await mongoose.connect(databaseConfig.uri, {
+    dbName: databaseConfig.dbName,
     serverSelectionTimeoutMS: 15000,
     socketTimeoutMS: 45000,
     connectTimeoutMS: 15000,

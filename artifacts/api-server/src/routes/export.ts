@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import * as XLSX from "xlsx";
+import { FUTURE_MUN_EVENT_IDS, FUTURE_MUN_EVENT_LABEL } from "@workspace/api-zod";
 import { connectMongoDB } from "../lib/mongodb";
 import Registration from "../models/Registration";
 import Contact from "../models/Contact";
@@ -33,7 +34,7 @@ const normalise = (s: string) =>
 /** Create a single-event worksheet, always including headers. */
 function makeSheet(
   headers: string[],
-  rows: Record<string, string>[],
+  rows: Record<string, string | number>[],
   colWidths: number[],
 ): XLSX.WorkSheet {
   if (rows.length === 0) {
@@ -121,6 +122,40 @@ type Reg = Awaited<ReturnType<typeof Registration.find>>[number] & {
   committeePreferences?: string[];
 };
 
+const FUTURE_MUN_FIELDS = [
+  "Reference ID", "Submitted At", "Event", "Email", "Full Name", "Email ID",
+  "Contact Number (WhatsApp Enabled)", "Age", "MUN Experience (EB + Delegate)",
+  "School/University/Institute", "Name of the Institution", "Accommodation (2 nights, 3 days)",
+  "Legacy Experience Level",
+];
+const FUTURE_MUN_PREFERENCES = [1, 2, 3].flatMap((i) => [
+  `Committee Preference ${i}`,
+  ...[1, 2, 3].map((j) => `Preference ${i} — Portfolio ${j}`),
+]);
+const FUTURE_MUN_HEADERS = [...FUTURE_MUN_FIELDS, ...FUTURE_MUN_PREFERENCES];
+const FUTURE_MUN_WIDTHS = [28, 22, 22, 34, 28, 34, 30, 9, 44, 30, 30, 29, 24,
+  ...FUTURE_MUN_PREFERENCES.map((_, i) => i % 4 === 0 ? 23 : 29)];
+
+function buildFutureMunRows(regs: Reg[]): Record<string, string | number>[] {
+  return regs.map((reg) => {
+    const fields = [
+      String(reg._id), fmtTimestamp(new Date(reg.submittedAt)), reg.conference || reg.event,
+      reg.email, reg.name, reg.emailId ?? "", reg.phone, reg.age ?? "",
+      reg.munExperience ?? "", reg.institutionCategory ?? "", reg.college ?? "",
+      reg.accommodation ?? "", reg.experienceLevel ?? "",
+    ];
+    const preferences = [0, 1, 2].flatMap((i) => {
+      const preference = reg.portfolioPreferences?.[i];
+      return [
+        reg.committeePreferences?.[i] ?? preference?.committee ?? "",
+        ...[0, 1, 2].map((j) => preference?.portfolios?.[j] ?? ""),
+      ];
+    });
+    const values = [...fields, ...preferences];
+    return Object.fromEntries(FUTURE_MUN_HEADERS.map((header, i) => [header, values[i] ?? ""]));
+  });
+}
+
 function buildIntraMUNRows(regs: Reg[]): Record<string, string>[] {
   return regs.map((r) => {
     const pp = r.portfolioPreferences ?? [];
@@ -207,13 +242,14 @@ function buildOverviewSheet(
   intraMUNRegs: Reg[],
   synthesisRegs: Reg[],
   policyXRegs: Reg[],
+  futureMunRegs: Reg[],
 ): XLSX.WorkSheet {
-  const aoa: (string | null)[][] = [];
+  const aoa: (string | number | null)[][] = [];
 
   const sections: {
     title: string;
     headers: string[];
-    rows: Record<string, string>[];
+    rows: Record<string, string | number>[];
   }[] = [
     {
       title: "IntraMUN 2026 — Registrations",
@@ -229,6 +265,11 @@ function buildOverviewSheet(
       title: "Policy X 2026 — Registrations",
       headers: POLICYX_HEADERS,
       rows: buildPolicyXRows(policyXRegs),
+    },
+    {
+      title: "Future MUN — Registrations",
+      headers: FUTURE_MUN_HEADERS,
+      rows: buildFutureMunRows(futureMunRegs),
     },
   ];
 
@@ -255,8 +296,7 @@ function buildOverviewSheet(
   }
 
   const ws = XLSX.utils.aoa_to_sheet(aoa);
-  // Column widths based on the widest event (IntraMUN = 19 cols)
-  ws["!cols"] = INTRAMUN_COL_WIDTHS.map((wch) => ({ wch }));
+  ws["!cols"] = FUTURE_MUN_WIDTHS.map((width, i) => ({ wch: Math.max(width, INTRAMUN_COL_WIDTHS[i] ?? 0) }));
   return ws;
 }
 
@@ -266,6 +306,7 @@ function buildOverviewSheet(
 //  ?event=intramun                → single "IntraMUN" sheet
 //  ?event=synthesis               → single "Synthesis" sheet
 //  ?event=policyx                 → single "Policy X" sheet
+//  ?event=futuremun               → single "Future MUN" sheet
 //
 router.get("/registrations/export", requireAdmin, async (req, res): Promise<void> => {
   const eventParam = typeof req.query["event"] === "string"
@@ -285,6 +326,7 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
     const intraMUNRegs  = allRegs.filter((r) => normalise(r.event ?? "").includes("intramun"));
     const synthesisRegs = allRegs.filter((r) => normalise(r.event ?? "").includes("synthesis"));
     const policyXRegs   = allRegs.filter((r) => normalise(r.event ?? "").includes("policyx"));
+    const futureMunRegs = allRegs.filter((r) => FUTURE_MUN_EVENT_IDS.some((id) => id === r.event));
 
     const workbook = XLSX.utils.book_new();
     let filename: string;
@@ -313,11 +355,17 @@ router.get("/registrations/export", requireAdmin, async (req, res): Promise<void
       );
       filename = "DPS-MUNSOC-Policy-X-Registrations.xlsx";
 
-    } else {
-      // overview — single "Registrations" sheet with all three events stacked
+    } else if (eventParam === "futuremun" || eventParam === "future-mun") {
       XLSX.utils.book_append_sheet(
         workbook,
-        buildOverviewSheet(intraMUNRegs, synthesisRegs, policyXRegs),
+        makeSheet(FUTURE_MUN_HEADERS, buildFutureMunRows(futureMunRegs), FUTURE_MUN_WIDTHS),
+        "Future MUN",
+      );
+      filename = `DPS-MUNSOC-${FUTURE_MUN_EVENT_LABEL.replaceAll(" ", "-")}-Registrations.xlsx`;
+    } else {
+      XLSX.utils.book_append_sheet(
+        workbook,
+        buildOverviewSheet(intraMUNRegs, synthesisRegs, policyXRegs, futureMunRegs),
         "Registrations",
       );
       filename = "DPS-MUNSOC-Registrations.xlsx";

@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
-import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
+import { Switch, Route, Redirect, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { registrationAvailability } from "@workspace/api-zod";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
@@ -22,12 +23,16 @@ import RegisterForum from "@/pages/RegisterForum";
 import RegisterIntraMUN from "@/pages/RegisterIntraMUN";
 import RegisterSynthesis from "@/pages/RegisterSynthesis";
 import RegisterPolicyX from "@/pages/RegisterPolicyX";
+import { FutureMUNRegistrationForm, FutureMUNRegistrationIntro } from "@/pages/RegisterFutureMUN";
 import Team from "@/pages/Team";
 import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
 import AdminLogin from "@/pages/AdminLogin";
 
 const queryClient = new QueryClient();
+
+// Match the registration route family before any of the original Forum pages can mount.
+const forumRegistrationPath = /^\/+(?:(?:register\/+)?forum|register\/+(?:intra-?mun|synthesis|policy-?x))(?:\/|$)/i;
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -53,10 +58,17 @@ function Router() {
           <Route path="/resources" component={Resources} />
           <Route path="/articles" component={Articles} />
           <Route path="/register" component={Register} />
+          {!registrationAvailability.forum.registrationOpen && (
+            <Route path={forumRegistrationPath}>
+              <Redirect to="/register?forum=closed" replace />
+            </Route>
+          )}
           <Route path="/register/forum" component={RegisterForum} />
           <Route path="/register/forum/intramun" component={RegisterIntraMUN} />
           <Route path="/register/forum/synthesis" component={RegisterSynthesis} />
           <Route path="/register/forum/policyx" component={RegisterPolicyX} />
+          <Route path="/register/future-mun" component={FutureMUNRegistrationIntro} />
+          <Route path="/register/future-mun/individual" component={FutureMUNRegistrationForm} />
           <Route path="/team" component={Team} />
           <Route path="/contact" component={Contact} />
           <Route path="/admin/login" component={AdminLogin} />
